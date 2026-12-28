@@ -1,0 +1,797 @@
+{
+ "title": "Promesas rotas 🤏",
+ "set": "street",
+ "mood": "day",
+ "end_pad": 0.65,
+ "cast": {
+  "leo": {
+   "look": "teen",
+   "at": [
+    0.75,
+    0.5
+   ],
+   "face": "cam",
+   "hold": "sign:PROMESA",
+   "over": {
+    "shirt": "#d9902f",
+    "scale": 1.0
+   }
+  },
+  "mia": {
+   "look": "girl",
+   "at": [
+    -0.75,
+    0.2
+   ],
+   "face": 35
+  },
+  "abuelo": {
+   "look": "grandpa",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "acc": []
+   }
+  },
+  "clerk": {
+   "look": "clerk",
+   "at": "right",
+   "face": "leo"
+  }
+ },
+ "shots": [
+  {
+   "w": 0,
+   "frame": "medium",
+   "on": "leo",
+   "angle": -8,
+   "cast": [
+    "leo",
+    "mia"
+   ],
+   "lock": true,
+   "do": [
+    {
+     "w": 0,
+     "who": "leo",
+     "look": "cam",
+     "expr": "grin"
+    },
+    {
+     "w": 1,
+     "who": "leo",
+     "act": "nod"
+    }
+   ],
+   "dist": 1.35
+  },
+  {
+   "w": 3,
+   "frame": "two",
+   "on": [
+    "leo",
+    "mia"
+   ],
+   "angle": 0,
+   "lock": true,
+   "do": [
+    {
+     "w": 3,
+     "who": "mia",
+     "look": "leo",
+     "expr": "smile"
+    },
+    {
+     "w": 5,
+     "who": "leo",
+     "wear": {
+      "scale": 0.8
+     },
+     "expr": "shock",
+     "hold": null
+    },
+    {
+     "w": 6,
+     "who": "mia",
+     "act": "recoil",
+     "expr": "o"
+    },
+    {
+     "w": 7,
+     "who": "leo",
+     "look": "mia",
+     "expr": "worried"
+    }
+   ],
+   "dist": 1.0
+  },
+  {
+   "w": 8,
+   "frame": "medium",
+   "on": "leo",
+   "angle": 20,
+   "cast": [
+    "leo"
+   ],
+   "lock": true,
+   "do": [
+    {
+     "w": 8,
+     "who": "leo",
+     "hold": "phone",
+     "expr": "smile",
+     "say": [
+      9,
+      10
+     ],
+     "hands": false,
+     "look": "cam"
+    }
+   ]
+  },
+  {
+   "w": 11,
+   "frame": "medium",
+   "on": "abuelo",
+   "angle": 15,
+   "set": "room",
+   "mood": "golden",
+   "cast": [
+    "abuelo"
+   ],
+   "lock": true,
+   "do": [
+    {
+     "w": 11,
+     "who": "abuelo",
+     "act": "teleport",
+     "to": [
+      0.4,
+      -0.3
+     ],
+     "face": 20,
+     "hold": "cup",
+     "expr": "smile"
+    },
+    {
+     "w": 12,
+     "who": "abuelo",
+     "look": "door"
+    },
+    {
+     "w": 13,
+     "who": "abuelo",
+     "expr": "worried"
+    }
+   ],
+   "fg": false,
+   "set_args": {
+    "poster": "LEO",
+    "wall": "#b9a58a"
+   }
+  },
+  {
+   "w": 14,
+   "frame": "full",
+   "on": "leo",
+   "angle": 15,
+   "set": "street",
+   "mood": "day",
+   "cast": [
+    "leo"
+   ],
+   "lock": true,
+   "do": [
+    {
+     "w": 14,
+     "who": "leo",
+     "act": "shrug",
+     "expr": "sly"
+    },
+    {
+     "w": 15,
+     "who": "leo",
+     "wear": {
+      "scale": 0.64
+     },
+     "expr": "shock"
+    }
+   ]
+  },
+  {
+   "w": 16,
+   "frame": "two",
+   "on": [
+    "leo",
+    "clerk"
+   ],
+   "angle": 20,
+   "set": "shop",
+   "set_args": {
+    "sign": "TIENDA"
+   },
+   "cast": [
+    "leo",
+    "clerk"
+   ],
+   "do": [
+    {
+     "w": 16,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      2.9,
+      0.5
+     ],
+     "face": "clerk",
+     "hold": "money",
+     "expr": "grin",
+     "look": "clerk"
+    },
+    {
+     "w": 16,
+     "who": "clerk",
+     "act": "teleport",
+     "to": [
+      1.7,
+      -0.3
+     ],
+     "face": "leo",
+     "expr": "smile",
+     "look": "leo"
+    },
+    {
+     "w": 17,
+     "who": "leo",
+     "say": [
+      17,
+      19
+     ],
+     "hands": false
+    },
+    {
+     "w": 18,
+     "who": "clerk",
+     "act": "nod"
+    }
+   ]
+  },
+  {
+   "w": 20,
+   "frame": "two",
+   "on": [
+    "leo",
+    "clerk"
+   ],
+   "angle": 35,
+   "lock": true,
+   "do": [
+    {
+     "w": 20,
+     "who": "leo",
+     "wear": {
+      "scale": 0.48
+     },
+     "expr": "shock",
+     "hold": null
+    },
+    {
+     "w": 20,
+     "who": "clerk",
+     "expr": "angry"
+    }
+   ]
+  },
+  {
+   "w": 21,
+   "frame": "full",
+   "on": "leo",
+   "angle": 40,
+   "set": "room",
+   "mood": "night",
+   "cast": [
+    "leo"
+   ],
+   "lock": true,
+   "world_angle": true,
+   "do": [
+    {
+     "w": 21,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      -0.7,
+      0.3
+     ],
+     "face": -60,
+     "expr": "worried"
+    },
+    {
+     "w": 21,
+     "who": "leo",
+     "look": [
+      -2.2,
+      0.8,
+      -0.6
+     ]
+    }
+   ],
+   "fg": false,
+   "dist": 0.95,
+   "set_args": {
+    "poster": "LEO"
+   }
+  },
+  {
+   "w": 24,
+   "frame": "full",
+   "on": "leo",
+   "angle": 40,
+   "lock": true,
+   "world_angle": true,
+   "do": [
+    {
+     "w": 24,
+     "who": "leo",
+     "act": "jump"
+    },
+    {
+     "w": 27,
+     "who": "leo",
+     "expr": "sad",
+     "face": 30,
+     "look": "cam"
+    }
+   ],
+   "fg": false,
+   "dist": 0.75
+  },
+  {
+   "w": 29,
+   "frame": "face",
+   "on": "leo",
+   "angle": 10,
+   "lock": true,
+   "do": [
+    {
+     "w": 29,
+     "who": "leo",
+     "expr": "sad",
+     "look": "cam"
+    },
+    {
+     "w": 30,
+     "who": "leo",
+     "act": "pop",
+     "expr": "o",
+     "look": "door"
+    }
+   ],
+   "fg": false
+  },
+  {
+   "w": 33,
+   "frame": "face",
+   "on": "abuelo",
+   "angle": 0,
+   "cast": [
+    "leo",
+    "abuelo"
+   ],
+   "lock": true,
+   "do": [
+    {
+     "w": 33,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      0.3,
+      0.5
+     ],
+     "face": "abuelo"
+    },
+    {
+     "w": 33,
+     "who": "abuelo",
+     "act": "teleport",
+     "to": [
+      1.05,
+      0.6
+     ],
+     "face": -20,
+     "hold": null,
+     "wear": {
+      "scale": 0.3
+     },
+     "expr": "smile",
+     "look": [
+      -0.3,
+      0.4,
+      3
+     ]
+    }
+   ],
+   "fg": false,
+   "dist": 0.62
+  },
+  {
+   "w": 36,
+   "frame": "full",
+   "on": [
+    "leo",
+    "abuelo"
+   ],
+   "angle": 0,
+   "lock": true,
+   "do": [
+    {
+     "w": 36,
+     "who": "leo",
+     "act": "recoil",
+     "expr": "shock",
+     "look": [
+      1.6,
+      0.25,
+      1.8
+     ]
+    },
+    {
+     "w": 36,
+     "who": "abuelo",
+     "act": "wave",
+     "side": "R"
+    },
+    {
+     "w": 36,
+     "who": "abuelo",
+     "look": [
+      -0.3,
+      0.4,
+      3
+     ]
+    }
+   ],
+   "fg": false,
+   "dist": 0.66
+  },
+  {
+   "w": 37,
+   "frame": "face",
+   "on": "abuelo",
+   "angle": 0,
+   "lock": true,
+   "do": [
+    {
+     "w": 37,
+     "who": "abuelo",
+     "act": "confess",
+     "say": [
+      37,
+      41
+     ],
+     "hands": false,
+     "expr": "sad"
+    },
+    {
+     "w": 37,
+     "who": "abuelo",
+     "look": "cam"
+    }
+   ],
+   "fg": false,
+   "dist": 0.55
+  },
+  {
+   "w": 40,
+   "frame": "face",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "do": [
+    {
+     "w": 40,
+     "who": "leo",
+     "expr": "cry",
+     "look": [
+      2.2,
+      0.35,
+      3
+     ],
+     "face": 25
+    }
+   ],
+   "fg": false,
+   "dist": 0.9
+  },
+  {
+   "w": 42,
+   "frame": "two",
+   "on": [
+    "leo",
+    "abuelo"
+   ],
+   "angle": 0,
+   "mood": "golden",
+   "lock": true,
+   "do": [
+    {
+     "w": 42,
+     "who": "leo",
+     "hold": null,
+     "face": 20,
+     "expr": "smile",
+     "look": [
+      1.8,
+      0.3,
+      2.2
+     ],
+     "say": [
+      43,
+      45
+     ],
+     "hands": false
+    },
+    {
+     "w": 44,
+     "who": "abuelo",
+     "act": "nod",
+     "expr": "joy"
+    },
+    {
+     "w": 42,
+     "who": "abuelo",
+     "look": [
+      -0.2,
+      0.6,
+      2
+     ]
+    },
+    {
+     "w": 43,
+     "who": "leo",
+     "act": "confess"
+    }
+   ],
+   "fg": false,
+   "dist": 0.66
+  },
+  {
+   "w": 46,
+   "frame": "two",
+   "on": [
+    "leo",
+    "abuelo"
+   ],
+   "angle": 0,
+   "mood": "day",
+   "lock": true,
+   "do": [
+    {
+     "w": 46,
+     "who": "leo",
+     "act": "walk",
+     "from": [
+      -0.1,
+      0.6
+     ],
+     "to": [
+      0.4,
+      0.6
+     ],
+     "hold": "icecream",
+     "expr": "grin"
+    },
+    {
+     "w": 46,
+     "who": "abuelo",
+     "act": "cheer",
+     "expr": "joy",
+     "look": [
+      0.3,
+      0.6,
+      2.5
+     ]
+    }
+   ],
+   "fg": false,
+   "dist": 0.75
+  },
+  {
+   "w": 48,
+   "frame": "full",
+   "on": [
+    "leo",
+    "abuelo"
+   ],
+   "angle": 0,
+   "lock": true,
+   "do": [
+    {
+     "w": 48,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      -0.2,
+      0.6
+     ],
+     "face": "cam"
+    },
+    {
+     "w": 48,
+     "who": "abuelo",
+     "act": "teleport",
+     "to": [
+      1.0,
+      0.6
+     ],
+     "face": "cam"
+    },
+    {
+     "w": 48,
+     "who": "leo",
+     "hold": null,
+     "face": 0,
+     "look": "cam",
+     "expr": "o"
+    },
+    {
+     "w": 49,
+     "who": "leo",
+     "wear": {
+      "scale": 1.0
+     }
+    },
+    {
+     "w": 49,
+     "who": "abuelo",
+     "wear": {
+      "scale": 0.97
+     },
+     "face": "cam",
+     "look": "cam"
+    },
+    {
+     "w": 50,
+     "who": "leo",
+     "act": "cheer",
+     "expr": "joy"
+    }
+   ],
+   "fg": false,
+   "dist": 1.1
+  },
+  {
+   "w": 51,
+   "frame": "two",
+   "on": [
+    "leo",
+    "abuelo"
+   ],
+   "angle": 0,
+   "set": "street",
+   "mood": "golden",
+   "cast": [
+    "leo",
+    "abuelo"
+   ],
+   "lock": true,
+   "do": [
+    {
+     "w": 51,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      -0.65,
+      0.4
+     ],
+     "face": 15,
+     "look": [
+      0.8,
+      1.3,
+      3
+     ],
+     "expr": "smile"
+    },
+    {
+     "w": 51,
+     "who": "abuelo",
+     "act": "teleport",
+     "to": [
+      0.65,
+      0.4
+     ],
+     "face": -15,
+     "look": [
+      -0.8,
+      1.3,
+      3
+     ],
+     "expr": "love"
+    }
+   ],
+   "dist": 0.85
+  },
+  {
+   "w": 53,
+   "frame": "wide",
+   "on": [
+    "leo",
+    "mia",
+    "abuelo"
+   ],
+   "angle": 0,
+   "height": "low",
+   "cast": [
+    "leo",
+    "abuelo",
+    "mia"
+   ],
+   "lock": true,
+   "dist": 1.15,
+   "do": [
+    {
+     "w": 53,
+     "who": "mia",
+     "act": "teleport",
+     "to": [
+      0,
+      1.0
+     ],
+     "face": "cam",
+     "look": "cam",
+     "expr": "o"
+    },
+    {
+     "w": 54,
+     "who": "leo",
+     "wear": {
+      "scale": 1.75
+     },
+     "look": "cam",
+     "expr": "joy"
+    },
+    {
+     "w": 54,
+     "who": "abuelo",
+     "wear": {
+      "scale": 1.65
+     },
+     "look": "cam",
+     "expr": "joy"
+    },
+    {
+     "w": 55,
+     "who": "leo",
+     "act": "cheer",
+     "jump": false
+    },
+    {
+     "w": 55,
+     "who": "mia",
+     "act": "clap",
+     "expr": "joy"
+    },
+    {
+     "w": 53,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      -1.1,
+      0.3
+     ],
+     "face": "cam"
+    },
+    {
+     "w": 53,
+     "who": "abuelo",
+     "act": "teleport",
+     "to": [
+      1.1,
+      0.3
+     ],
+     "face": "cam"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+--- orig/shorts-de-bloques/blockyphone/props.py	2026-12-04 14:20:36.000000000 +0000
++++ skill/shorts-de-bloques/blockyphone/props.py	2026-12-28 18:21:07.356616886 +0000
+@@ -445,7 +445,7 @@
+     if name.startswith('sign:'):
+         words = name.split(':', 1)[1]
+         w = max(0.5, 0.12 + 0.09 * len(words))
+-        return mk([(rbox(w, 0.34, 0.03, '#f2efe6', r=0.02, seg=1), T(0, 0.3, 0.06), 'paint',
+-                    {'decals': {'front': [text(words, 0.14, '#1e2230')]}}),
+-                   (box(0.03, 0.4, 0.03, '#8a6a4a', y0=True), T(0, -0.05, 0.06), 'wood', {})])
++        return mk([(rbox(w, 0.34, 0.03, '#f2efe6', r=0.02, seg=1), T(0.18, 0.14, 0.06), 'paint',
++                    {'decals': {'front': [text(words, 0.095, '#1e2230')]}}),
++                   (box(0.03, 0.4, 0.03, '#8a6a4a', y0=True), T(0.18, -0.15, 0.06), 'wood', {})])
+     return None
+--- orig/shorts-de-bloques/blockyphone/sets.py	2026-12-04 14:20:26.000000000 +0000
++++ skill/shorts-de-bloques/blockyphone/sets.py	2026-12-28 18:19:42.471744480 +0000
+@@ -120,7 +120,7 @@
+     objs += P.bookshelf(W - 0.25, -0.6, -math.pi / 2, seed=4) + P.plant(-W + 0.45, 0.8, seed=5, s=1.2)
+     objs += P.rug(0.0, -0.2, 2.6, 1.8, '#8a3a4a') + P.wardrobe(-W + 0.35, -0.6, math.pi / 2)
+     lights = [((3.0, 1.15, -D + 0.5), WARM, 1.4, 3.5), ((2.4, 1.05, -D + 0.6), COOL, 0.8, 2.6),
+-              ((0.0, Hh - 0.2, 0.0), to_lin(hexc('#ffe8c8')), 0.6 if night else 0.3, 7.0)]
++              ((0.0, Hh - 0.2, 0.0), to_lin(hexc('#ffe8c8')), 2.8 if night else 0.3, 7.0)]
+     return dict(objs=objs, spots=SPOTS['room'], lights=lights, interior=True, fg='room')
+ 
+ 
