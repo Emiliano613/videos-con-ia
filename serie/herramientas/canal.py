@@ -16,7 +16,6 @@ def go(shots,cast,w,h,t,out,mood='day'):
 L=lambda s,x,z,l="teen",e="joy",**k:dict(look=l,at=[x,z],face="cam",over=dict(k,scale=s))
 sh=lambda on,fr,d,do,**k:[dict(w=0,frame=fr,on=on,angle=0,lock=True,fg=False,dist=d,do=do,**k)]
 im=go(sh('leo','face',.9,[dict(w=0,who='leo',look='cam',expr='grin')]),{"leo":L(1,0,.5,**o)},800,800,.9,'p')
-im.save(O+'perfil.png',skia.kPNG)
 c={"a":L(1,-2.2,.4,**o),"b":L(.97,2.2,.4,"grandpa",acc=[],shirt="#7a4a6a"),"m":L(1,3.5,.1,"girl"),"n":L(.35,-3.3,.6,**o)}
 do=[dict(w=0,who=x,look='cam',expr=e) for x,e in(('a','grin'),('b','smile'),('m','joy'),('n','o'))]
 im=go(sh(['a','b'],'two',1.8,do,cast=list(c)),c,2560,1440,.9,'b')
