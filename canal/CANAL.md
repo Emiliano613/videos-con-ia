@@ -1,7 +1,7 @@
 # Canal de YouTube: datos para copiar
 
 **Nombre:** Bloques con Historia
-**Identificador (@):** @bloquesconhistoria (si está ocupado: @bloquesconhistoria.shorts)
+**Identificador:** @bloquesconhistoria.shorts
 
 **Descripción:**
 Historias animadas con personajes de bloques: drama, misterio, humor y finales inesperados. Miniseries cortas por capítulos. Suscríbete para no perderte el siguiente.
