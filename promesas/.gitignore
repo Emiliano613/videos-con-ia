@@ -2,3 +2,4 @@ chunks*/
 stills/
 *.log
 .models/
+.cache/
