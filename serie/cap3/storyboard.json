@@ -1,0 +1,566 @@
+{
+ "title": "Tenía hasta el amanecer | Cap. 3 🌅",
+ "set": "street",
+ "mood": "day",
+ "end_pad": 1.25,
+ "cast": {
+  "leo": {
+   "look": "teen",
+   "at": [
+    0.2,
+    0.4
+   ],
+   "face": "cam",
+   "over": {
+    "shirt": "#e0912c",
+    "scale": 0.5
+   }
+  },
+  "mini": {
+   "look": "grandpa",
+   "at": [
+    0.6,
+    0.7
+   ],
+   "face": "cam",
+   "over": {
+    "acc": [],
+    "scale": 0.17,
+    "shirt": "#7a4a6a"
+   }
+  },
+  "mia": {
+   "look": "girl",
+   "at": "center",
+   "face": "cam"
+  },
+  "clerk": {
+   "look": "clerk",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "acc": []
+   }
+  }
+ },
+ "shots": [
+  {
+   "w": 0,
+   "frame": "face",
+   "on": "mini",
+   "angle": 0,
+   "lock": true,
+   "cast": [
+    "mini"
+   ],
+   "set": "room",
+   "mood": "night",
+   "set_args": {
+    "poster": "LEO"
+   },
+   "dist": 0.4,
+   "fg": false,
+   "do": [
+    {
+     "w": 0,
+     "who": "mini",
+     "act": "teleport",
+     "to": [
+      0.6,
+      0.7
+     ],
+     "face": 0,
+     "expr": "sad",
+     "look": "cam"
+    },
+    {
+     "w": 3,
+     "who": "mini",
+     "act": "pop",
+     "expr": "worried"
+    }
+   ]
+  },
+  {
+   "w": 4,
+   "frame": "face",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "cast": [
+    "leo"
+   ],
+   "fg": false,
+   "do": [
+    {
+     "w": 4,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      0.2,
+      0.4
+     ],
+     "face": 0,
+     "expr": "cry",
+     "look": "cam"
+    }
+   ]
+  },
+  {
+   "w": 7,
+   "frame": "full",
+   "on": "mini",
+   "angle": 0,
+   "lock": true,
+   "cast": [
+    "mini"
+   ],
+   "dist": 0.42,
+   "fg": false,
+   "do": [
+    {
+     "w": 7,
+     "who": "mini",
+     "act": "teleport",
+     "to": [
+      -0.1,
+      0.7
+     ],
+     "face": 0,
+     "expr": "smile"
+    },
+    {
+     "w": 8,
+     "who": "mini",
+     "act": "walk",
+     "to": [
+      0.35,
+      0.7
+     ]
+    }
+   ]
+  },
+  {
+   "w": 13,
+   "frame": "close",
+   "on": "leo",
+   "angle": 10,
+   "lock": true,
+   "cast": [
+    "leo"
+   ],
+   "set": "street",
+   "mood": "night",
+   "set_args": {},
+   "dist": 0.8,
+   "fg": false,
+   "do": [
+    {
+     "w": 13,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      0,
+      0.5
+     ],
+     "face": 0,
+     "expr": "neutral",
+     "look": "cam",
+     "say": [
+      13,
+      22
+     ]
+    },
+    {
+     "w": 19,
+     "who": "leo",
+     "expr": "angry",
+     "act": "nod"
+    }
+   ]
+  },
+  {
+   "w": 18,
+   "frame": "full",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "world_angle": true,
+   "dist": 0.9,
+   "fg": false,
+   "do": [
+    {
+     "w": 18,
+     "who": "leo",
+     "act": "run",
+     "to": [
+      1.3,
+      0.5
+     ],
+     "expr": "angry"
+    }
+   ]
+  },
+  {
+   "w": 23,
+   "frame": "two",
+   "on": [
+    "clerk",
+    "leo"
+   ],
+   "angle": 0,
+   "lock": true,
+   "cast": [
+    "leo",
+    "clerk"
+   ],
+   "set": "shop",
+   "mood": "day",
+   "set_args": {
+    "sign": "TIENDA"
+   },
+   "fg": false,
+   "do": [
+    {
+     "w": 23,
+     "who": "clerk",
+     "act": "teleport",
+     "to": [
+      -0.5,
+      0.3
+     ],
+     "face": 20,
+     "expr": "o",
+     "look": [
+      0.6,
+      0.8,
+      2.2
+     ]
+    },
+    {
+     "w": 23,
+     "who": "leo",
+     "act": "run",
+     "from": [
+      1.2,
+      0.7
+     ],
+     "to": [
+      0.55,
+      0.7
+     ],
+     "hold": "money",
+     "expr": "angry"
+    }
+   ]
+  },
+  {
+   "w": 28,
+   "frame": "two",
+   "on": [
+    "clerk",
+    "leo"
+   ],
+   "angle": 0,
+   "lock": true,
+   "dist": 0.92,
+   "fg": false,
+   "do": [
+    {
+     "w": 28,
+     "who": "leo",
+     "face": -15,
+     "look": [
+      -0.5,
+      1.4,
+      2.5
+     ],
+     "expr": "smile"
+    },
+    {
+     "w": 29,
+     "who": "clerk",
+     "act": "nod",
+     "expr": "smile"
+    },
+    {
+     "w": 31,
+     "who": "leo",
+     "wear": {
+      "scale": 0.7
+     },
+     "hold": null,
+     "expr": "joy"
+    }
+   ]
+  },
+  {
+   "w": 32,
+   "frame": "two",
+   "on": [
+    "mia",
+    "leo"
+   ],
+   "angle": 0,
+   "lock": true,
+   "cast": [
+    "leo",
+    "mia"
+   ],
+   "set": "street",
+   "mood": "night",
+   "set_args": {},
+   "fg": false,
+   "do": [
+    {
+     "w": 32,
+     "who": "mia",
+     "act": "teleport",
+     "to": [
+      -0.5,
+      0.4
+     ],
+     "face": 15,
+     "expr": "neutral",
+     "look": [
+      0.5,
+      1.0,
+      2.5
+     ]
+    },
+    {
+     "w": 32,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      0.5,
+      0.5
+     ],
+     "face": -15,
+     "expr": "sad",
+     "look": [
+      -0.5,
+      1.3,
+      2.5
+     ]
+    },
+    {
+     "w": 33,
+     "who": "leo",
+     "act": "confess"
+    },
+    {
+     "w": 36,
+     "who": "mia",
+     "expr": "joy"
+    },
+    {
+     "w": 37,
+     "who": "leo",
+     "wear": {
+      "scale": 0.86
+     },
+     "expr": "joy"
+    }
+   ]
+  },
+  {
+   "w": 39,
+   "frame": "close",
+   "on": "mia",
+   "angle": 0,
+   "lock": true,
+   "cast": [
+    "mia"
+   ],
+   "dist": 1.15,
+   "fg": false,
+   "do": [
+    {
+     "w": 39,
+     "who": "mia",
+     "face": "cam",
+     "look": "cam",
+     "expr": "shock",
+     "say": [
+      39,
+      45
+     ],
+     "hands": false
+    },
+    {
+     "w": 41,
+     "who": "mia",
+     "act": "point",
+     "side": "R"
+    }
+   ]
+  },
+  {
+   "w": 46,
+   "frame": "full",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "cast": [
+    "leo"
+   ],
+   "mood": "golden",
+   "world_angle": true,
+   "fg": false,
+   "do": [
+    {
+     "w": 46,
+     "who": "leo",
+     "act": "run",
+     "from": [
+      -1.2,
+      0.6
+     ],
+     "to": [
+      1.4,
+      0.6
+     ],
+     "expr": "worried"
+    },
+    {
+     "w": 49,
+     "who": "leo",
+     "look": "cam"
+    }
+   ]
+  },
+  {
+   "w": 51,
+   "frame": "medium",
+   "on": "leo",
+   "angle": 10,
+   "lock": true,
+   "dist": 1.05,
+   "fg": false,
+   "do": [
+    {
+     "w": 51,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      0,
+      0.4
+     ],
+     "face": 0,
+     "expr": "o",
+     "look": "cam"
+    },
+    {
+     "w": 53,
+     "who": "leo",
+     "act": "stagger",
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "w": 55,
+   "frame": "close",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "set": "room",
+   "mood": "golden",
+   "set_args": {
+    "poster": "FAMILIA",
+    "wall": "#c4a27c",
+    "blanket": "#8a3a4a"
+   },
+   "fg": false,
+   "do": [
+    {
+     "w": 55,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      0.2,
+      0.6
+     ],
+     "face": 0,
+     "expr": "smile",
+     "look": [
+      2,
+      1,
+      2.5
+     ]
+    }
+   ]
+  },
+  {
+   "w": 58,
+   "frame": "close",
+   "on": "leo",
+   "angle": -8,
+   "lock": true,
+   "dist": 0.8,
+   "fg": false,
+   "do": [
+    {
+     "w": 58,
+     "who": "leo",
+     "expr": "worried",
+     "look": [
+      -2,
+      1.2,
+      2.5
+     ]
+    },
+    {
+     "w": 61,
+     "who": "leo",
+     "expr": "shock",
+     "look": "cam"
+    }
+   ]
+  },
+  {
+   "w": 64,
+   "frame": "wide",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "world_angle": true,
+   "height": "high",
+   "dist": 0.95,
+   "fg": false,
+   "do": [
+    {
+     "w": 64,
+     "who": "leo",
+     "face": 160,
+     "look": [
+      -1,
+      0.6,
+      -2
+     ]
+    }
+   ]
+  },
+  {
+   "w": 67,
+   "frame": "face",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "do": [
+    {
+     "w": 67,
+     "who": "leo",
+     "face": 0,
+     "expr": "cry",
+     "look": "cam"
+    }
+   ]
+  }
+ ],
+ "badge": "CAPÍTULO 3 DE 4",
+ "outro": "Final en el cap. 4",
+ "outro_s": 1.3
+}

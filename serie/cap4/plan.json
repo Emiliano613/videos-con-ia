@@ -1,0 +1,1771 @@
+{
+ "fps": 30,
+ "duration": 27.7,
+ "words": [
+  {
+   "w": "Llegu\u00e9",
+   "s": 0.05,
+   "e": 0.46,
+   "sent": 0
+  },
+  {
+   "w": "tarde.",
+   "s": 0.47,
+   "e": 1.02,
+   "sent": 0
+  },
+  {
+   "w": "El",
+   "s": 1.03,
+   "e": 1.18,
+   "sent": 1
+  },
+  {
+   "w": "cuarto",
+   "s": 1.19,
+   "e": 1.58,
+   "sent": 1
+  },
+  {
+   "w": "de",
+   "s": 1.59,
+   "e": 1.74,
+   "sent": 1
+  },
+  {
+   "w": "mi",
+   "s": 1.75,
+   "e": 1.9,
+   "sent": 1
+  },
+  {
+   "w": "abuelo",
+   "s": 1.91,
+   "e": 2.46,
+   "sent": 1
+  },
+  {
+   "w": "estaba",
+   "s": 2.47,
+   "e": 2.7,
+   "sent": 1
+  },
+  {
+   "w": "vac\u00edo.",
+   "s": 2.71,
+   "e": 3.147,
+   "sent": 1
+  },
+  {
+   "w": "Solo",
+   "s": 3.347,
+   "e": 3.597,
+   "sent": 2
+  },
+  {
+   "w": "quedaba",
+   "s": 3.607,
+   "e": 4.157,
+   "sent": 2
+  },
+  {
+   "w": "una",
+   "s": 4.167,
+   "e": 4.317,
+   "sent": 2
+  },
+  {
+   "w": "carta.",
+   "s": 4.327,
+   "e": 4.683,
+   "sent": 2
+  },
+  {
+   "w": "Si",
+   "s": 4.963,
+   "e": 5.053,
+   "sent": 3
+  },
+  {
+   "w": "lees",
+   "s": 5.063,
+   "e": 5.453,
+   "sent": 3
+  },
+  {
+   "w": "esto,",
+   "s": 5.463,
+   "e": 5.853,
+   "sent": 3
+  },
+  {
+   "w": "cumpliste",
+   "s": 5.863,
+   "e": 6.493,
+   "sent": 3
+  },
+  {
+   "w": "tu",
+   "s": 6.503,
+   "e": 6.733,
+   "sent": 3
+  },
+  {
+   "w": "promesa.",
+   "s": 6.743,
+   "e": 7.2,
+   "sent": 3
+  },
+  {
+   "w": "Llor\u00e9,",
+   "s": 7.48,
+   "e": 7.81,
+   "sent": 4
+  },
+  {
+   "w": "hasta",
+   "s": 7.82,
+   "e": 7.97,
+   "sent": 4
+  },
+  {
+   "w": "que",
+   "s": 7.98,
+   "e": 8.13,
+   "sent": 4
+  },
+  {
+   "w": "escuch\u00e9",
+   "s": 8.14,
+   "e": 8.69,
+   "sent": 4
+  },
+  {
+   "w": "una",
+   "s": 8.7,
+   "e": 8.85,
+   "sent": 4
+  },
+  {
+   "w": "vocecita.",
+   "s": 8.86,
+   "e": 9.39,
+   "sent": 4
+  },
+  {
+   "w": "\u00a1Oye!",
+   "s": 9.67,
+   "e": 10.08,
+   "sent": 5
+  },
+  {
+   "w": "\u00a1Cuidado,",
+   "s": 10.09,
+   "e": 10.56,
+   "sent": 6
+  },
+  {
+   "w": "no",
+   "s": 10.57,
+   "e": 10.72,
+   "sent": 6
+  },
+  {
+   "w": "me",
+   "s": 10.73,
+   "e": 10.88,
+   "sent": 6
+  },
+  {
+   "w": "pises!",
+   "s": 10.89,
+   "e": 11.351,
+   "sent": 6
+  },
+  {
+   "w": "Segu\u00eda",
+   "s": 11.631,
+   "e": 12.041,
+   "sent": 7
+  },
+  {
+   "w": "ah\u00ed.",
+   "s": 12.051,
+   "e": 12.521,
+   "sent": 7
+  },
+  {
+   "w": "M\u00e1s",
+   "s": 12.531,
+   "e": 12.841,
+   "sent": 8
+  },
+  {
+   "w": "peque\u00f1o",
+   "s": 12.851,
+   "e": 13.321,
+   "sent": 8
+  },
+  {
+   "w": "que",
+   "s": 13.331,
+   "e": 13.481,
+   "sent": 8
+  },
+  {
+   "w": "un",
+   "s": 13.491,
+   "e": 13.641,
+   "sent": 8
+  },
+  {
+   "w": "zapato.",
+   "s": 13.651,
+   "e": 14.168,
+   "sent": 8
+  },
+  {
+   "w": "Le",
+   "s": 14.368,
+   "e": 14.448,
+   "sent": 9
+  },
+  {
+   "w": "promet\u00ed",
+   "s": 14.458,
+   "e": 14.938,
+   "sent": 9
+  },
+  {
+   "w": "volver",
+   "s": 14.948,
+   "e": 15.498,
+   "sent": 9
+  },
+  {
+   "w": "cada",
+   "s": 15.508,
+   "e": 15.818,
+   "sent": 9
+  },
+  {
+   "w": "domingo.",
+   "s": 15.828,
+   "e": 16.458,
+   "sent": 9
+  },
+  {
+   "w": "Y",
+   "s": 16.468,
+   "e": 16.618,
+   "sent": 10
+  },
+  {
+   "w": "volv\u00ed.",
+   "s": 16.628,
+   "e": 17.165,
+   "sent": 10
+  },
+  {
+   "w": "Con",
+   "s": 17.365,
+   "e": 17.455,
+   "sent": 11
+  },
+  {
+   "w": "cada",
+   "s": 17.465,
+   "e": 17.775,
+   "sent": 11
+  },
+  {
+   "w": "visita,",
+   "s": 17.785,
+   "e": 18.335,
+   "sent": 11
+  },
+  {
+   "w": "crec\u00edamos",
+   "s": 18.345,
+   "e": 18.975,
+   "sent": 11
+  },
+  {
+   "w": "los",
+   "s": 18.985,
+   "e": 19.065,
+   "sent": 11
+  },
+  {
+   "w": "dos.",
+   "s": 19.075,
+   "e": 19.269,
+   "sent": 11
+  },
+  {
+   "w": "Cada",
+   "s": 19.469,
+   "e": 19.719,
+   "sent": 12
+  },
+  {
+   "w": "promesa",
+   "s": 19.729,
+   "e": 20.279,
+   "sent": 12
+  },
+  {
+   "w": "rota",
+   "s": 20.289,
+   "e": 20.679,
+   "sent": 12
+  },
+  {
+   "w": "te",
+   "s": 20.689,
+   "e": 20.839,
+   "sent": 12
+  },
+  {
+   "w": "encoge.",
+   "s": 20.849,
+   "e": 21.278,
+   "sent": 12
+  },
+  {
+   "w": "Pero",
+   "s": 21.478,
+   "e": 21.648,
+   "sent": 13
+  },
+  {
+   "w": "cada",
+   "s": 21.658,
+   "e": 21.968,
+   "sent": 13
+  },
+  {
+   "w": "promesa",
+   "s": 21.978,
+   "e": 22.448,
+   "sent": 13
+  },
+  {
+   "w": "cumplida",
+   "s": 22.458,
+   "e": 23.008,
+   "sent": 13
+  },
+  {
+   "w": "te",
+   "s": 23.018,
+   "e": 23.168,
+   "sent": 13
+  },
+  {
+   "w": "hace",
+   "s": 23.178,
+   "e": 23.488,
+   "sent": 13
+  },
+  {
+   "w": "gigante.",
+   "s": 23.498,
+   "e": 23.94,
+   "sent": 13
+  },
+  {
+   "w": "\u00bfY",
+   "s": 24.14,
+   "e": 24.31,
+   "sent": 14
+  },
+  {
+   "w": "t\u00fa?",
+   "s": 24.32,
+   "e": 24.63,
+   "sent": 14
+  },
+  {
+   "w": "\u00bfA",
+   "s": 24.64,
+   "e": 24.95,
+   "sent": 15
+  },
+  {
+   "w": "qui\u00e9n",
+   "s": 24.96,
+   "e": 25.19,
+   "sent": 15
+  },
+  {
+   "w": "le",
+   "s": 25.2,
+   "e": 25.35,
+   "sent": 15
+  },
+  {
+   "w": "debes",
+   "s": 25.36,
+   "e": 25.75,
+   "sent": 15
+  },
+  {
+   "w": "una",
+   "s": 25.76,
+   "e": 25.99,
+   "sent": 15
+  },
+  {
+   "w": "visita?",
+   "s": 26.0,
+   "e": 26.395,
+   "sent": 15
+  }
+ ],
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 1.59,
+   "w": 0,
+   "frame": "close",
+   "on": "leo",
+   "angle": 10,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.0,
+   "at": null,
+   "set": "room",
+   "set_args": {
+    "poster": "FAMILIA",
+    "wall": "#c4a27c",
+    "blanket": "#8a3a4a"
+   },
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 0.0,
+     "frame": "close",
+     "angle": 10
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "world_angle": false,
+   "lock": true
+  },
+  {
+   "t0": 1.59,
+   "t1": 3.347,
+   "w": 4,
+   "frame": "wide",
+   "on": "leo",
+   "angle": 0,
+   "height": "high",
+   "fov": 50,
+   "dist": 0.85,
+   "at": null,
+   "set": "room",
+   "set_args": {
+    "poster": "FAMILIA",
+    "wall": "#c4a27c",
+    "blanket": "#8a3a4a"
+   },
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 1.59,
+     "frame": "wide",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "world_angle": true,
+   "lock": true
+  },
+  {
+   "t0": 3.347,
+   "t1": 4.963,
+   "w": 9,
+   "frame": "medium",
+   "on": "leo",
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.0,
+   "at": null,
+   "set": "room",
+   "set_args": {
+    "poster": "FAMILIA",
+    "wall": "#c4a27c",
+    "blanket": "#8a3a4a"
+   },
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 3.347,
+     "frame": "medium",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "world_angle": false,
+   "lock": true
+  },
+  {
+   "t0": 4.963,
+   "t1": 7.48,
+   "w": 13,
+   "frame": "face",
+   "on": "leo",
+   "angle": 8,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.1,
+   "at": null,
+   "set": "room",
+   "set_args": {
+    "poster": "FAMILIA",
+    "wall": "#c4a27c",
+    "blanket": "#8a3a4a"
+   },
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 4.963,
+     "frame": "face",
+     "angle": 8
+    },
+    {
+     "t": 6.503,
+     "frame": "face",
+     "angle": 8
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "world_angle": false,
+   "lock": true
+  },
+  {
+   "t0": 7.48,
+   "t1": 9.67,
+   "w": 19,
+   "frame": "face",
+   "on": "leo",
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.0,
+   "at": null,
+   "set": "room",
+   "set_args": {
+    "poster": "FAMILIA",
+    "wall": "#c4a27c",
+    "blanket": "#8a3a4a"
+   },
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 7.48,
+     "frame": "face",
+     "angle": 0
+    },
+    {
+     "t": 8.86,
+     "frame": "face",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "world_angle": false,
+   "lock": true
+  },
+  {
+   "t0": 9.67,
+   "t1": 11.631,
+   "w": 25,
+   "frame": "face",
+   "on": "mini",
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 0.36,
+   "at": null,
+   "set": "room",
+   "set_args": {
+    "poster": "FAMILIA",
+    "wall": "#c4a27c",
+    "blanket": "#8a3a4a"
+   },
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 9.67,
+     "frame": "face",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo",
+    "mini"
+   ],
+   "world_angle": false,
+   "lock": true
+  },
+  {
+   "t0": 11.631,
+   "t1": 14.368,
+   "w": 30,
+   "frame": "full",
+   "on": [
+    "leo",
+    "mini"
+   ],
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 0.62,
+   "at": null,
+   "set": "room",
+   "set_args": {
+    "poster": "FAMILIA",
+    "wall": "#c4a27c",
+    "blanket": "#8a3a4a"
+   },
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 11.631,
+     "frame": "full",
+     "angle": 0
+    },
+    {
+     "t": 13.331,
+     "frame": "full",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo",
+    "mini"
+   ],
+   "world_angle": false,
+   "lock": true
+  },
+  {
+   "t0": 14.368,
+   "t1": 16.468,
+   "w": 37,
+   "frame": "close",
+   "on": "leo",
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.0,
+   "at": null,
+   "set": "room",
+   "set_args": {
+    "poster": "FAMILIA",
+    "wall": "#c4a27c",
+    "blanket": "#8a3a4a"
+   },
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 14.368,
+     "frame": "close",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "world_angle": false,
+   "lock": true
+  },
+  {
+   "t0": 16.468,
+   "t1": 17.365,
+   "w": 42,
+   "frame": "two",
+   "on": [
+    "leo",
+    "mini"
+   ],
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 0.72,
+   "at": null,
+   "set": "room",
+   "set_args": {
+    "poster": "FAMILIA",
+    "wall": "#c4a27c",
+    "blanket": "#8a3a4a"
+   },
+   "mood": "day",
+   "beats": [
+    {
+     "t": 16.468,
+     "frame": "two",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo",
+    "mini"
+   ],
+   "world_angle": false,
+   "lock": true
+  },
+  {
+   "t0": 17.365,
+   "t1": 19.469,
+   "w": 44,
+   "frame": "two",
+   "on": [
+    "leo",
+    "mini"
+   ],
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.05,
+   "at": null,
+   "set": "room",
+   "set_args": {
+    "poster": "FAMILIA",
+    "wall": "#c4a27c",
+    "blanket": "#8a3a4a"
+   },
+   "mood": "day",
+   "beats": [
+    {
+     "t": 17.365,
+     "frame": "two",
+     "angle": 0
+    },
+    {
+     "t": 18.345,
+     "frame": "two",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo",
+    "mini"
+   ],
+   "world_angle": false,
+   "lock": true
+  },
+  {
+   "t0": 19.469,
+   "t1": 21.478,
+   "w": 50,
+   "frame": "two",
+   "on": [
+    "leog",
+    "abug"
+   ],
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 0.9,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 19.469,
+     "frame": "two",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leog",
+    "abug"
+   ],
+   "world_angle": false,
+   "lock": true
+  },
+  {
+   "t0": 21.478,
+   "t1": 24.14,
+   "w": 55,
+   "frame": "wide",
+   "on": [
+    "leog",
+    "mia",
+    "abug"
+   ],
+   "angle": 0,
+   "height": "low",
+   "fov": 50,
+   "dist": 1.12,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 21.478,
+     "frame": "wide",
+     "angle": 0
+    },
+    {
+     "t": 23.018,
+     "frame": "wide",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leog",
+    "abug",
+    "mia"
+   ],
+   "world_angle": false,
+   "lock": true
+  },
+  {
+   "t0": 24.14,
+   "t1": 24.96,
+   "w": 62,
+   "frame": "close",
+   "on": "leof",
+   "angle": 8,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.15,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 24.14,
+     "frame": "close",
+     "angle": 8
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leof"
+   ],
+   "world_angle": false,
+   "lock": true
+  },
+  {
+   "t0": 24.96,
+   "t1": 27.7,
+   "w": 65,
+   "frame": "two",
+   "on": [
+    "leof",
+    "abuf"
+   ],
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 0.92,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 24.96,
+     "frame": "two",
+     "angle": 0
+    },
+    {
+     "t": 26.0,
+     "frame": "two",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leof",
+    "abuf"
+   ],
+   "world_angle": false,
+   "lock": true
+  }
+ ],
+ "cast": {
+  "leof": {
+   "look": "teen",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "shirt": "#e0912c",
+    "scale": 1.0
+   }
+  },
+  "abuf": {
+   "look": "grandpa",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "acc": [],
+    "scale": 0.97,
+    "shirt": "#7a4a6a"
+   }
+  },
+  "leo": {
+   "look": "teen",
+   "at": [
+    0.2,
+    0.5
+   ],
+   "face": "cam",
+   "over": {
+    "shirt": "#e0912c",
+    "scale": 0.86
+   }
+  },
+  "mini": {
+   "look": "grandpa",
+   "at": [
+    0.85,
+    0.9
+   ],
+   "face": "cam",
+   "over": {
+    "acc": [],
+    "scale": 0.15,
+    "shirt": "#7a4a6a"
+   }
+  },
+  "leog": {
+   "look": "teen",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "shirt": "#e0912c",
+    "scale": 1.0
+   }
+  },
+  "abug": {
+   "look": "grandpa",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "acc": [],
+    "scale": 0.97,
+    "shirt": "#7a4a6a"
+   }
+  },
+  "mia": {
+   "look": "girl",
+   "at": "center",
+   "face": "cam"
+  }
+ },
+ "events": [
+  {
+   "w": 0,
+   "who": "leo",
+   "act": "teleport",
+   "to": [
+    0.2,
+    0.5
+   ],
+   "face": 0,
+   "expr": "shock",
+   "look": "cam",
+   "t": 0.05
+  },
+  {
+   "w": 1,
+   "who": "leo",
+   "expr": "sad",
+   "t": 0.47
+  },
+  {
+   "w": 4,
+   "who": "leo",
+   "look": [
+    -2,
+    0.8,
+    2
+   ],
+   "expr": "worried",
+   "t": 1.59
+  },
+  {
+   "w": 6,
+   "who": "leo",
+   "look": [
+    2.5,
+    0.8,
+    2
+   ],
+   "t": 1.91
+  },
+  {
+   "w": 9,
+   "who": "leo",
+   "hold": "letter",
+   "expr": "o",
+   "look": [
+    -0.1,
+    0.7,
+    1.6
+   ],
+   "t": 3.347
+  },
+  {
+   "w": 13,
+   "who": "leo",
+   "expr": "sad",
+   "look": [
+    0,
+    0.7,
+    2.0
+   ],
+   "t": 4.963
+  },
+  {
+   "w": 16,
+   "who": "leo",
+   "expr": "worried",
+   "t": 5.863
+  },
+  {
+   "w": 19,
+   "who": "leo",
+   "expr": "cry",
+   "look": "cam",
+   "hold": null,
+   "t": 7.48
+  },
+  {
+   "w": 22,
+   "who": "leo",
+   "expr": "o",
+   "look": [
+    1.5,
+    0.6,
+    2
+   ],
+   "t": 8.14
+  },
+  {
+   "w": 25,
+   "who": "mini",
+   "act": "teleport",
+   "to": [
+    0.85,
+    0.9
+   ],
+   "face": 0,
+   "expr": "shock",
+   "look": "cam",
+   "say": [
+    25,
+    29
+   ],
+   "hands": false,
+   "t": 9.67
+  },
+  {
+   "w": 27,
+   "who": "mini",
+   "act": "wave",
+   "side": "R",
+   "t": 10.57
+  },
+  {
+   "w": 30,
+   "who": "leo",
+   "expr": "shock",
+   "look": [
+    0.9,
+    0,
+    1.6
+   ],
+   "act": "pop",
+   "t": 11.631
+  },
+  {
+   "w": 33,
+   "who": "mini",
+   "act": "cheer",
+   "expr": "joy",
+   "t": 12.851
+  },
+  {
+   "w": 34,
+   "who": "leo",
+   "expr": "joy",
+   "t": 13.331
+  },
+  {
+   "w": 37,
+   "who": "leo",
+   "expr": "smile",
+   "look": "cam",
+   "act": "confess",
+   "t": 14.368
+  },
+  {
+   "w": 42,
+   "who": "mini",
+   "act": "teleport",
+   "to": [
+    0.75,
+    0.6
+   ],
+   "face": 0,
+   "expr": "joy",
+   "look": "cam",
+   "t": 16.468
+  },
+  {
+   "w": 42,
+   "who": "leo",
+   "act": "walk",
+   "from": [
+    -0.6,
+    0.6
+   ],
+   "to": [
+    -0.2,
+    0.6
+   ],
+   "hold": "icecream",
+   "expr": "grin",
+   "t": 16.468
+  },
+  {
+   "w": 43,
+   "who": "mini",
+   "wear": {
+    "scale": 0.45
+   },
+   "t": 16.628
+  },
+  {
+   "w": 44,
+   "who": "leo",
+   "face": 0,
+   "look": "cam",
+   "hold": null,
+   "expr": "joy",
+   "t": 17.365
+  },
+  {
+   "w": 45,
+   "who": "mini",
+   "wear": {
+    "scale": 0.7
+   },
+   "act": "cheer",
+   "t": 17.465
+  },
+  {
+   "w": 47,
+   "who": "mini",
+   "wear": {
+    "scale": 0.97
+   },
+   "t": 18.345
+  },
+  {
+   "w": 47,
+   "who": "leo",
+   "wear": {
+    "scale": 1.0
+   },
+   "act": "cheer",
+   "t": 18.345
+  },
+  {
+   "w": 50,
+   "who": "leog",
+   "act": "teleport",
+   "to": [
+    -0.5,
+    0.4
+   ],
+   "face": 10,
+   "expr": "neutral",
+   "look": "cam",
+   "say": [
+    50,
+    54
+   ],
+   "hands": false,
+   "t": 19.469
+  },
+  {
+   "w": 50,
+   "who": "abug",
+   "act": "teleport",
+   "to": [
+    0.5,
+    0.4
+   ],
+   "face": -10,
+   "expr": "smile",
+   "look": "cam",
+   "t": 19.469
+  },
+  {
+   "w": 55,
+   "who": "leog",
+   "act": "teleport",
+   "to": [
+    -1.0,
+    0.2
+   ],
+   "face": 0,
+   "expr": "smile",
+   "look": "cam",
+   "t": 21.478
+  },
+  {
+   "w": 55,
+   "who": "abug",
+   "act": "teleport",
+   "to": [
+    1.0,
+    0.2
+   ],
+   "face": 0,
+   "expr": "smile",
+   "look": "cam",
+   "t": 21.478
+  },
+  {
+   "w": 55,
+   "who": "mia",
+   "act": "teleport",
+   "to": [
+    0,
+    1.0
+   ],
+   "face": 0,
+   "expr": "smile",
+   "look": "cam",
+   "t": 21.478
+  },
+  {
+   "w": 58,
+   "who": "leog",
+   "wear": {
+    "scale": 1.75
+   },
+   "expr": "joy",
+   "t": 22.458
+  },
+  {
+   "w": 58,
+   "who": "abug",
+   "wear": {
+    "scale": 1.65
+   },
+   "expr": "joy",
+   "t": 22.458
+  },
+  {
+   "w": 59,
+   "who": "mia",
+   "expr": "o",
+   "t": 23.018
+  },
+  {
+   "w": 60,
+   "who": "leog",
+   "act": "cheer",
+   "jump": false,
+   "t": 23.178
+  },
+  {
+   "w": 61,
+   "who": "mia",
+   "act": "clap",
+   "expr": "joy",
+   "t": 23.498
+  },
+  {
+   "w": 62,
+   "who": "leof",
+   "act": "teleport",
+   "to": [
+    0,
+    0.6
+   ],
+   "face": 0,
+   "expr": "smile",
+   "look": "cam",
+   "t": 24.14
+  },
+  {
+   "w": 63,
+   "who": "leof",
+   "say": [
+    63,
+    65
+   ],
+   "t": 24.32
+  },
+  {
+   "w": 65,
+   "who": "leof",
+   "act": "teleport",
+   "to": [
+    -0.45,
+    0.5
+   ],
+   "face": 0,
+   "look": "cam",
+   "expr": "smile",
+   "t": 24.96
+  },
+  {
+   "w": 65,
+   "who": "abuf",
+   "act": "teleport",
+   "to": [
+    0.5,
+    0.5
+   ],
+   "face": 0,
+   "look": "cam",
+   "expr": "love",
+   "t": 24.96
+  },
+  {
+   "w": 68,
+   "who": "abuf",
+   "act": "wave",
+   "side": "R",
+   "t": 25.76
+  }
+ ],
+ "captions": [
+  {
+   "s": 0.0,
+   "words": [
+    "Llegu\u00e9"
+   ],
+   "e": 0.403
+  },
+  {
+   "s": 0.403,
+   "words": [
+    "tarde."
+   ],
+   "e": 0.963
+  },
+  {
+   "s": 0.963,
+   "words": [
+    "El",
+    "cuarto"
+   ],
+   "e": 1.523
+  },
+  {
+   "s": 1.523,
+   "words": [
+    "de",
+    "mi"
+   ],
+   "e": 1.843
+  },
+  {
+   "s": 1.843,
+   "words": [
+    "abuelo"
+   ],
+   "e": 2.403
+  },
+  {
+   "s": 2.403,
+   "words": [
+    "estaba"
+   ],
+   "e": 2.643
+  },
+  {
+   "s": 2.643,
+   "words": [
+    "vac\u00edo."
+   ],
+   "e": 3.28
+  },
+  {
+   "s": 3.28,
+   "words": [
+    "Solo"
+   ],
+   "e": 3.54
+  },
+  {
+   "s": 3.54,
+   "words": [
+    "quedaba"
+   ],
+   "e": 4.1
+  },
+  {
+   "s": 4.1,
+   "words": [
+    "una",
+    "carta."
+   ],
+   "e": 4.896
+  },
+  {
+   "s": 4.896,
+   "words": [
+    "Si",
+    "lees"
+   ],
+   "e": 5.396
+  },
+  {
+   "s": 5.396,
+   "words": [
+    "esto,"
+   ],
+   "e": 5.796
+  },
+  {
+   "s": 5.796,
+   "words": [
+    "cumpliste"
+   ],
+   "e": 6.436
+  },
+  {
+   "s": 6.436,
+   "words": [
+    "tu"
+   ],
+   "e": 6.676
+  },
+  {
+   "s": 6.676,
+   "words": [
+    "promesa."
+   ],
+   "e": 7.413
+  },
+  {
+   "s": 7.413,
+   "words": [
+    "Llor\u00e9,"
+   ],
+   "e": 7.753
+  },
+  {
+   "s": 7.753,
+   "words": [
+    "hasta"
+   ],
+   "e": 7.913
+  },
+  {
+   "s": 7.913,
+   "words": [
+    "que"
+   ],
+   "e": 8.073
+  },
+  {
+   "s": 8.073,
+   "words": [
+    "escuch\u00e9"
+   ],
+   "e": 8.633
+  },
+  {
+   "s": 8.633,
+   "words": [
+    "una"
+   ],
+   "e": 8.793
+  },
+  {
+   "s": 8.793,
+   "words": [
+    "vocecita."
+   ],
+   "e": 9.603
+  },
+  {
+   "s": 9.603,
+   "words": [
+    "\u00a1Oye!"
+   ],
+   "e": 10.023
+  },
+  {
+   "s": 10.023,
+   "words": [
+    "\u00a1Cuidado,"
+   ],
+   "e": 10.503
+  },
+  {
+   "s": 10.503,
+   "words": [
+    "no",
+    "me"
+   ],
+   "e": 10.823
+  },
+  {
+   "s": 10.823,
+   "words": [
+    "pises!"
+   ],
+   "e": 11.564
+  },
+  {
+   "s": 11.564,
+   "words": [
+    "Segu\u00eda"
+   ],
+   "e": 11.984
+  },
+  {
+   "s": 11.984,
+   "words": [
+    "ah\u00ed."
+   ],
+   "e": 12.464
+  },
+  {
+   "s": 12.464,
+   "words": [
+    "M\u00e1s"
+   ],
+   "e": 12.784
+  },
+  {
+   "s": 12.784,
+   "words": [
+    "peque\u00f1o"
+   ],
+   "e": 13.264
+  },
+  {
+   "s": 13.264,
+   "words": [
+    "que",
+    "un"
+   ],
+   "e": 13.584
+  },
+  {
+   "s": 13.584,
+   "words": [
+    "zapato."
+   ],
+   "e": 14.301
+  },
+  {
+   "s": 14.301,
+   "words": [
+    "Le"
+   ],
+   "e": 14.391
+  },
+  {
+   "s": 14.391,
+   "words": [
+    "promet\u00ed"
+   ],
+   "e": 14.881
+  },
+  {
+   "s": 14.881,
+   "words": [
+    "volver"
+   ],
+   "e": 15.441
+  },
+  {
+   "s": 15.441,
+   "words": [
+    "cada"
+   ],
+   "e": 15.761
+  },
+  {
+   "s": 15.761,
+   "words": [
+    "domingo."
+   ],
+   "e": 16.401
+  },
+  {
+   "s": 16.401,
+   "words": [
+    "Y",
+    "volv\u00ed."
+   ],
+   "e": 17.298
+  },
+  {
+   "s": 17.298,
+   "words": [
+    "Con",
+    "cada"
+   ],
+   "e": 17.718
+  },
+  {
+   "s": 17.718,
+   "words": [
+    "visita,"
+   ],
+   "e": 18.278
+  },
+  {
+   "s": 18.278,
+   "words": [
+    "crec\u00edamos"
+   ],
+   "e": 18.918
+  },
+  {
+   "s": 18.918,
+   "words": [
+    "los",
+    "dos."
+   ],
+   "e": 19.402
+  },
+  {
+   "s": 19.402,
+   "words": [
+    "Cada"
+   ],
+   "e": 19.662
+  },
+  {
+   "s": 19.662,
+   "words": [
+    "promesa"
+   ],
+   "e": 20.222
+  },
+  {
+   "s": 20.222,
+   "words": [
+    "rota",
+    "te"
+   ],
+   "e": 20.782
+  },
+  {
+   "s": 20.782,
+   "words": [
+    "encoge."
+   ],
+   "e": 21.411
+  },
+  {
+   "s": 21.411,
+   "words": [
+    "Pero",
+    "cada"
+   ],
+   "e": 21.911
+  },
+  {
+   "s": 21.911,
+   "words": [
+    "promesa"
+   ],
+   "e": 22.391
+  },
+  {
+   "s": 22.391,
+   "words": [
+    "cumplida"
+   ],
+   "e": 22.951
+  },
+  {
+   "s": 22.951,
+   "words": [
+    "te",
+    "hace"
+   ],
+   "e": 23.431
+  },
+  {
+   "s": 23.431,
+   "words": [
+    "gigante."
+   ],
+   "e": 24.073
+  },
+  {
+   "s": 24.073,
+   "words": [
+    "\u00bfY",
+    "t\u00fa?"
+   ],
+   "e": 24.573
+  },
+  {
+   "s": 24.573,
+   "words": [
+    "\u00bfA",
+    "qui\u00e9n"
+   ],
+   "e": 25.133
+  },
+  {
+   "s": 25.133,
+   "words": [
+    "le",
+    "debes"
+   ],
+   "e": 25.693
+  },
+  {
+   "s": 25.693,
+   "words": [
+    "una",
+    "visita?"
+   ],
+   "e": 27.7
+  }
+ ],
+ "props": [],
+ "lowercase": true,
+ "badge": "CAP\u00cdTULO 4 DE 4",
+ "outro": "Te leo en comentarios",
+ "outro_s": 1.3
+}

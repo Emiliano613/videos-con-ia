@@ -1,0 +1,125 @@
+diff -ru -x __pycache__ orig/shorts-de-bloques/blockyphone/director.py skill/shorts-de-bloques/blockyphone/director.py
+--- orig/shorts-de-bloques/blockyphone/director.py	2026-12-04 18:26:06.000000000 +0000
++++ skill/shorts-de-bloques/blockyphone/director.py	2026-12-28 19:05:29.318561223 +0000
+@@ -98,9 +98,9 @@
+             continue
+         over = c.get('over') or {}
+         if not isinstance(over, dict) or not _num(over.get('bricks', 0), 0, MAX_BRICKS) \
+-                or not _num(over.get('scale', 1), 0.4, 2):
++                or not _num(over.get('scale', 1), 0.1, 2):
+             errs.append('cast %r: "over" needs bricks 0-%d and scale 0.4-2' % (name, MAX_BRICKS))
+-        if not _num(c.get('scale', 1), 0.4, 2):
++        if not _num(c.get('scale', 1), 0.1, 2):
+             errs.append('cast %r: scale must be 0.4-2' % name)
+     for i, sh in enumerate(sb.get('shots', [])):
+         if not isinstance(sh, dict) or not isinstance(sh.get('do', []), list) or not isinstance(sh.get('cast', []), list):
+@@ -251,7 +251,8 @@
+     events.sort(key=lambda e: e['t'])
+     caps = captions(words, dur) if sb.get('captions', True) else []
+     plan = dict(fps=FPS, duration=round(dur, 3), words=words, shots=out_shots, cast=sb['cast'], events=events,
+-                captions=caps, props=sb.get('props', []), lowercase=sb.get('lowercase', True))
++                captions=caps, props=sb.get('props', []), lowercase=sb.get('lowercase', True),
++                badge=sb.get('badge'), outro=sb.get('outro'), outro_s=sb.get('outro_s', 1.2))
+     json.dump(plan, open(os.path.join(project, 'plan.json'), 'w', encoding='utf-8'), indent=1)
+     return plan
+ 
+diff -ru -x __pycache__ orig/shorts-de-bloques/blockyphone/moods.py skill/shorts-de-bloques/blockyphone/moods.py
+--- orig/shorts-de-bloques/blockyphone/moods.py	1980-01-01 00:00:00.000000000 +0000
++++ skill/shorts-de-bloques/blockyphone/moods.py	2026-12-28 19:05:00.335005464 +0000
+@@ -59,11 +59,11 @@
+ MOODS = {
+     'day': dict(),
+     'golden': dict(sky=('#4a62a8', '#d9987a', '#ffcf8c'), sky_el=(60, 22, 0), sun=1.65, sun_col='#ffc480', sun_el=15,
+-                   sun_az=50, hemi=0.4, hemi_sky='#c8bcd8', hemi_ground='#6a5034', fill=0.14, fill_col='#9fb4e8',
+-                   rim=1.7, rim_col='#ffcc8a', fog=(40.0, 160.0), sat=1.02, glow='#ffd49a', practical=0.5,
++                   sun_az=50, hemi=0.52, hemi_sky='#d2c8d8', hemi_ground='#6a5034', fill=0.42, fill_col='#ffdcc0',
++                   rim=1.3, rim_col='#ffcc8a', fog=(40.0, 160.0), sat=1.02, glow='#ffd49a', practical=0.5,
+                    clouds=0.7, cloud_col='#ffd9b0'),
+-    'night': dict(sky=('#070b1c', '#132448', '#28406e'), sky_el=(60, 15, 0), sun=0.32, sun_col='#9fb8ff', sun_el=40,
+-                  sun_az=30, hemi=0.16, hemi_sky='#5a72b0', hemi_ground='#262230', fill=0.08, fill_col='#6d82c8',
++    'night': dict(sky=('#070b1c', '#132448', '#28406e'), sky_el=(60, 15, 0), sun=0.85, sun_col='#c9d2f2', sun_el=40,
++                  sun_az=30, hemi=0.27, hemi_sky='#6d82ba', hemi_ground='#262230', fill=0.2, fill_col='#a9b2d8',
+                   rim=0.9, rim_col='#a9c4ff', fog=(18.0, 70.0), sat=0.95, stars=1.0, glow='#9fb4e8', practical=1.0,
+                   windows_lit=True, clouds=0.35, cloud_col='#2a3654'),
+     'space': dict(sky=('#000003', '#05060f', '#141a33'), sky_el=(60, 10, 0), sun=1.7, sun_col='#fff6ea', sun_el=28,
+diff -ru -x __pycache__ orig/shorts-de-bloques/blockyphone/props.py skill/shorts-de-bloques/blockyphone/props.py
+--- orig/shorts-de-bloques/blockyphone/props.py	2026-12-04 14:20:36.000000000 +0000
++++ skill/shorts-de-bloques/blockyphone/props.py	2026-12-28 18:21:07.356616886 +0000
+@@ -445,7 +445,7 @@
+     if name.startswith('sign:'):
+         words = name.split(':', 1)[1]
+         w = max(0.5, 0.12 + 0.09 * len(words))
+-        return mk([(rbox(w, 0.34, 0.03, '#f2efe6', r=0.02, seg=1), T(0, 0.3, 0.06), 'paint',
+-                    {'decals': {'front': [text(words, 0.14, '#1e2230')]}}),
+-                   (box(0.03, 0.4, 0.03, '#8a6a4a', y0=True), T(0, -0.05, 0.06), 'wood', {})])
++        return mk([(rbox(w, 0.34, 0.03, '#f2efe6', r=0.02, seg=1), T(0.18, 0.14, 0.06), 'paint',
++                    {'decals': {'front': [text(words, 0.095, '#1e2230')]}}),
++                   (box(0.03, 0.4, 0.03, '#8a6a4a', y0=True), T(0.18, -0.15, 0.06), 'wood', {})])
+     return None
+diff -ru -x __pycache__ orig/shorts-de-bloques/blockyphone/render.py skill/shorts-de-bloques/blockyphone/render.py
+--- orig/shorts-de-bloques/blockyphone/render.py	1980-01-01 00:00:00.000000000 +0000
++++ skill/shorts-de-bloques/blockyphone/render.py	2026-12-28 19:05:00.335258781 +0000
+@@ -214,7 +214,7 @@
+     cmd = [ffmpeg_exe(), '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (rt.w, rt.h),
+            '-r', str(rt.plan['fps']), '-i', '-'] + \
+           (['-vf', 'scale=%d:%d:flags=lanczos' % (ow, oh)] if (ow, oh) != (rt.w, rt.h) else []) + ['-c:v', 'libx264',
+-           '-preset', 'veryfast', '-crf', '17', '-pix_fmt', 'yuv420p', '-threads', '1', '-x264-params',
++           '-preset', 'veryfast', '-crf', '13', '-pix_fmt', 'yuv420p', '-threads', '1', '-x264-params',
+            'keyint=%d' % SEG, tmp]
+     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+     t0 = time.time()
+@@ -329,7 +329,7 @@
+     video = os.path.join(project, '_video.mp4')
+     # re-encode the joined segments on a fixed 30 fps clock (copying segment timestamps drifts to 29.8 fps)
+     subprocess.run([ffmpeg_exe(), '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-vf',
+-                    'fps=%d' % plan['fps'], '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p',
++                    'fps=%d' % plan['fps'], '-c:v', 'libx264', '-preset', 'slow', '-crf', '15', '-pix_fmt', 'yuv420p',
+                     '-t', '%.3f' % plan['duration'], video], check=True)
+     mix = audio.build_mix(project, plan['duration'])
+     out = os.path.join(project, out_name or ('draft.mp4' if quality == 'draft' else 'final.mp4'))
+diff -ru -x __pycache__ orig/shorts-de-bloques/blockyphone/sets.py skill/shorts-de-bloques/blockyphone/sets.py
+--- orig/shorts-de-bloques/blockyphone/sets.py	2026-12-04 14:20:26.000000000 +0000
++++ skill/shorts-de-bloques/blockyphone/sets.py	2026-12-28 18:19:42.471744480 +0000
+@@ -120,7 +120,7 @@
+     objs += P.bookshelf(W - 0.25, -0.6, -math.pi / 2, seed=4) + P.plant(-W + 0.45, 0.8, seed=5, s=1.2)
+     objs += P.rug(0.0, -0.2, 2.6, 1.8, '#8a3a4a') + P.wardrobe(-W + 0.35, -0.6, math.pi / 2)
+     lights = [((3.0, 1.15, -D + 0.5), WARM, 1.4, 3.5), ((2.4, 1.05, -D + 0.6), COOL, 0.8, 2.6),
+-              ((0.0, Hh - 0.2, 0.0), to_lin(hexc('#ffe8c8')), 0.6 if night else 0.3, 7.0)]
++              ((0.0, Hh - 0.2, 0.0), to_lin(hexc('#ffe8c8')), 2.8 if night else 0.3, 7.0)]
+     return dict(objs=objs, spots=SPOTS['room'], lights=lights, interior=True, fg='room')
+ 
+ 
+diff -ru -x __pycache__ orig/shorts-de-bloques/blockyphone/text.py skill/shorts-de-bloques/blockyphone/text.py
+--- orig/shorts-de-bloques/blockyphone/text.py	1980-01-01 00:00:00.000000000 +0000
++++ skill/shorts-de-bloques/blockyphone/text.py	2026-12-28 19:06:11.565473740 +0000
+@@ -42,7 +42,30 @@
+         s = ' '.join(cap['words'])
+         return s.lower() if self.plan.get('lowercase', True) else s
+ 
++    def badge(self, c, t):
++        """Chapter pill (top, always) and the 'continues' line (last second)."""
++        def pill(txt, size, y, bg, s=1.0):
++            f = skia.Font(skia.Typeface.MakeFromFile(FONT), size)
++            w = f.measureText(txt)
++            h = size * 1.75
++            c.save()
++            c.translate(540, y)
++            c.scale(s, s)
++            c.drawRoundRect(skia.Rect.MakeXYWH(-w / 2 - size * .75, -h / 2, w + size * 1.5, h), h / 2, h / 2,
++                            skia.Paint(AntiAlias=True, Color=bg))
++            c.drawString(txt, -w / 2, size * .36, f, self.fill)
++            c.restore()
++        c.save()
++        c.scale(self.k, self.k)
++        if self.plan.get('badge'):
++            pill(self.plan['badge'], 40, 190, skia.ColorSetARGB(215, 18, 16, 24))
++        t0 = self.plan['duration'] - self.plan.get('outro_s', 1.2)
++        if self.plan.get('outro') and t >= t0:
++            pill(self.plan['outro'], 56, 330, skia.ColorSetARGB(255, 214, 58, 60), min(1.0, .5 + (t - t0) / .24))
++        c.restore()
++
+     def draw(self, c, t):
++        self.badge(c, t)
+         cap = chunk_at(self.plan.get('captions', []), t)
+         if not cap:
+             return
