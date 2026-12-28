@@ -1,0 +1,10 @@
+{
+ "segments": 22,
+ "frames": 644,
+ "render_seconds_sum": 1565.5,
+ "s_per_frame": 2.431,
+ "workers": 4,
+ "cpus": 4,
+ "render_size": "1080x1920",
+ "quality": "final"
+}
