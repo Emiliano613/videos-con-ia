@@ -52,6 +52,6 @@ S=[
  sh(141,'wide',D,[(141,D,tp(0,-.9,180,look=[0,3,-4])),pr(141,D)],0,cast=[D],world_angle=True,dist=1.05,**IG('golden')),
  sh(143,'face',D,[(143,D,tp(0,-1.0,0,expr='peace',**CAM))],0,dist=1.15),
  sh(146,'close',P,[(146,P,tp(0,-1.2,0,expr='smile',**CAM,say=[146,150])),(147,P,dict(act='confess'))],6,cast=[P]),
- sh(150,'two',[M,P,D],[(150,P,tp(0,-1.3,0,expr='smile',**CAM)),(150,D,tp(.95,-.9,0,expr='smile',**CAM)),(150,D,H),(150,M,tp(-.95,-.9,0,expr='smile',**CAM)),(150,M,H),(151,D,dict(act='wave',side='R'))],0,cast=[M,P,D]),
+ sh(150,'two',[M,P,D],[(150,P,tp(0,-1.3,0,expr='smile',**CAM)),(150,D,tp(.95,-.9,0,expr='smile',**CAM)),(150,D,H),(150,M,tp(-.95,-.9,0,expr='smile',**CAM)),(150,M,H),(151,D,dict(act='wave',side='R'))],0,cast=[M,P,D],dist=1.32),
 ]
 json.dump(dict(title="¿Cómo debemos orar?",set="room",mood="night",end_pad=1.8,cast=cast,shots=S,outro="¿Por quién oras hoy?",outro_s=2.6),open(R+'storyboard.json','w'),ensure_ascii=False,indent=1)

@@ -196,7 +196,16 @@ diff -ruN -x __pycache__ /tmp/claude-0/s/540702409930/scratchpad/orig/shorts-de-
              'jump': (g_jump, 0.9), 'clap': (g_clap, 1.4), 'pop': (g_pop, 0.8), 'cry': (g_cry, 1.8),
 diff -ruN -x __pycache__ /tmp/claude-0/s/540702409930/scratchpad/orig/shorts-de-bloques/blockyphone/props.py /tmp/claude-0/s/540702409930/scratchpad/skill/shorts-de-bloques/blockyphone/props.py
 --- /tmp/claude-0/s/540702409930/scratchpad/orig/shorts-de-bloques/blockyphone/props.py	2026-12-04 14:20:36.000000000 +0000
-+++ /tmp/claude-0/s/540702409930/scratchpad/skill/shorts-de-bloques/blockyphone/props.py	2026-12-28 18:21:07.356616886 +0000
++++ /tmp/claude-0/s/540702409930/scratchpad/skill/shorts-de-bloques/blockyphone/props.py	2026-12-29 08:08:30.684844549 +0000
+@@ -258,7 +258,7 @@
+     M = at(x, z, yaw)
+     return [Obj(rbox(1.2, 0.35, 2.1, '#8a5a34', r=0.03, seg=1, y0=True), M, mat='wood', contact=0.15),
+             Obj(rbox(1.15, 0.22, 2.0, '#f2efe8', r=0.08, seg=2), M @ T(0, 0.46, 0), mat='matte'),
+-            Obj(rbox(1.18, 0.12, 1.4, col, r=0.05, seg=2), M @ T(0, 0.6, 0.3), mat='matte'),
++            Obj(rbox(1.18, 0.12, 1.4, col, r=0.05, seg=2), M @ T(0, 0.6, 0.3), mat='matte', bias=-0.15),
+             Obj(rbox(0.75, 0.16, 0.38, '#ffffff', r=0.07, seg=2), M @ T(0, 0.65, -0.75), mat='matte'),
+             Obj(rbox(1.2, 0.8, 0.08, '#8a5a34', r=0.03, seg=1, y0=True), M @ T(0, 0, -1.05), mat='wood')]
+ 
 @@ -445,7 +445,7 @@
      if name.startswith('sign:'):
          words = name.split(':', 1)[1]
