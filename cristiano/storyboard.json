@@ -1,0 +1,1624 @@
+{
+ "title": "¿Cómo es vivir como cristiano?",
+ "set": "church",
+ "mood": "day",
+ "end_pad": 1.3,
+ "cast": {
+  "past": {
+   "look": "dad",
+   "at": [
+    0,
+    -1.2
+   ],
+   "face": "cam",
+   "over": {
+    "top": "jacket",
+    "shirt": "#2b3f6b",
+    "inner": "#f4f0e6",
+    "sleeve": 1.68,
+    "acc": [],
+    "scale": 1.0,
+    "pants": "#3a3a44"
+   }
+  },
+  "dani": {
+   "look": "friend",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "acc": [],
+    "shirt": "#2f9a86",
+    "scale": 0.92
+   }
+  },
+  "malo": {
+   "look": "teen",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "shirt": "#4a4a58",
+    "hair": "#8a5a2a",
+    "scale": 0.95
+   }
+  },
+  "malo2": {
+   "look": "teen",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "shirt": "#6a4a3a",
+    "hair_style": "short",
+    "scale": 0.95
+   }
+  },
+  "clerk": {
+   "look": "clerk",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "acc": []
+   }
+  },
+  "viejo": {
+   "look": "grandpa",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "acc": [
+     "beanie"
+    ],
+    "beanie": "#5a6a7a",
+    "shirt": "#6a5a48",
+    "scale": 0.95
+   }
+  },
+  "mia": {
+   "look": "girl",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "acc": []
+   }
+  }
+ },
+ "shots": [
+  {
+   "w": 0,
+   "frame": "close",
+   "on": "past",
+   "angle": -6,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "past"
+   ],
+   "dist": 1.15,
+   "set": "church",
+   "mood": "day",
+   "set_args": {},
+   "do": [
+    {
+     "w": 0,
+     "who": "past",
+     "expr": "worried",
+     "look": "cam",
+     "say": [
+      0,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "w": 4,
+   "frame": "medium",
+   "on": "past",
+   "angle": 8,
+   "lock": true,
+   "fg": false,
+   "dist": 1.15,
+   "do": [
+    {
+     "w": 4,
+     "who": "past",
+     "act": "point",
+     "side": "R"
+    }
+   ]
+  },
+  {
+   "w": 7,
+   "frame": "close",
+   "on": "past",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "do": [
+    {
+     "w": 7,
+     "who": "past",
+     "act": "shake",
+     "expr": "smile"
+    }
+   ]
+  },
+  {
+   "w": 11,
+   "frame": "full",
+   "on": "dani",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "dani"
+   ],
+   "set": "street",
+   "mood": "day",
+   "set_args": {},
+   "do": [
+    {
+     "w": 11,
+     "who": "dani",
+     "act": "teleport",
+     "to": [
+      0,
+      0.2
+     ],
+     "face": 0,
+     "expr": "smile",
+     "look": "cam"
+    },
+    {
+     "w": 12,
+     "who": "dani",
+     "act": "wave",
+     "side": "R"
+    }
+   ]
+  },
+  {
+   "w": 14,
+   "frame": "two",
+   "on": [
+    "mia",
+    "dani"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "dani",
+    "mia"
+   ],
+   "height": "low",
+   "set": "church",
+   "mood": "day",
+   "set_args": {},
+   "do": [
+    {
+     "w": 14,
+     "who": "dani",
+     "act": "teleport",
+     "to": [
+      0.5,
+      -1.2
+     ],
+     "face": 0,
+     "expr": "joy",
+     "look": [
+      0.3,
+      2.6,
+      3
+     ],
+     "hold": "book"
+    },
+    {
+     "w": 14,
+     "who": "mia",
+     "act": "teleport",
+     "to": [
+      -0.5,
+      -1.2
+     ],
+     "face": 0,
+     "expr": "joy",
+     "look": [
+      0,
+      2.4,
+      3
+     ]
+    },
+    {
+     "w": 15,
+     "who": "mia",
+     "act": "clap"
+    }
+   ]
+  },
+  {
+   "w": 16,
+   "frame": "close",
+   "on": "dani",
+   "angle": -10,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "dani"
+   ],
+   "do": [
+    {
+     "w": 16,
+     "who": "dani",
+     "say": [
+      16,
+      19
+     ],
+     "hands": false
+    }
+   ]
+  },
+  {
+   "w": 20,
+   "frame": "full",
+   "on": "dani",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "dani"
+   ],
+   "world_angle": true,
+   "set": "street",
+   "mood": "day",
+   "set_args": {},
+   "do": [
+    {
+     "w": 20,
+     "who": "dani",
+     "act": "walk",
+     "from": [
+      -1.2,
+      0.3
+     ],
+     "to": [
+      0.1,
+      0.3
+     ],
+     "expr": "smile",
+     "hold": null
+    }
+   ]
+  },
+  {
+   "w": 23,
+   "frame": "two",
+   "on": [
+    "malo",
+    "malo2"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "malo",
+    "malo2"
+   ],
+   "do": [
+    {
+     "w": 23,
+     "who": "malo",
+     "act": "teleport",
+     "to": [
+      -0.5,
+      0.3
+     ],
+     "face": 10,
+     "expr": "grin",
+     "look": "cam"
+    },
+    {
+     "w": 23,
+     "who": "malo2",
+     "act": "teleport",
+     "to": [
+      0.5,
+      0.3
+     ],
+     "face": -10,
+     "expr": "joy",
+     "look": "cam"
+    },
+    {
+     "w": 24,
+     "who": "malo",
+     "act": "point",
+     "side": "R"
+    },
+    {
+     "w": 25,
+     "who": "malo2",
+     "act": "clap"
+    }
+   ]
+  },
+  {
+   "w": 28,
+   "frame": "close",
+   "on": "dani",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "dani"
+   ],
+   "do": [
+    {
+     "w": 28,
+     "who": "dani",
+     "act": "teleport",
+     "to": [
+      0.1,
+      0.3
+     ],
+     "face": 0,
+     "expr": "sad",
+     "look": "cam"
+    },
+    {
+     "w": 30,
+     "who": "dani",
+     "expr": "angry"
+    }
+   ]
+  },
+  {
+   "w": 31,
+   "frame": "two",
+   "on": [
+    "malo",
+    "dani"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "malo",
+    "dani"
+   ],
+   "do": [
+    {
+     "w": 31,
+     "who": "malo",
+     "act": "teleport",
+     "to": [
+      -0.6,
+      0.3
+     ],
+     "face": 40,
+     "expr": "sly",
+     "look": [
+      0.6,
+      1.5,
+      1.4
+     ]
+    },
+    {
+     "w": 31,
+     "who": "dani",
+     "act": "teleport",
+     "to": [
+      0.6,
+      0.3
+     ],
+     "face": -40,
+     "expr": "angry",
+     "look": [
+      -0.6,
+      1.5,
+      1.4
+     ]
+    }
+   ]
+  },
+  {
+   "w": 34,
+   "frame": "medium",
+   "on": "past",
+   "angle": -8,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "past"
+   ],
+   "set": "church",
+   "mood": "day",
+   "set_args": {},
+   "do": [
+    {
+     "w": 34,
+     "who": "past",
+     "expr": "neutral",
+     "say": [
+      34,
+      45
+     ]
+    },
+    {
+     "w": 37,
+     "who": "past",
+     "act": "shake"
+    }
+   ]
+  },
+  {
+   "w": 40,
+   "frame": "close",
+   "on": "past",
+   "angle": 8,
+   "lock": true,
+   "fg": false,
+   "do": [
+    {
+     "w": 40,
+     "who": "past",
+     "expr": "smile"
+    }
+   ]
+  },
+  {
+   "w": 42,
+   "frame": "two",
+   "on": [
+    "malo",
+    "dani"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "malo",
+    "dani"
+   ],
+   "set": "street",
+   "mood": "golden",
+   "set_args": {},
+   "do": [
+    {
+     "w": 42,
+     "who": "malo",
+     "act": "teleport",
+     "to": [
+      -0.6,
+      0.3
+     ],
+     "face": 40,
+     "expr": "sad",
+     "look": [
+      0.6,
+      1.5,
+      1.4
+     ]
+    },
+    {
+     "w": 42,
+     "who": "dani",
+     "act": "teleport",
+     "to": [
+      0.6,
+      0.3
+     ],
+     "face": -40,
+     "expr": "smile",
+     "look": [
+      -0.6,
+      1.5,
+      1.4
+     ]
+    },
+    {
+     "w": 43,
+     "who": "dani",
+     "act": "confess"
+    },
+    {
+     "w": 45,
+     "who": "malo",
+     "expr": "o"
+    }
+   ]
+  },
+  {
+   "w": 46,
+   "frame": "two",
+   "on": [
+    "clerk",
+    "dani"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "clerk",
+    "dani"
+   ],
+   "set": "shop",
+   "mood": "day",
+   "set_args": {
+    "sign": "TIENDA"
+   },
+   "do": [
+    {
+     "w": 46,
+     "who": "clerk",
+     "act": "teleport",
+     "to": [
+      -0.55,
+      0.3
+     ],
+     "face": 25,
+     "expr": "smile",
+     "look": [
+      0.6,
+      1.4,
+      1.4
+     ]
+    },
+    {
+     "w": 46,
+     "who": "dani",
+     "act": "teleport",
+     "to": [
+      0.55,
+      0.3
+     ],
+     "face": -25,
+     "expr": "smile",
+     "look": [
+      -0.5,
+      1.4,
+      1.4
+     ]
+    }
+   ]
+  },
+  {
+   "w": 49,
+   "frame": "close",
+   "on": "dani",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "dani"
+   ],
+   "dist": 1.2,
+   "do": [
+    {
+     "w": 49,
+     "who": "dani",
+     "face": 0,
+     "hold": "money",
+     "expr": "o",
+     "look": [
+      -0.1,
+      1.0,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "w": 54,
+   "frame": "close",
+   "on": "dani",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "dist": 1.15,
+   "do": [
+    {
+     "w": 54,
+     "who": "dani",
+     "expr": "sly",
+     "look": [
+      2.5,
+      1.4,
+      2
+     ]
+    },
+    {
+     "w": 56,
+     "who": "dani",
+     "look": [
+      -2.5,
+      1.4,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "w": 58,
+   "frame": "two",
+   "on": [
+    "clerk",
+    "dani"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "clerk",
+    "dani"
+   ],
+   "dist": 0.95,
+   "do": [
+    {
+     "w": 58,
+     "who": "clerk",
+     "expr": "shock"
+    },
+    {
+     "w": 58,
+     "who": "dani",
+     "face": -25,
+     "look": [
+      -0.5,
+      1.4,
+      1.4
+     ],
+     "expr": "smile",
+     "act": "confess"
+    },
+    {
+     "w": 61,
+     "who": "dani",
+     "hold": null,
+     "expr": "joy"
+    },
+    {
+     "w": 61,
+     "who": "clerk",
+     "expr": "joy",
+     "hold": "money"
+    }
+   ]
+  },
+  {
+   "w": 62,
+   "frame": "full",
+   "on": "viejo",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "viejo",
+    "malo"
+   ],
+   "set": "street",
+   "mood": "golden",
+   "set_args": {},
+   "world_angle": true,
+   "do": [
+    {
+     "w": 62,
+     "who": "viejo",
+     "act": "teleport",
+     "to": [
+      4.2,
+      -0.92
+     ],
+     "face": 0,
+     "expr": "sad",
+     "look": [
+      4.2,
+      0.5,
+      2
+     ]
+    },
+    {
+     "w": 62,
+     "who": "viejo",
+     "act": "sit",
+     "h": 0.49
+    },
+    {
+     "w": 62,
+     "who": "malo",
+     "act": "walk",
+     "from": [
+      2.9,
+      0.5
+     ],
+     "to": [
+      5.5,
+      0.5
+     ],
+     "expr": "neutral"
+    }
+   ]
+  },
+  {
+   "w": 66,
+   "frame": "close",
+   "on": "viejo",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "viejo"
+   ],
+   "do": [
+    {
+     "w": 66,
+     "who": "viejo",
+     "expr": "sad",
+     "look": "cam"
+    }
+   ]
+  },
+  {
+   "w": 69,
+   "frame": "two",
+   "on": [
+    "viejo",
+    "dani"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "viejo",
+    "dani"
+   ],
+   "world_angle": true,
+   "dist": 0.95,
+   "do": [
+    {
+     "w": 69,
+     "who": "viejo",
+     "act": "teleport",
+     "to": [
+      3.75,
+      -0.92
+     ],
+     "face": 0,
+     "expr": "o",
+     "look": [
+      4.7,
+      1.0,
+      0.6
+     ]
+    },
+    {
+     "w": 69,
+     "who": "viejo",
+     "act": "sit",
+     "h": 0.49
+    },
+    {
+     "w": 69,
+     "who": "dani",
+     "act": "teleport",
+     "to": [
+      4.68,
+      -0.92
+     ],
+     "face": 0,
+     "expr": "smile",
+     "look": [
+      3.7,
+      1.0,
+      0.6
+     ]
+    },
+    {
+     "w": 69,
+     "who": "dani",
+     "act": "sit",
+     "h": 0.49
+    },
+    {
+     "w": 72,
+     "who": "viejo",
+     "expr": "joy"
+    }
+   ]
+  },
+  {
+   "w": 75,
+   "frame": "close",
+   "on": "past",
+   "angle": 8,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "past"
+   ],
+   "set": "church",
+   "mood": "day",
+   "set_args": {},
+   "do": [
+    {
+     "w": 75,
+     "who": "past",
+     "expr": "worried",
+     "say": [
+      75,
+      84
+     ]
+    },
+    {
+     "w": 79,
+     "who": "past",
+     "act": "shake",
+     "expr": "smile"
+    }
+   ]
+  },
+  {
+   "w": 80,
+   "frame": "close",
+   "on": "dani",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "dani"
+   ],
+   "set": "room",
+   "mood": "night",
+   "set_args": {
+    "poster": "FE",
+    "wall": "#8f9cb8"
+   },
+   "do": [
+    {
+     "w": 80,
+     "who": "dani",
+     "act": "teleport",
+     "to": [
+      0,
+      0.2
+     ],
+     "face": 0,
+     "expr": "angry",
+     "look": "cam"
+    }
+   ]
+  },
+  {
+   "w": 83,
+   "frame": "medium",
+   "on": "dani",
+   "angle": 10,
+   "lock": true,
+   "fg": false,
+   "do": [
+    {
+     "w": 83,
+     "who": "dani",
+     "act": "facepalm",
+     "expr": "sad"
+    }
+   ]
+  },
+  {
+   "w": 85,
+   "frame": "full",
+   "on": "dani",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "height": "high",
+   "do": [
+    {
+     "w": 85,
+     "who": "dani",
+     "expr": "sad",
+     "look": [
+      0.3,
+      0.2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "w": 89,
+   "frame": "face",
+   "on": "dani",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "dist": 1.1,
+   "do": [
+    {
+     "w": 89,
+     "who": "dani",
+     "expr": "cry",
+     "look": "cam",
+     "say": [
+      89,
+      93
+     ],
+     "hands": false
+    }
+   ]
+  },
+  {
+   "w": 94,
+   "frame": "medium",
+   "on": "past",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "past"
+   ],
+   "dist": 1.1,
+   "set": "church",
+   "mood": "golden",
+   "set_args": {},
+   "do": [
+    {
+     "w": 94,
+     "who": "past",
+     "act": "teleport",
+     "to": [
+      -0.45,
+      -1.2
+     ],
+     "face": 0,
+     "hold": "book",
+     "expr": "smile",
+     "look": "cam",
+     "say": [
+      94,
+      117
+     ]
+    }
+   ]
+  },
+  {
+   "w": 98,
+   "frame": "wide",
+   "on": "dani",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "dani"
+   ],
+   "dist": 0.92,
+   "set": "church",
+   "mood": "golden",
+   "set_args": {
+    "verse": "PROVERBIOS 24:16"
+   },
+   "do": [
+    {
+     "w": 98,
+     "who": "dani",
+     "act": "teleport",
+     "to": [
+      0,
+      -1.0
+     ],
+     "face": 0,
+     "expr": "sad",
+     "look": [
+      0,
+      0.3,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "w": 100,
+   "frame": "full",
+   "on": "dani",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "set": "church",
+   "mood": "golden",
+   "set_args": {},
+   "do": [
+    {
+     "w": 100,
+     "who": "dani",
+     "act": "stagger",
+     "dur": 1.0,
+     "expr": "cry"
+    }
+   ]
+  },
+  {
+   "w": 103,
+   "frame": "full",
+   "on": "dani",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "height": "low",
+   "do": [
+    {
+     "w": 103,
+     "who": "dani",
+     "expr": "smile",
+     "look": "cam"
+    },
+    {
+     "w": 105,
+     "who": "dani",
+     "act": "cheer",
+     "expr": "joy"
+    }
+   ]
+  },
+  {
+   "w": 108,
+   "frame": "medium",
+   "on": "past",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "past"
+   ],
+   "dist": 1.25,
+   "set": "church",
+   "mood": "golden",
+   "set_args": {
+    "verse": "LUCAS 9:23"
+   },
+   "do": [
+    {
+     "w": 108,
+     "who": "past",
+     "act": "teleport",
+     "to": [
+      0,
+      -1.0
+     ],
+     "face": 0,
+     "expr": "neutral"
+    }
+   ]
+  },
+  {
+   "w": 111,
+   "frame": "wide",
+   "on": "dani",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "dani"
+   ],
+   "world_angle": true,
+   "dist": 1.12,
+   "set": "church",
+   "mood": "golden",
+   "set_args": {},
+   "do": [
+    {
+     "w": 111,
+     "who": "dani",
+     "act": "teleport",
+     "to": [
+      0,
+      -0.8
+     ],
+     "face": 180,
+     "hold": null,
+     "look": [
+      0,
+      3,
+      -4
+     ]
+    }
+   ]
+  },
+  {
+   "w": 116,
+   "frame": "close",
+   "on": "past",
+   "angle": -8,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "past"
+   ],
+   "do": [
+    {
+     "w": 116,
+     "who": "past",
+     "act": "teleport",
+     "to": [
+      0,
+      -1.2
+     ],
+     "face": 0,
+     "hold": null,
+     "expr": "smile"
+    },
+    {
+     "w": 117,
+     "who": "past",
+     "act": "nod"
+    }
+   ]
+  },
+  {
+   "w": 118,
+   "frame": "full",
+   "on": "dani",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "dani"
+   ],
+   "world_angle": true,
+   "set": "street",
+   "mood": "day",
+   "set_args": {},
+   "do": [
+    {
+     "w": 118,
+     "who": "dani",
+     "act": "walk",
+     "from": [
+      -0.9,
+      0.3
+     ],
+     "to": [
+      0.5,
+      0.3
+     ],
+     "expr": "smile",
+     "look": "cam"
+    }
+   ]
+  },
+  {
+   "w": 120,
+   "frame": "close",
+   "on": "past",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "past"
+   ],
+   "set": "church",
+   "mood": "day",
+   "set_args": {},
+   "do": [
+    {
+     "w": 120,
+     "who": "past",
+     "act": "shake",
+     "expr": "smile",
+     "say": [
+      120,
+      128
+     ]
+    }
+   ]
+  },
+  {
+   "w": 124,
+   "frame": "medium",
+   "on": "past",
+   "angle": -10,
+   "lock": true,
+   "fg": false,
+   "do": [
+    {
+     "w": 124,
+     "who": "past",
+     "act": "confess",
+     "expr": "smile"
+    }
+   ]
+  },
+  {
+   "w": 129,
+   "frame": "two",
+   "on": [
+    "viejo",
+    "dani"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "viejo",
+    "dani"
+   ],
+   "set": "street",
+   "mood": "golden",
+   "set_args": {},
+   "do": [
+    {
+     "w": 129,
+     "who": "viejo",
+     "act": "teleport",
+     "to": [
+      -0.5,
+      0.3
+     ],
+     "face": 15,
+     "expr": "love",
+     "look": [
+      0.5,
+      1.4,
+      1.4
+     ]
+    },
+    {
+     "w": 129,
+     "who": "dani",
+     "act": "teleport",
+     "to": [
+      0.5,
+      0.3
+     ],
+     "face": -15,
+     "expr": "smile",
+     "look": [
+      -0.5,
+      1.4,
+      1.4
+     ],
+     "hold": "box"
+    }
+   ]
+  },
+  {
+   "w": 133,
+   "frame": "two",
+   "on": [
+    "malo",
+    "dani"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "malo",
+    "dani"
+   ],
+   "do": [
+    {
+     "w": 133,
+     "who": "malo",
+     "act": "teleport",
+     "to": [
+      -0.5,
+      0.3
+     ],
+     "face": 20,
+     "expr": "cry",
+     "look": [
+      0.5,
+      1.4,
+      1.4
+     ]
+    },
+    {
+     "w": 133,
+     "who": "dani",
+     "act": "teleport",
+     "to": [
+      0.5,
+      0.3
+     ],
+     "face": -20,
+     "expr": "smile",
+     "look": [
+      -0.5,
+      1.4,
+      1.4
+     ],
+     "hold": null
+    },
+    {
+     "w": 135,
+     "who": "dani",
+     "act": "confess"
+    },
+    {
+     "w": 136,
+     "who": "malo",
+     "expr": "smile"
+    }
+   ]
+  },
+  {
+   "w": 137,
+   "frame": "full",
+   "on": "dani",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "dani"
+   ],
+   "set": "church",
+   "mood": "golden",
+   "set_args": {},
+   "do": [
+    {
+     "w": 137,
+     "who": "dani",
+     "act": "teleport",
+     "to": [
+      0,
+      -1.4
+     ],
+     "face": 0,
+     "expr": "sad",
+     "look": [
+      0,
+      0.3,
+      2
+     ]
+    },
+    {
+     "w": 139,
+     "who": "dani",
+     "expr": "smile",
+     "look": [
+      0,
+      2.6,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "w": 142,
+   "frame": "wide",
+   "on": "dani",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "world_angle": true,
+   "dist": 1.12,
+   "do": [
+    {
+     "w": 142,
+     "who": "dani",
+     "act": "teleport",
+     "to": [
+      0,
+      -0.8
+     ],
+     "face": 180,
+     "look": [
+      0,
+      3,
+      -4
+     ]
+    },
+    {
+     "w": 143,
+     "who": "dani",
+     "act": "cheer",
+     "jump": false
+    }
+   ]
+  },
+  {
+   "w": 147,
+   "frame": "close",
+   "on": "past",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "past"
+   ],
+   "do": [
+    {
+     "w": 147,
+     "who": "past",
+     "expr": "worried",
+     "look": "cam",
+     "say": [
+      147,
+      171
+     ]
+    }
+   ]
+  },
+  {
+   "w": 152,
+   "frame": "close",
+   "on": "dani",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "dani"
+   ],
+   "set": "room",
+   "mood": "night",
+   "set_args": {
+    "poster": "FE",
+    "wall": "#8f9cb8"
+   },
+   "do": [
+    {
+     "w": 152,
+     "who": "dani",
+     "act": "teleport",
+     "to": [
+      0,
+      0.2
+     ],
+     "face": 0,
+     "expr": "cry",
+     "look": [
+      0.3,
+      0.6,
+      2
+     ]
+    },
+    {
+     "w": 153,
+     "who": "dani",
+     "look": "cam"
+    }
+   ]
+  },
+  {
+   "w": 155,
+   "frame": "medium",
+   "on": "past",
+   "angle": -8,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "past"
+   ],
+   "set": "church",
+   "mood": "golden",
+   "set_args": {},
+   "do": [
+    {
+     "w": 155,
+     "who": "past",
+     "expr": "smile"
+    },
+    {
+     "w": 156,
+     "who": "past",
+     "act": "shake"
+    }
+   ]
+  },
+  {
+   "w": 161,
+   "frame": "full",
+   "on": "dani",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "dani"
+   ],
+   "world_angle": true,
+   "dist": 1.25,
+   "do": [
+    {
+     "w": 161,
+     "who": "dani",
+     "act": "run",
+     "from": [
+      -0.1,
+      1.6
+     ],
+     "to": [
+      0,
+      -1.4
+     ]
+    }
+   ]
+  },
+  {
+   "w": 164,
+   "frame": "close",
+   "on": "past",
+   "angle": 6,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "past"
+   ],
+   "do": [
+    {
+     "w": 164,
+     "who": "past",
+     "expr": "smile",
+     "act": "confess"
+    }
+   ]
+  },
+  {
+   "w": 168,
+   "frame": "two",
+   "on": [
+    "mia",
+    "past",
+    "dani"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "mia",
+    "past",
+    "dani"
+   ],
+   "dist": 1.0,
+   "do": [
+    {
+     "w": 168,
+     "who": "past",
+     "act": "teleport",
+     "to": [
+      0,
+      -1.3
+     ],
+     "face": 0,
+     "expr": "smile",
+     "look": "cam"
+    },
+    {
+     "w": 168,
+     "who": "dani",
+     "act": "teleport",
+     "to": [
+      0.95,
+      -0.9
+     ],
+     "face": 0,
+     "expr": "joy",
+     "look": "cam"
+    },
+    {
+     "w": 168,
+     "who": "mia",
+     "act": "teleport",
+     "to": [
+      -0.95,
+      -0.9
+     ],
+     "face": 0,
+     "expr": "joy",
+     "look": "cam"
+    },
+    {
+     "w": 170,
+     "who": "dani",
+     "act": "wave",
+     "side": "R"
+    },
+    {
+     "w": 170,
+     "who": "mia",
+     "act": "wave",
+     "side": "L"
+    }
+   ]
+  }
+ ],
+ "outro": "Escribe AMÉN",
+ "outro_s": 2.0
+}
