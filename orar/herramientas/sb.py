@@ -1,0 +1,57 @@
+import json
+exec(open('/home/user/videos-con-ia/cristiano/herramientas/sb.py').read().split("S=[")[0])
+R='/home/user/videos-con-ia/orar/'
+M='mama'
+cast['mama']=dict(look="mom",at="center",face="cam",over=dict(skin="#a8704a",shirt="#8fb0d8"))
+CA2=dict(CA,mood='golden')
+PR=dict(act='pray');PS=dict(act='pray',stand=True)
+H=dict(wear={"heart":"on"});NH=dict(wear={"heart":""})
+def pr(w,who): return (w,who,PR)
+S=[
+ sh(0,'medium',D,[(0,D,tp(.1,.2,0,expr='worried',**CAM)),(0,D,dict(act='shrug'))],-6,cast=[D],**CU),
+ sh(5,'close',P,[(5,P,dict(expr='smile',**CAM,say=[5,13])),(7,P,dict(act='shake'))],6,cast=[P],dist=1.1,**IG()),
+ sh(10,'medium',P,[(10,P,dict(act='confess'))],-6,dist=1.1),
+ sh(14,'close',D,[(14,D,tp(1.2,-.6,0,expr='sad',**CAM)),(16,D,dict(act='shake'))],0,cast=[D]),
+ sh(19,'two',[V,'mia'],[(19,V,tp(-.6,-1.0,0,expr='peace',look=[-.6,1.6,3])),(19,V,PS),(19,'mia',tp(.45,-1.0,0,expr='peace',look=[.4,1.5,3])),(19,'mia',PS)],0,cast=[V,'mia']),
+ sh(22,'close',V,[(22,V,dict(say=[22,27],hands=False,expr='pray'))],-8,cast=[V]),
+ sh(25,'medium',D,[(25,D,dict(expr='worried',look=[-2,1.3,1])),(27,D,dict(expr='sad',look=[1.2,.3,2]))],0,cast=[D]),
+ sh(28,'full',D,[(28,D,tp(.1,-.2,0,expr='sad',**CAM)),pr(28,D)],10,cast=[D],**CU),
+ sh(32,'close',D,[(32,D,dict(expr='pray',say=[32,37],hands=False))],0),
+ sh(37,'face',D,[(37,D,dict(expr='cry',look='cam'))],0,dist=1.1),
+ sh(38,'close',P,[(38,P,dict(expr='smile',say=[38,55]))],6,cast=[P],**IG('golden')),
+ sh(41,'wide',D,[(41,D,tp(0,-.9,180,look=[0,3,-4])),(41,D,PS)],0,cast=[D],world_angle=True,dist=1.1),
+ sh(44,'two',['malo','mia'],[(44,'malo',tp(-.5,.3,10,expr='sly',**CAM)),(44,'mia',tp(.5,.3,-10,expr='o',**CAM)),(45,'malo',dict(act='point',side='R'))],0,cast=['malo','mia'],**CA),
+ sh(48,'full',D,[(48,D,tp(0,.2,0,expr='sad',look=[.4,.4,2]))],0,cast=[D]),
+ sh(51,'medium',P,[(51,P,tp(0,-1.0,0,**CAM,expr='smile'))],0,cast=[P],dist=1.3,**IG('golden',verse='1 SAMUEL 16:7')),
+ sh(53,'medium',D,[(53,D,tp(0,-1.0,0,expr='smile',**CAM)),(53,D,H),(55,D,dict(act='pop'))],0,cast=[D],**IG('golden')),
+ sh(56,'full',D,[(56,D,tp(.1,-.2,0,expr='pray',**CAM)),(56,D,NH),pr(56,D)],-10,cast=[D],**CU),
+ sh(60,'full',D,[(60,D,dict(act='teleport',to=[-.6,.3])),(60,D,dict(act='walk',**{'from':[-.6,.3],'to':[.9,.3]},expr='smile',look=[2,2.4,2]))],0,cast=[D],world_angle=True,**CA),
+ sh(62,'full',D,[(62,D,tp(0,-1.0,0,expr='joy',**CAM)),(63,D,dict(act='cheer'))],0,cast=[D],height='low',**IG()),
+ sh(67,'medium',D,[(67,D,tp(0,.2,0,expr='peace',**CAM)),(67,D,PS)],0,cast=[D],**CA2),
+ sh(70,'close',D,[(70,D,tp(.1,-.2,0,expr='cry',**CAM)),pr(70,D)],0,cast=[D],**CU),
+ sh(73,'medium',D,[(73,D,dict(expr='pray'))],12),
+ sh(77,'close',D,[(77,D,tp(.1,.2,0,expr='worried',**CAM))],0),
+ sh(80,'full',D,[(80,D,tp(0,.2,0,expr='joy',**CAM)),(81,D,dict(act='cheer'))],0,cast=[D],**CA2),
+ sh(83,'medium',D,[(83,D,tp(0,-1.0,0,expr='sad',**CAM)),pr(83,D)],0,cast=[D],**IG('golden')),
+ sh(85,'close',P,[(85,P,tp(0,-1.2,0,expr='smile',**CAM,say=[85,98]))],-6,cast=[P],**IG()),
+ sh(90,'medium',P,[(90,P,dict(act='shake'))],8,dist=1.1),
+ sh(94,'two',['malo',D],[(94,'malo',tp(-.55,.3,10,expr='sly',hold='sign:5/10',**CAM)),(94,D,tp(.7,.3,-10,expr='worried',look=[-.6,1.2,1.4])),(97,'malo',dict(act='shrug',expr='o',hold=None))],0,cast=['malo',D],dist=1.05,**CA),
+ sh(99,'close',D,[(99,D,tp(0,.2,0,expr='smile',**CAM)),(99,D,H),(101,D,dict(expr='peace'))],0,cast=[D],dist=1.2,**CA2),
+ sh(103,'two',[M,D],[(103,M,tp(-2.6,-2.3,0,expr='sleepy',look=[-2.4,.9,1])),(103,M,dict(act='sit',h=.4)),(103,D,tp(-1.45,-1.75,-35,expr='sad',look=[-2.6,1.0,-2.0])),(103,D,NH),pr(103,D)],14,cast=[M,D],height='high',world_angle=True,**CU),
+ sh(107,'close',M,[(107,M,dict(expr='sad'))],8,cast=[M]),
+ sh(109,'close',D,[(109,D,tp(-1.2,-.6,0,expr='pray',**CAM)),pr(109,D)],0,cast=[D]),
+ sh(113,'medium',D,[(113,D,tp(-1.2,-.3,0,expr='peace',**CAM)),(113,D,H)],0,cast=[D]),
+ sh(116,'close',D,[(116,D,tp(.1,-.2,0,expr='worried',look=[.3,.6,2])),(116,D,NH)],0),
+ sh(120,'full',D,[(120,D,dict(expr='pray')),pr(120,D)],0,dist=.95),
+ sh(123,'face',D,[(123,D,dict(expr='peace'))],0,dist=1.1),
+ sh(125,'medium',P,[(125,P,tp(0,-1.2,0,expr='smile',**CAM,say=[125,130]))],-6,cast=[P],**IG('golden')),
+ sh(128,'two',[D,M],[(128,D,tp(-.5,-1.0,0,expr='peace',**CAM)),(128,D,H),(128,M,tp(.55,-1.0,0,expr='peace',**CAM)),(128,M,H)],0,cast=[D,M]),
+ sh(131,'medium',D,[(131,D,tp(.1,.2,0,expr='neutral',hold='phone',look=[-.2,.9,1.2])),(131,D,NH)],0,cast=[D],**CU),
+ sh(135,'close',D,[(135,D,dict(hold=None,expr='smile',look='cam'))],0),
+ sh(138,'close',D,[(138,D,tp(.1,-.2,0,expr='pray',look='cam',say=[138,140],hands=False)),pr(138,D)],0),
+ sh(141,'wide',D,[(141,D,tp(0,-.9,180,look=[0,3,-4])),pr(141,D)],0,cast=[D],world_angle=True,dist=1.05,**IG('golden')),
+ sh(143,'face',D,[(143,D,tp(0,-1.0,0,expr='peace',**CAM))],0,dist=1.15),
+ sh(146,'close',P,[(146,P,tp(0,-1.2,0,expr='smile',**CAM,say=[146,150])),(147,P,dict(act='confess'))],6,cast=[P]),
+ sh(150,'two',[M,P,D],[(150,P,tp(0,-1.3,0,expr='smile',**CAM)),(150,D,tp(.95,-.9,0,expr='smile',**CAM)),(150,D,H),(150,M,tp(-.95,-.9,0,expr='smile',**CAM)),(150,M,H),(151,D,dict(act='wave',side='R'))],0,cast=[M,P,D]),
+]
+json.dump(dict(title="¿Cómo debemos orar?",set="room",mood="night",end_pad=1.8,cast=cast,shots=S,outro="¿Por quién oras hoy?",outro_s=2.6),open(R+'storyboard.json','w'),ensure_ascii=False,indent=1)
