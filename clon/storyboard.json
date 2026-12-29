@@ -1,0 +1,1718 @@
+{
+ "title": "Descubrí que soy un clon",
+ "set": "lab",
+ "mood": "night",
+ "end_pad": 1.0,
+ "cast": {
+  "nico": {
+   "look": "teen",
+   "at": [
+    0.9,
+    -0.7
+   ],
+   "face": "cam",
+   "over": {
+    "scale": 0.86,
+    "shirt": "#c8402f"
+   }
+  },
+  "orig": {
+   "look": "teen",
+   "at": [
+    2.4,
+    -2.6
+   ],
+   "face": "cam",
+   "over": {
+    "scale": 0.86,
+    "shirt": "#e4ecf4",
+    "acc": [
+     "glasses"
+    ],
+    "glasses": "#15171c",
+    "lens": "open",
+    "accent": "#7fb0d8"
+   }
+  },
+  "c1": {
+   "look": "teen",
+   "at": [
+    0,
+    0
+   ],
+   "face": "cam",
+   "over": {
+    "scale": 0.86,
+    "shirt": "#3f8f4a"
+   }
+  },
+  "c2": {
+   "look": "teen",
+   "at": [
+    0,
+    0
+   ],
+   "face": "cam",
+   "over": {
+    "scale": 0.86,
+    "shirt": "#7a4ab0"
+   }
+  },
+  "c3": {
+   "look": "teen",
+   "at": [
+    0,
+    40
+   ],
+   "face": "cam",
+   "over": {
+    "scale": 0.86,
+    "shirt": "#e0a030",
+    "acc": [
+     "headphones"
+    ],
+    "headphones": "#20242c"
+   }
+  },
+  "mama": {
+   "look": "mom",
+   "at": "center",
+   "face": "cam"
+  }
+ },
+ "shots": [
+  {
+   "w": 0,
+   "frame": "close",
+   "on": "nico",
+   "angle": -6,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "nico"
+   ],
+   "dist": 1.4,
+   "set": "lab",
+   "mood": "night",
+   "set_args": {},
+   "do": [
+    {
+     "w": 0,
+     "who": "nico",
+     "act": "teleport",
+     "to": [
+      0.9,
+      -0.7
+     ],
+     "face": "cam",
+     "expr": "shock",
+     "hold": "sign:CLON",
+     "look": "cam"
+    }
+   ]
+  },
+  {
+   "w": 5,
+   "frame": "medium",
+   "on": "orig",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "orig"
+   ],
+   "dist": 1.1,
+   "set": "lab",
+   "mood": "night",
+   "set_args": {},
+   "do": [
+    {
+     "w": 5,
+     "who": "orig",
+     "act": "teleport",
+     "to": [
+      2.4,
+      -2.6
+     ],
+     "face": "cam",
+     "expr": "sleepy",
+     "look": "cam"
+    },
+    {
+     "w": 10,
+     "who": "orig",
+     "expr": "shock"
+    }
+   ]
+  },
+  {
+   "w": 12,
+   "frame": "two",
+   "on": [
+    "nico"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "nico"
+   ],
+   "world_angle": true,
+   "dist": 1.05,
+   "set": "room",
+   "mood": "day",
+   "set_args": {
+    "photo": 1,
+    "wall": "#c9b492",
+    "blanket": "#8a3a4a"
+   },
+   "do": [
+    {
+     "w": 12,
+     "who": "nico",
+     "act": "teleport",
+     "to": [
+      -0.55,
+      -1.7
+     ],
+     "face": -20,
+     "expr": "smile",
+     "hold": null,
+     "look": [
+      -1.35,
+      1.7,
+      -3.1
+     ]
+    }
+   ]
+  },
+  {
+   "w": 18,
+   "frame": "insert",
+   "on": "nico",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "nico"
+   ],
+   "at": [
+    -1.35,
+    1.62,
+    -3.2
+   ],
+   "dist": 1.65,
+   "do": []
+  },
+  {
+   "w": 24,
+   "frame": "close",
+   "on": "nico",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "nico"
+   ],
+   "do": [
+    {
+     "w": 24,
+     "who": "nico",
+     "act": "teleport",
+     "to": [
+      -0.6,
+      -1.6
+     ],
+     "face": 0,
+     "expr": "worried",
+     "look": "cam"
+    },
+    {
+     "w": 26,
+     "who": "nico",
+     "act": "shake"
+    }
+   ]
+  },
+  {
+   "w": 30,
+   "frame": "two",
+   "on": [
+    "nico",
+    "mama"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "nico",
+    "mama"
+   ],
+   "do": [
+    {
+     "w": 30,
+     "who": "nico",
+     "act": "teleport",
+     "to": [
+      -0.5,
+      -0.3
+     ],
+     "face": 25,
+     "expr": "worried",
+     "look": [
+      0.6,
+      1.4,
+      1.5
+     ]
+    },
+    {
+     "w": 30,
+     "who": "mama",
+     "act": "teleport",
+     "to": [
+      0.55,
+      -0.3
+     ],
+     "face": -25,
+     "expr": "neutral",
+     "look": [
+      -0.4,
+      1.0,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "w": 35,
+   "frame": "close",
+   "on": "mama",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "do": [
+    {
+     "w": 35,
+     "who": "mama",
+     "face": 0,
+     "expr": "smile",
+     "look": "cam",
+     "say": [
+      35,
+      40
+     ]
+    },
+    {
+     "w": 38,
+     "who": "mama",
+     "act": "shake"
+    }
+   ]
+  },
+  {
+   "w": 41,
+   "frame": "two",
+   "on": [
+    "nico",
+    "mama"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "dist": 0.95,
+   "do": [
+    {
+     "w": 41,
+     "who": "mama",
+     "face": 40,
+     "expr": "worried",
+     "look": [
+      2.5,
+      0.9,
+      1.5
+     ]
+    },
+    {
+     "w": 41,
+     "who": "nico",
+     "expr": "sad"
+    }
+   ]
+  },
+  {
+   "w": 48,
+   "frame": "full",
+   "on": "mama",
+   "angle": 25,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "mama"
+   ],
+   "world_angle": true,
+   "set": "room",
+   "mood": "night",
+   "set_args": {
+    "secret": 1,
+    "wall": "#8f86a8",
+    "blanket": "#5a4a8a"
+   },
+   "do": [
+    {
+     "w": 48,
+     "who": "mama",
+     "act": "teleport",
+     "to": [
+      -0.9,
+      -0.6
+     ],
+     "face": 0,
+     "expr": "worried"
+    },
+    {
+     "w": 49,
+     "who": "mama",
+     "act": "walk",
+     "to": [
+      -0.2,
+      -1.6
+     ]
+    }
+   ]
+  },
+  {
+   "w": 50,
+   "frame": "close",
+   "on": "nico",
+   "angle": 15,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "nico"
+   ],
+   "do": [
+    {
+     "w": 50,
+     "who": "nico",
+     "act": "teleport",
+     "to": [
+      1.2,
+      0.6
+     ],
+     "face": -20,
+     "expr": "sly",
+     "look": [
+      -1,
+      1.2,
+      -2
+     ]
+    }
+   ]
+  },
+  {
+   "w": 52,
+   "frame": "wide",
+   "on": "nico",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "world_angle": true,
+   "dist": 0.9,
+   "do": [
+    {
+     "w": 52,
+     "who": "nico",
+     "act": "teleport",
+     "to": [
+      -0.72,
+      -0.4
+     ],
+     "face": -170,
+     "expr": "o",
+     "look": [
+      0,
+      1.2,
+      -3.2
+     ]
+    },
+    {
+     "w": 57,
+     "who": "nico",
+     "act": "recoil"
+    }
+   ]
+  },
+  {
+   "w": 60,
+   "frame": "close",
+   "on": "nico",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "do": [
+    {
+     "w": 60,
+     "who": "nico",
+     "act": "teleport",
+     "to": [
+      0,
+      -1.6
+     ],
+     "face": 0,
+     "expr": "worried",
+     "look": "cam"
+    },
+    {
+     "w": 63,
+     "who": "nico",
+     "expr": "shock"
+    }
+   ]
+  },
+  {
+   "w": 65,
+   "frame": "wide",
+   "on": "nico",
+   "angle": 62,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "nico"
+   ],
+   "world_angle": true,
+   "dist": 1.15,
+   "set": "lab",
+   "mood": "night",
+   "set_args": {},
+   "do": [
+    {
+     "w": 65,
+     "who": "nico",
+     "act": "teleport",
+     "to": [
+      4.2,
+      -0.9
+     ],
+     "face": -110,
+     "look": [
+      -2,
+      1.3,
+      -2
+     ]
+    }
+   ]
+  },
+  {
+   "w": 67,
+   "frame": "full",
+   "on": "nico",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "world_angle": true,
+   "dist": 1.3,
+   "do": [
+    {
+     "w": 67,
+     "who": "nico",
+     "act": "teleport",
+     "to": [
+      -3.2,
+      -1.3
+     ],
+     "face": 60,
+     "expr": "o",
+     "look": [
+      -1,
+      1.9,
+      -1.5
+     ]
+    },
+    {
+     "w": 68,
+     "who": "nico",
+     "act": "walk",
+     "to": [
+      -1.6,
+      -1.3
+     ]
+    }
+   ]
+  },
+  {
+   "w": 73,
+   "frame": "close",
+   "on": "nico",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "dist": 1.1,
+   "do": [
+    {
+     "w": 73,
+     "who": "nico",
+     "act": "teleport",
+     "to": [
+      -0.6,
+      -1.6
+     ],
+     "face": 0,
+     "expr": "worried",
+     "look": [
+      -3,
+      1.2,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "w": 76,
+   "frame": "close",
+   "on": "nico",
+   "angle": -5,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "nico",
+    "orig"
+   ],
+   "do": [
+    {
+     "w": 76,
+     "who": "nico",
+     "act": "teleport",
+     "to": [
+      1.2,
+      -1.3
+     ],
+     "face": 20,
+     "expr": "o",
+     "look": [
+      3,
+      1.2,
+      -1.5
+     ]
+    }
+   ]
+  },
+  {
+   "w": 80,
+   "frame": "two",
+   "on": [
+    "nico",
+    "orig"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "nico",
+    "orig"
+   ],
+   "dist": 1.05,
+   "do": [
+    {
+     "w": 80,
+     "who": "nico",
+     "act": "teleport",
+     "to": [
+      1.25,
+      -1.7
+     ],
+     "face": 30,
+     "expr": "shock",
+     "look": [
+      2.2,
+      1.1,
+      -1.6
+     ]
+    },
+    {
+     "w": 80,
+     "who": "orig",
+     "expr": "sleepy"
+    }
+   ]
+  },
+  {
+   "w": 86,
+   "frame": "face",
+   "on": "orig",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "dist": 1.05,
+   "do": []
+  },
+  {
+   "w": 89,
+   "frame": "medium",
+   "on": "nico",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "nico"
+   ],
+   "dist": 1.2,
+   "do": [
+    {
+     "w": 89,
+     "who": "nico",
+     "act": "teleport",
+     "to": [
+      0.9,
+      -1.0
+     ],
+     "face": 0,
+     "expr": "worried",
+     "hold": "sign:NICO 6",
+     "look": [
+      0.8,
+      0.9,
+      0.6
+     ]
+    }
+   ]
+  },
+  {
+   "w": 93,
+   "frame": "close",
+   "on": "nico",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "dist": 1.35,
+   "do": [
+    {
+     "w": 93,
+     "who": "nico",
+     "expr": "shock",
+     "look": "cam"
+    }
+   ]
+  },
+  {
+   "w": 95,
+   "frame": "medium",
+   "on": "nico",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "dist": 1.5,
+   "do": [
+    {
+     "w": 95,
+     "who": "nico",
+     "hold": "sign:REPUESTO",
+     "expr": "sad"
+    }
+   ]
+  },
+  {
+   "w": 96,
+   "frame": "face",
+   "on": "nico",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "do": [
+    {
+     "w": 96,
+     "who": "nico",
+     "expr": "sad",
+     "hold": null,
+     "look": "cam"
+    },
+    {
+     "w": 98,
+     "who": "nico",
+     "act": "shake"
+    }
+   ]
+  },
+  {
+   "w": 101,
+   "frame": "full",
+   "on": "nico",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "height": "high",
+   "dist": 1.0,
+   "world_angle": true,
+   "do": [
+    {
+     "w": 101,
+     "who": "nico",
+     "expr": "cry",
+     "look": [
+      0.9,
+      0.3,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "w": 106,
+   "frame": "full",
+   "on": "nico",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "world_angle": true,
+   "do": [
+    {
+     "w": 106,
+     "who": "nico",
+     "act": "run",
+     "from": [
+      1.0,
+      -0.8
+     ],
+     "to": [
+      -1.2,
+      -0.8
+     ],
+     "expr": "cry"
+    }
+   ]
+  },
+  {
+   "w": 108,
+   "frame": "close",
+   "on": "mama",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "mama"
+   ],
+   "do": [
+    {
+     "w": 108,
+     "who": "mama",
+     "act": "teleport",
+     "to": [
+      1.4,
+      -0.8
+     ],
+     "face": 0,
+     "expr": "shock",
+     "look": "cam",
+     "say": [
+      108,
+      109
+     ]
+    }
+   ]
+  },
+  {
+   "w": 110,
+   "frame": "close",
+   "on": "nico",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "nico"
+   ],
+   "do": [
+    {
+     "w": 110,
+     "who": "nico",
+     "act": "teleport",
+     "to": [
+      -1.2,
+      -0.8
+     ],
+     "face": 0,
+     "expr": "angry",
+     "look": "cam",
+     "say": [
+      110,
+      114
+     ]
+    }
+   ]
+  },
+  {
+   "w": 115,
+   "frame": "medium",
+   "on": "orig",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "orig"
+   ],
+   "dist": 1.1,
+   "do": [
+    {
+     "w": 115,
+     "who": "orig",
+     "expr": "sleepy",
+     "look": "cam"
+    }
+   ]
+  },
+  {
+   "w": 121,
+   "frame": "full",
+   "on": "orig",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "world_angle": true,
+   "dist": 1.1,
+   "set": "lab",
+   "mood": "night",
+   "set_args": {
+    "open": 1
+   },
+   "do": [
+    {
+     "w": 121,
+     "who": "orig",
+     "expr": "o"
+    },
+    {
+     "w": 123,
+     "who": "orig",
+     "act": "walk",
+     "from": [
+      2.4,
+      -2.6
+     ],
+     "to": [
+      2.4,
+      -1.3
+     ],
+     "expr": "smile"
+    }
+   ]
+  },
+  {
+   "w": 126,
+   "frame": "close",
+   "on": "orig",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "do": [
+    {
+     "w": 126,
+     "who": "orig",
+     "act": "teleport",
+     "to": [
+      2.2,
+      -1.2
+     ],
+     "face": 0,
+     "expr": "worried",
+     "look": "cam",
+     "say": [
+      126,
+      133
+     ]
+    }
+   ]
+  },
+  {
+   "w": 129,
+   "frame": "two",
+   "on": [
+    "nico",
+    "orig"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "nico",
+    "orig"
+   ],
+   "do": [
+    {
+     "w": 129,
+     "who": "nico",
+     "act": "teleport",
+     "to": [
+      0.95,
+      -1.0
+     ],
+     "face": 25,
+     "expr": "shock",
+     "look": [
+      2,
+      1.1,
+      0.5
+     ]
+    },
+    {
+     "w": 129,
+     "who": "orig",
+     "act": "teleport",
+     "to": [
+      2.05,
+      -1.0
+     ],
+     "face": -25,
+     "expr": "worried",
+     "look": [
+      1,
+      1.1,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "w": 134,
+   "frame": "two",
+   "on": [
+    "nico",
+    "orig"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "dist": 0.92,
+   "do": [
+    {
+     "w": 134,
+     "who": "orig",
+     "face": 0,
+     "look": "cam",
+     "expr": "smile"
+    },
+    {
+     "w": 134,
+     "who": "nico",
+     "face": 0,
+     "look": "cam",
+     "expr": "o"
+    },
+    {
+     "w": 137,
+     "who": "orig",
+     "act": "wave",
+     "side": "R"
+    }
+   ]
+  },
+  {
+   "w": 139,
+   "frame": "medium",
+   "on": "orig",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "orig"
+   ],
+   "set": "room",
+   "mood": "night",
+   "set_args": {
+    "photo": 1,
+    "wall": "#c9b492",
+    "blanket": "#8a3a4a"
+   },
+   "do": [
+    {
+     "w": 139,
+     "who": "orig",
+     "act": "teleport",
+     "to": [
+      -1.5,
+      -1.3
+     ],
+     "face": 0,
+     "expr": "sad",
+     "look": "cam",
+     "say": [
+      139,
+      147
+     ]
+    }
+   ]
+  },
+  {
+   "w": 142,
+   "frame": "close",
+   "on": "orig",
+   "angle": 10,
+   "lock": true,
+   "fg": false,
+   "do": [
+    {
+     "w": 142,
+     "who": "orig",
+     "expr": "sleepy"
+    }
+   ]
+  },
+  {
+   "w": 148,
+   "frame": "close",
+   "on": "mama",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "mama"
+   ],
+   "do": [
+    {
+     "w": 148,
+     "who": "mama",
+     "act": "teleport",
+     "to": [
+      0.3,
+      -1.0
+     ],
+     "face": 0,
+     "expr": "cry",
+     "look": [
+      0.2,
+      0.9,
+      1.5
+     ]
+    },
+    {
+     "w": 149,
+     "who": "mama",
+     "act": "cry"
+    }
+   ]
+  },
+  {
+   "w": 153,
+   "frame": "two",
+   "on": [
+    "nico",
+    "orig"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "nico",
+    "orig"
+   ],
+   "set": "lab",
+   "mood": "night",
+   "set_args": {
+    "open": 1
+   },
+   "do": [
+    {
+     "w": 153,
+     "who": "orig",
+     "act": "teleport",
+     "to": [
+      2.05,
+      -1.0
+     ],
+     "face": -25,
+     "expr": "neutral",
+     "look": [
+      1,
+      1.1,
+      0.5
+     ],
+     "say": [
+      153,
+      168
+     ]
+    },
+    {
+     "w": 153,
+     "who": "nico",
+     "act": "teleport",
+     "to": [
+      0.95,
+      -1.0
+     ],
+     "face": 25,
+     "expr": "sad",
+     "look": [
+      2,
+      1.1,
+      0.5
+     ]
+    },
+    {
+     "w": 154,
+     "who": "orig",
+     "act": "shake"
+    }
+   ]
+  },
+  {
+   "w": 158,
+   "frame": "close",
+   "on": "orig",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "orig"
+   ],
+   "do": [
+    {
+     "w": 158,
+     "who": "orig",
+     "face": 0,
+     "expr": "smile",
+     "look": "cam",
+     "act": "confess"
+    }
+   ]
+  },
+  {
+   "w": 163,
+   "frame": "close",
+   "on": "nico",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "nico"
+   ],
+   "do": [
+    {
+     "w": 163,
+     "who": "nico",
+     "face": 0,
+     "expr": "cry",
+     "look": "cam"
+    }
+   ]
+  },
+  {
+   "w": 169,
+   "frame": "close",
+   "on": "mama",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "mama"
+   ],
+   "do": [
+    {
+     "w": 169,
+     "who": "mama",
+     "act": "teleport",
+     "to": [
+      0,
+      -0.8
+     ],
+     "face": 0,
+     "expr": "cry",
+     "look": "cam"
+    }
+   ]
+  },
+  {
+   "w": 175,
+   "frame": "two",
+   "on": [
+    "mama",
+    "nico"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "mama",
+    "nico"
+   ],
+   "do": [
+    {
+     "w": 175,
+     "who": "mama",
+     "act": "teleport",
+     "to": [
+      -0.05,
+      -0.8
+     ],
+     "face": 20,
+     "expr": "sad",
+     "look": [
+      0.9,
+      1,
+      0.6
+     ],
+     "say": [
+      175,
+      183
+     ]
+    },
+    {
+     "w": 175,
+     "who": "nico",
+     "act": "teleport",
+     "to": [
+      0.95,
+      -0.8
+     ],
+     "face": -20,
+     "expr": "sad",
+     "look": [
+      0,
+      1.5,
+      0.6
+     ]
+    }
+   ]
+  },
+  {
+   "w": 179,
+   "frame": "close",
+   "on": "mama",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "mama"
+   ],
+   "do": [
+    {
+     "w": 179,
+     "who": "mama",
+     "face": 0,
+     "expr": "love",
+     "look": "cam",
+     "act": "confess"
+    }
+   ]
+  },
+  {
+   "w": 184,
+   "frame": "medium",
+   "on": "nico",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "nico"
+   ],
+   "dist": 1.1,
+   "do": [
+    {
+     "w": 184,
+     "who": "nico",
+     "act": "teleport",
+     "to": [
+      0.9,
+      -0.8
+     ],
+     "face": 0,
+     "expr": "smile",
+     "hold": "sign:NICO",
+     "look": "cam"
+    }
+   ]
+  },
+  {
+   "w": 191,
+   "frame": "two",
+   "on": [
+    "nico",
+    "orig"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "nico",
+    "orig"
+   ],
+   "set": "street",
+   "mood": "golden",
+   "set_args": {},
+   "do": [
+    {
+     "w": 191,
+     "who": "nico",
+     "act": "teleport",
+     "to": [
+      -0.5,
+      0.4
+     ],
+     "face": 0,
+     "expr": "joy",
+     "hold": null,
+     "look": "cam"
+    },
+    {
+     "w": 191,
+     "who": "orig",
+     "act": "teleport",
+     "to": [
+      0.5,
+      0.4
+     ],
+     "face": 0,
+     "expr": "joy",
+     "look": "cam"
+    },
+    {
+     "w": 192,
+     "who": "nico",
+     "act": "cheer"
+    },
+    {
+     "w": 193,
+     "who": "orig",
+     "act": "cheer"
+    }
+   ]
+  },
+  {
+   "w": 195,
+   "frame": "two",
+   "on": [
+    "nico",
+    "mama",
+    "orig"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "nico",
+    "mama",
+    "orig"
+   ],
+   "dist": 0.95,
+   "do": [
+    {
+     "w": 195,
+     "who": "nico",
+     "act": "teleport",
+     "to": [
+      -0.85,
+      0.5
+     ],
+     "face": 0,
+     "expr": "smile",
+     "look": "cam"
+    },
+    {
+     "w": 195,
+     "who": "orig",
+     "act": "teleport",
+     "to": [
+      0.85,
+      0.5
+     ],
+     "face": 0,
+     "expr": "smile",
+     "look": "cam"
+    },
+    {
+     "w": 195,
+     "who": "mama",
+     "act": "teleport",
+     "to": [
+      0,
+      0.1
+     ],
+     "face": 0,
+     "expr": "joy",
+     "look": "cam"
+    }
+   ]
+  },
+  {
+   "w": 202,
+   "frame": "two",
+   "on": [
+    "nico",
+    "mama",
+    "orig"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "height": "low",
+   "dist": 0.92,
+   "do": [
+    {
+     "w": 202,
+     "who": "nico",
+     "act": "dance",
+     "expr": "joy"
+    },
+    {
+     "w": 202,
+     "who": "orig",
+     "act": "dance",
+     "expr": "joy"
+    },
+    {
+     "w": 202,
+     "who": "mama",
+     "act": "clap"
+    }
+   ]
+  },
+  {
+   "w": 205,
+   "frame": "face",
+   "on": "nico",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "nico"
+   ],
+   "set": "room",
+   "mood": "night",
+   "set_args": {
+    "photo": 1,
+    "wall": "#c9b492",
+    "blanket": "#8a3a4a"
+   },
+   "do": [
+    {
+     "w": 205,
+     "who": "nico",
+     "act": "teleport",
+     "to": [
+      0,
+      0.3
+     ],
+     "face": 0,
+     "expr": "worried",
+     "look": "cam"
+    },
+    {
+     "w": 208,
+     "who": "nico",
+     "expr": "shock"
+    }
+   ]
+  },
+  {
+   "w": 209,
+   "frame": "insert",
+   "on": "c3",
+   "angle": 48,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "c3"
+   ],
+   "at": [
+    -0.6,
+    1.35,
+    -2.3
+   ],
+   "dist": 3.3,
+   "world_angle": true,
+   "set": "lab",
+   "mood": "night",
+   "set_args": {},
+   "do": []
+  },
+  {
+   "w": 212,
+   "frame": "two",
+   "on": [
+    "nico",
+    "orig"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "nico",
+    "orig"
+   ],
+   "world_angle": true,
+   "set": "room",
+   "mood": "night",
+   "set_args": {
+    "secret": 1,
+    "wall": "#8f86a8",
+    "blanket": "#5a4a8a"
+   },
+   "do": [
+    {
+     "w": 212,
+     "who": "nico",
+     "act": "teleport",
+     "to": [
+      -0.75,
+      -0.9
+     ],
+     "face": 0,
+     "expr": "shock",
+     "look": [
+      2.5,
+      1.1,
+      2
+     ]
+    },
+    {
+     "w": 212,
+     "who": "orig",
+     "act": "teleport",
+     "to": [
+      0.35,
+      -0.9
+     ],
+     "face": 0,
+     "expr": "shock",
+     "look": [
+      2.5,
+      1.1,
+      2
+     ]
+    },
+    {
+     "w": 214,
+     "who": "nico",
+     "face": 150,
+     "look": [
+      0,
+      1.2,
+      -3
+     ]
+    },
+    {
+     "w": 214,
+     "who": "orig",
+     "face": -150,
+     "look": [
+      0,
+      1.2,
+      -3
+     ]
+    },
+    {
+     "w": 215,
+     "who": "nico",
+     "act": "recoil"
+    }
+   ]
+  },
+  {
+   "w": 217,
+   "frame": "close",
+   "on": "c1",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "c1"
+   ],
+   "set": "room",
+   "mood": "night",
+   "set_args": {
+    "secret": 1,
+    "wall": "#8f86a8",
+    "blanket": "#5a4a8a"
+   },
+   "do": [
+    {
+     "w": 217,
+     "who": "c1",
+     "act": "teleport",
+     "to": [
+      0,
+      -1.7
+     ],
+     "face": 0,
+     "expr": "sly",
+     "look": "cam",
+     "say": [
+      217,
+      218
+     ]
+    }
+   ]
+  },
+  {
+   "w": 219,
+   "frame": "two",
+   "on": [
+    "c1",
+    "c2",
+    "c3"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "c1",
+    "c2",
+    "c3"
+   ],
+   "dist": 0.92,
+   "do": [
+    {
+     "w": 219,
+     "who": "c1",
+     "act": "teleport",
+     "to": [
+      0,
+      -1.4
+     ],
+     "face": 0,
+     "expr": "grin",
+     "look": "cam",
+     "say": [
+      219,
+      222
+     ],
+     "hands": false
+    },
+    {
+     "w": 219,
+     "who": "c2",
+     "act": "teleport",
+     "to": [
+      -0.9,
+      -1.7
+     ],
+     "face": 0,
+     "expr": "grin",
+     "look": "cam"
+    },
+    {
+     "w": 219,
+     "who": "c3",
+     "act": "teleport",
+     "to": [
+      0.9,
+      -1.7
+     ],
+     "face": 0,
+     "expr": "grin",
+     "look": "cam"
+    },
+    {
+     "w": 220,
+     "who": "c2",
+     "act": "wave",
+     "side": "L"
+    },
+    {
+     "w": 221,
+     "who": "c3",
+     "act": "wave",
+     "side": "R"
+    }
+   ]
+  }
+ ],
+ "outro": "¿Les abrirías la puerta?",
+ "outro_s": 1.9
+}

@@ -1,0 +1,260 @@
+diff -ruN -x __pycache__ /tmp/claude-0/s/540702409930/scratchpad/orig/shorts-de-bloques/blockyphone/characters.py /tmp/claude-0/s/540702409930/scratchpad/skill/shorts-de-bloques/blockyphone/characters.py
+--- /tmp/claude-0/s/540702409930/scratchpad/orig/shorts-de-bloques/blockyphone/characters.py	1980-01-01 00:00:00.000000000 +0000
++++ /tmp/claude-0/s/540702409930/scratchpad/skill/shorts-de-bloques/blockyphone/characters.py	2026-12-29 03:37:44.683814037 +0000
+@@ -279,6 +279,12 @@
+     if 'glasses' in acc:
+         c = L.get('glasses', '#1e1e22')
+         for s in (-1, 1):
++            if L.get('lens') == 'open':          # only the frame: the eyes stay visible
++                gx, gy, gz = s * 0.25 * u, 0.09 * u, hd / 2 + 0.06 * u
++                for w_, h_, dx, dy in ((0.42, 0.06, 0, 0.15), (0.42, 0.06, 0, -0.15), (0.06, 0.36, 0.18, 0), (0.06, 0.36, -0.18, 0)):
++                    add(rbox(w_ * u, h_ * u, 0.05 * u, c, r=0.0, seg=1), hm @ T(gx + dx * u, gy + dy * u, gz), mat='plastic',
++                        bias=-0.05)
++                continue
+             add(rbox(0.38 * u, 0.26 * u, 0.05 * u, c, r=0.04 * u, seg=1), hm @ T(s * 0.21 * u, 0.06 * u, hd / 2 + 0.05 * u),
+                 mat='plastic', bias=-0.05)
+         add(rbox(0.1 * u, 0.04 * u, 0.04 * u, c, r=0.0, seg=1), hm @ T(0, 0.1 * u, hd / 2 + 0.05 * u), mat='plastic', bias=-0.05)
+diff -ruN -x __pycache__ /tmp/claude-0/s/540702409930/scratchpad/orig/shorts-de-bloques/blockyphone/director.py /tmp/claude-0/s/540702409930/scratchpad/skill/shorts-de-bloques/blockyphone/director.py
+--- /tmp/claude-0/s/540702409930/scratchpad/orig/shorts-de-bloques/blockyphone/director.py	2026-12-04 18:26:06.000000000 +0000
++++ /tmp/claude-0/s/540702409930/scratchpad/skill/shorts-de-bloques/blockyphone/director.py	2026-12-28 19:05:29.318561223 +0000
+@@ -98,9 +98,9 @@
+             continue
+         over = c.get('over') or {}
+         if not isinstance(over, dict) or not _num(over.get('bricks', 0), 0, MAX_BRICKS) \
+-                or not _num(over.get('scale', 1), 0.4, 2):
++                or not _num(over.get('scale', 1), 0.1, 2):
+             errs.append('cast %r: "over" needs bricks 0-%d and scale 0.4-2' % (name, MAX_BRICKS))
+-        if not _num(c.get('scale', 1), 0.4, 2):
++        if not _num(c.get('scale', 1), 0.1, 2):
+             errs.append('cast %r: scale must be 0.4-2' % name)
+     for i, sh in enumerate(sb.get('shots', [])):
+         if not isinstance(sh, dict) or not isinstance(sh.get('do', []), list) or not isinstance(sh.get('cast', []), list):
+@@ -251,7 +251,8 @@
+     events.sort(key=lambda e: e['t'])
+     caps = captions(words, dur) if sb.get('captions', True) else []
+     plan = dict(fps=FPS, duration=round(dur, 3), words=words, shots=out_shots, cast=sb['cast'], events=events,
+-                captions=caps, props=sb.get('props', []), lowercase=sb.get('lowercase', True))
++                captions=caps, props=sb.get('props', []), lowercase=sb.get('lowercase', True),
++                badge=sb.get('badge'), outro=sb.get('outro'), outro_s=sb.get('outro_s', 1.2))
+     json.dump(plan, open(os.path.join(project, 'plan.json'), 'w', encoding='utf-8'), indent=1)
+     return plan
+ 
+diff -ruN -x __pycache__ /tmp/claude-0/s/540702409930/scratchpad/orig/shorts-de-bloques/blockyphone/moods.py /tmp/claude-0/s/540702409930/scratchpad/skill/shorts-de-bloques/blockyphone/moods.py
+--- /tmp/claude-0/s/540702409930/scratchpad/orig/shorts-de-bloques/blockyphone/moods.py	1980-01-01 00:00:00.000000000 +0000
++++ /tmp/claude-0/s/540702409930/scratchpad/skill/shorts-de-bloques/blockyphone/moods.py	2026-12-28 19:05:00.335005464 +0000
+@@ -59,11 +59,11 @@
+ MOODS = {
+     'day': dict(),
+     'golden': dict(sky=('#4a62a8', '#d9987a', '#ffcf8c'), sky_el=(60, 22, 0), sun=1.65, sun_col='#ffc480', sun_el=15,
+-                   sun_az=50, hemi=0.4, hemi_sky='#c8bcd8', hemi_ground='#6a5034', fill=0.14, fill_col='#9fb4e8',
+-                   rim=1.7, rim_col='#ffcc8a', fog=(40.0, 160.0), sat=1.02, glow='#ffd49a', practical=0.5,
++                   sun_az=50, hemi=0.52, hemi_sky='#d2c8d8', hemi_ground='#6a5034', fill=0.42, fill_col='#ffdcc0',
++                   rim=1.3, rim_col='#ffcc8a', fog=(40.0, 160.0), sat=1.02, glow='#ffd49a', practical=0.5,
+                    clouds=0.7, cloud_col='#ffd9b0'),
+-    'night': dict(sky=('#070b1c', '#132448', '#28406e'), sky_el=(60, 15, 0), sun=0.32, sun_col='#9fb8ff', sun_el=40,
+-                  sun_az=30, hemi=0.16, hemi_sky='#5a72b0', hemi_ground='#262230', fill=0.08, fill_col='#6d82c8',
++    'night': dict(sky=('#070b1c', '#132448', '#28406e'), sky_el=(60, 15, 0), sun=0.85, sun_col='#c9d2f2', sun_el=40,
++                  sun_az=30, hemi=0.27, hemi_sky='#6d82ba', hemi_ground='#262230', fill=0.2, fill_col='#a9b2d8',
+                   rim=0.9, rim_col='#a9c4ff', fog=(18.0, 70.0), sat=0.95, stars=1.0, glow='#9fb4e8', practical=1.0,
+                   windows_lit=True, clouds=0.35, cloud_col='#2a3654'),
+     'space': dict(sky=('#000003', '#05060f', '#141a33'), sky_el=(60, 10, 0), sun=1.7, sun_col='#fff6ea', sun_el=28,
+diff -ruN -x __pycache__ /tmp/claude-0/s/540702409930/scratchpad/orig/shorts-de-bloques/blockyphone/props.py /tmp/claude-0/s/540702409930/scratchpad/skill/shorts-de-bloques/blockyphone/props.py
+--- /tmp/claude-0/s/540702409930/scratchpad/orig/shorts-de-bloques/blockyphone/props.py	2026-12-04 14:20:36.000000000 +0000
++++ /tmp/claude-0/s/540702409930/scratchpad/skill/shorts-de-bloques/blockyphone/props.py	2026-12-28 18:21:07.356616886 +0000
+@@ -445,7 +445,7 @@
+     if name.startswith('sign:'):
+         words = name.split(':', 1)[1]
+         w = max(0.5, 0.12 + 0.09 * len(words))
+-        return mk([(rbox(w, 0.34, 0.03, '#f2efe6', r=0.02, seg=1), T(0, 0.3, 0.06), 'paint',
+-                    {'decals': {'front': [text(words, 0.14, '#1e2230')]}}),
+-                   (box(0.03, 0.4, 0.03, '#8a6a4a', y0=True), T(0, -0.05, 0.06), 'wood', {})])
++        return mk([(rbox(w, 0.34, 0.03, '#f2efe6', r=0.02, seg=1), T(0.18, 0.14, 0.06), 'paint',
++                    {'decals': {'front': [text(words, 0.095, '#1e2230')]}}),
++                   (box(0.03, 0.4, 0.03, '#8a6a4a', y0=True), T(0.18, -0.15, 0.06), 'wood', {})])
+     return None
+diff -ruN -x __pycache__ /tmp/claude-0/s/540702409930/scratchpad/orig/shorts-de-bloques/blockyphone/qa.py /tmp/claude-0/s/540702409930/scratchpad/skill/shorts-de-bloques/blockyphone/qa.py
+--- /tmp/claude-0/s/540702409930/scratchpad/orig/shorts-de-bloques/blockyphone/qa.py	2026-12-04 18:26:06.000000000 +0000
++++ /tmp/claude-0/s/540702409930/scratchpad/skill/shorts-de-bloques/blockyphone/qa.py	2026-12-29 03:36:58.771414787 +0000
+@@ -84,6 +84,8 @@
+                 t = b['t'] + (e - b['t']) * (k + 0.5) / 4
+                 heads = project_head(st, t)
+                 on = s['on'] if isinstance(s['on'], list) else [s['on'] or next(iter(st.cast))]
++                if b['frame'] == 'insert' and s.get('at'):
++                    on = []                            # an object fills the frame, nobody's head is expected
+                 if b['frame'] == 'ots':
+                     on = on[1:]                        # over the shoulder: the near person is meant to be cut
+                 for name in on:
+diff -ruN -x __pycache__ /tmp/claude-0/s/540702409930/scratchpad/orig/shorts-de-bloques/blockyphone/render.py /tmp/claude-0/s/540702409930/scratchpad/skill/shorts-de-bloques/blockyphone/render.py
+--- /tmp/claude-0/s/540702409930/scratchpad/orig/shorts-de-bloques/blockyphone/render.py	1980-01-01 00:00:00.000000000 +0000
++++ /tmp/claude-0/s/540702409930/scratchpad/skill/shorts-de-bloques/blockyphone/render.py	2026-12-28 19:05:00.335258781 +0000
+@@ -214,7 +214,7 @@
+     cmd = [ffmpeg_exe(), '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (rt.w, rt.h),
+            '-r', str(rt.plan['fps']), '-i', '-'] + \
+           (['-vf', 'scale=%d:%d:flags=lanczos' % (ow, oh)] if (ow, oh) != (rt.w, rt.h) else []) + ['-c:v', 'libx264',
+-           '-preset', 'veryfast', '-crf', '17', '-pix_fmt', 'yuv420p', '-threads', '1', '-x264-params',
++           '-preset', 'veryfast', '-crf', '13', '-pix_fmt', 'yuv420p', '-threads', '1', '-x264-params',
+            'keyint=%d' % SEG, tmp]
+     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+     t0 = time.time()
+@@ -329,7 +329,7 @@
+     video = os.path.join(project, '_video.mp4')
+     # re-encode the joined segments on a fixed 30 fps clock (copying segment timestamps drifts to 29.8 fps)
+     subprocess.run([ffmpeg_exe(), '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-vf',
+-                    'fps=%d' % plan['fps'], '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p',
++                    'fps=%d' % plan['fps'], '-c:v', 'libx264', '-preset', 'slow', '-crf', '15', '-pix_fmt', 'yuv420p',
+                     '-t', '%.3f' % plan['duration'], video], check=True)
+     mix = audio.build_mix(project, plan['duration'])
+     out = os.path.join(project, out_name or ('draft.mp4' if quality == 'draft' else 'final.mp4'))
+diff -ruN -x __pycache__ /tmp/claude-0/s/540702409930/scratchpad/orig/shorts-de-bloques/blockyphone/sets.py /tmp/claude-0/s/540702409930/scratchpad/skill/shorts-de-bloques/blockyphone/sets.py
+--- /tmp/claude-0/s/540702409930/scratchpad/orig/shorts-de-bloques/blockyphone/sets.py	2026-12-04 14:20:26.000000000 +0000
++++ /tmp/claude-0/s/540702409930/scratchpad/skill/shorts-de-bloques/blockyphone/sets.py	2026-12-29 03:36:58.771604392 +0000
+@@ -7,8 +7,8 @@
+ import numpy as np
+ 
+ from . import props as P
+-from .deferred import rbox
+-from .mesh import Obj, T, box, hexc, merge, plane, sphere, to_lin
++from .deferred import rbox, smooth
++from .mesh import Obj, T, box, cylinder, hexc, merge, plane, sphere, to_lin
+ 
+ WARM = to_lin(hexc('#ffc27a'))
+ COOL = to_lin(hexc('#9fd0ff'))
+@@ -109,6 +109,12 @@
+     back = [(p[0] + np.array([0.6, 0.2]) if not isinstance(p[0], dict) else p[0], p[1], p[2], p[3]) for p in back]
+     poster = [(pp[0] + np.array([-2.3, 0.3]) if not isinstance(pp[0], dict) else dict(pp[0], x=-2.3, y=0.65), pp[1], pp[2],
+                pp[3]) for pp in P.poster(args.get('poster', 'ESPACIO'), '#2a3a6a')]
++    if args.get('photo'):
++        poster = photo_decals(-1.35, 0.12)
++    if args.get('secret'):
++        back = back[-1:]
++        poster = [P.dec(-0.62, -1.5, 0.62, 0.72, '#20242c', 'metal'), P.dec(-0.52, -1.5, 0.52, 0.62, '#7fffe0', 'glow'),
++                  P.dec(-0.34, -1.5, 0.34, 0.45, '#d8fff6', 'glow')]
+     objs += [Obj(box(2 * W, Hh, 0.3, wall, y0=True), T(0, 0, -D - 0.15), mat='wall', shadow=False,
+                  decals={'front': back + poster}),
+              Obj(box(0.3, Hh, 2 * D + 4, wall, y0=True), T(-W - 0.15, 0, 0), mat='wall', shadow=False),
+@@ -118,12 +124,67 @@
+     objs += P.bed(-2.6, -1.9, 0.0, args.get('blanket', '#3a6ab0'))
+     objs += P.desk(2.4, -D + 0.45, 0.0) + P.chair(2.4, -2.0, math.pi) + P.desk_lamp(3.0, 0.775, -D + 0.4)
+     objs += P.bookshelf(W - 0.25, -0.6, -math.pi / 2, seed=4) + P.plant(-W + 0.45, 0.8, seed=5, s=1.2)
+-    objs += P.rug(0.0, -0.2, 2.6, 1.8, '#8a3a4a') + P.wardrobe(-W + 0.35, -0.6, math.pi / 2)
++    objs += P.rug(0.0, -0.2, 2.6, 1.8, '#8a3a4a') + (P.wardrobe(-1.55, -D + 0.35, 0.0) if args.get('secret') else P.wardrobe(-W + 0.35, -0.6, math.pi / 2))
+     lights = [((3.0, 1.15, -D + 0.5), WARM, 1.4, 3.5), ((2.4, 1.05, -D + 0.6), COOL, 0.8, 2.6),
+-              ((0.0, Hh - 0.2, 0.0), to_lin(hexc('#ffe8c8')), 0.6 if night else 0.3, 7.0)]
++              ((0.0, Hh - 0.2, 0.0), to_lin(hexc('#ffe8c8')), 2.8 if night else 0.3, 7.0)]
++    if args.get('secret'):
++        lights += [((0.0, 1.2, -D + 0.6), to_lin(hexc('#7fffe0')), 2.6, 5.0)]
+     return dict(objs=objs, spots=SPOTS['room'], lights=lights, interior=True, fg='room')
+ 
+ 
++def photo_decals(x, y):
++    """Old framed portrait of a block boy with glasses (our own character)."""
++    r = [(-.52, -.66, .52, .66, '#6a4326', 'wood'), (-.44, -.58, .44, .58, '#e9d9b4', 'matte'),
++         (-.30, -.58, .30, -.20, '#b8483a', 'matte'), (-.25, -.22, .25, .28, '#e2ae88', 'matte'),
++         (-.28, .18, .28, .40, '#3a281e', 'matte'), (-.28, .04, -.21, .24, '#3a281e', 'matte'),
++         (-.225, -.06, -.02, .13, '#15171c', 'matte'), (.02, -.06, .225, .13, '#15171c', 'matte'),
++         (-.03, .02, .03, .055, '#15171c', 'matte'), (-.19, -.03, -.055, .10, '#f4fbff', 'matte'),
++         (.055, -.03, .19, .10, '#f4fbff', 'matte'), (-.145, 0, -.095, .07, '#15171c', 'matte'),
++         (.095, 0, .145, .07, '#15171c', 'matte'), (-.09, -.15, .09, -.12, '#7a3a2c', 'matte')]
++    return [P.dec(x + a, y + b, x + c, y + d, col, m) for a, b, c, d, col, m in r]
++
++
++# ---------------------------------------------------------------------------------------------------- lab
++LAB_X = [-6.6 + 1.5 * i for i in range(7)]
++
++
++def capsule(x, z, label, busy, opened):
++    col = '#ffb85a' if busy else '#38d8c8'
++    dark = '#a8622a' if busy else '#15766f'
++    o = [Obj(smooth(cylinder(0.66, 0.16, '#59626e', n=24), 'cyl'), T(x, 0, z), mat='metal', contact=0.3),
++         Obj(smooth(cylinder(0.66, 0.30, '#59626e', n=24), 'cyl'), T(x, 2.12, z), mat='metal'),
++         Obj(box(1.0, 1.98, 0.06, dark, y0=True), T(x, 0.15, z - 0.48), mat='paint', shadow=False,
++             decals={'front': [P.dec(-.44, -.92, .44, .92, dark, 'glow'), P.dec(-.36, -.86, -.30, .86, col, 'glow'),
++                               P.dec(.30, -.86, .36, .86, col, 'glow')]}),
++         Obj(rbox(0.86, 0.24, 0.05, '#f2efe6', r=0.02, seg=1), T(x, 2.27, z + 0.66), mat='paint',
++             decals={'front': [P.text(label, 0.14, '#1e2230')]}, shadow=False)]
++    for sx in (-0.56, 0.56):
++        o.append(Obj(smooth(cylinder(0.045, 1.98, '#aeb8c4', n=10), 'cyl'), T(x + sx, 0.15, z + 0.2), mat='metal'))
++    if not opened:
++        for y in (0.45, 0.78):
++            o.append(Obj(box(1.1, 0.05, 0.05, '#aeb8c4'), T(x, y, z + 0.5), mat='metal'))
++    return o
++
++
++def lab(mood, args):
++    """Secret laboratory: seven capsules in a row; the last one (right) can be busy."""
++    W, D, Hh = 8.2, 3.6, 3.3
++    wall = '#40566a'
++    objs = [_ground('#66747f', 'tile', size=40, z0=20, z1=-40)]
++    stripes = [P.dec(-W, -0.62, W, -0.55, '#38d8c8', 'glow'), P.dec(-W, 1.05, W, 1.12, '#38d8c8', 'glow')]
++    objs += [Obj(box(2 * W, Hh, 0.3, wall, y0=True), T(0, 0, -D - 0.15), mat='wall', shadow=False, layer=1, decals={'front': stripes}),
++             Obj(box(0.3, Hh, 2 * D + 5, wall, y0=True), T(-W - 0.15, 0, 0), mat='wall', shadow=False, layer=1),
++             Obj(box(0.3, Hh, 2 * D + 5, wall, y0=True), T(W + 0.15, 0, 0), mat='wall', shadow=False, layer=1),
++             Obj(box(2 * W + 0.6, 0.3, 2 * D + 5, '#2c3a48', y0=True), T(0, Hh, 0), mat='unlit', shadow=False, layer=1)]
++    for i, x in enumerate(LAB_X):
++        last = i == 6
++        objs += capsule(x, -2.7, 'NICO' if last else 'NICO %d' % (i + 1), last, (not last) or bool(args.get('open')))
++    objs += P.desk(5.6, -2.7, 0.0, screen='#7fffb0') + P.chair(5.6, -1.7, math.pi)
++    lights = [((x, 1.5, -1.6), to_lin(hexc('#7fffe8')), 1.5, 4.2) for x in (-5.8, -2.8, 0.0)]
++    lights += [((2.4, 1.6, -1.5), WARM, 2.0, 3.6), ((0.0, 3.0, 1.6), to_lin(hexc('#dff2ff')), 3.2, 9.0)]
++    return dict(objs=objs, spots=SPOTS['lab'], lights=lights, interior=True, fg='lab')
++
++
+ # ---------------------------------------------------------------------------------------------------- space
+ def space(mood, args):
+     objs = [_ground('#6e6878', 'dust')]
+@@ -149,6 +210,7 @@
+ 
+ 
+ SPOTS = {
++    'lab': {'center': (0, 0), 'capsule': (2.4, -2.6), 'left': (-1.8, 0.4), 'right': (1.8, 0.4)},
+     'street': {'center': (0, 0), 'left': (-1.8, 0.4), 'right': (1.8, 0.4), 'bench': (4.2, -1.0), 'sidewalk': (0, -3.1), 'road': (0, -7.0), 'hydrant': (2.0, -2.2), 'mailbox': (-2.9, -2.0), 'far': (0, -12.2)},
+     'shop': {'center': (0, 0), 'counter': (3.6, -0.6), 'behind_counter': (3.6, -2.3), 'aisle': (-1.6, -0.6), 'left': (-2.4, 0.3), 'right': (2.0, 0.6), 'fridge': (5.7, -2.6), 'door': (-5.5, 1.5)},
+     'room': {'center': (0, 0), 'bed': (-2.2, -0.6), 'desk': (2.4, -1.6), 'window': (0.6, -2.4), 'door': (3.5, 1.2), 'left': (-1.4, 0.3), 'right': (1.4, 0.3)},
+@@ -156,10 +218,10 @@
+ }
+ 
+ 
+-BOUNDS = {'shop': (-6.6, 6.6, -5.0, 9.0, 3.3), 'room': (-3.9, 3.9, -2.9, 6.5, 2.75)}   # x0 x1 z0 z1 ymax
++BOUNDS = {'lab': (-7.8, 7.8, -3.3, 6.5, 3.05), 'shop': (-6.6, 6.6, -5.0, 9.0, 3.3), 'room': (-3.9, 3.9, -2.9, 6.5, 2.75)}   # x0 x1 z0 z1 ymax
+ 
+-SETS = {'street': street, 'shop': shop, 'room': room, 'space': space}
+-DEFAULT_MOOD = {'street': 'day', 'shop': 'day', 'room': 'day', 'space': 'space'}
++SETS = {'street': street, 'shop': shop, 'room': room, 'space': space, 'lab': lab}
++DEFAULT_MOOD = {'lab': 'night', 'street': 'day', 'shop': 'day', 'room': 'day', 'space': 'space'}
+ _CACHE = {}
+ 
+ 
+diff -ruN -x __pycache__ /tmp/claude-0/s/540702409930/scratchpad/orig/shorts-de-bloques/blockyphone/text.py /tmp/claude-0/s/540702409930/scratchpad/skill/shorts-de-bloques/blockyphone/text.py
+--- /tmp/claude-0/s/540702409930/scratchpad/orig/shorts-de-bloques/blockyphone/text.py	1980-01-01 00:00:00.000000000 +0000
++++ /tmp/claude-0/s/540702409930/scratchpad/skill/shorts-de-bloques/blockyphone/text.py	2026-12-28 19:06:11.565473740 +0000
+@@ -42,7 +42,30 @@
+         s = ' '.join(cap['words'])
+         return s.lower() if self.plan.get('lowercase', True) else s
+ 
++    def badge(self, c, t):
++        """Chapter pill (top, always) and the 'continues' line (last second)."""
++        def pill(txt, size, y, bg, s=1.0):
++            f = skia.Font(skia.Typeface.MakeFromFile(FONT), size)
++            w = f.measureText(txt)
++            h = size * 1.75
++            c.save()
++            c.translate(540, y)
++            c.scale(s, s)
++            c.drawRoundRect(skia.Rect.MakeXYWH(-w / 2 - size * .75, -h / 2, w + size * 1.5, h), h / 2, h / 2,
++                            skia.Paint(AntiAlias=True, Color=bg))
++            c.drawString(txt, -w / 2, size * .36, f, self.fill)
++            c.restore()
++        c.save()
++        c.scale(self.k, self.k)
++        if self.plan.get('badge'):
++            pill(self.plan['badge'], 40, 190, skia.ColorSetARGB(215, 18, 16, 24))
++        t0 = self.plan['duration'] - self.plan.get('outro_s', 1.2)
++        if self.plan.get('outro') and t >= t0:
++            pill(self.plan['outro'], 56, 330, skia.ColorSetARGB(255, 214, 58, 60), min(1.0, .5 + (t - t0) / .24))
++        c.restore()
++
+     def draw(self, c, t):
++        self.badge(c, t)
+         cap = chunk_at(self.plan.get('captions', []), t)
+         if not cap:
+             return
