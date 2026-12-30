@@ -48,7 +48,7 @@ P1=[
  sh(82,'full',L,[(82,L,tp(0,.2,0,expr='grin',hold='sign:INMORTAL',**CAM))],0,cast=[L],dist=1.3),
  sh(87,'two',[V,L,K],[(87,L,tp(0,.5,0,expr='joy',hold=None,**CAM)),(87,V,tp(-1.0,.1,0,expr='joy',**CAM)),(87,K,tp(1.0,.0,0,expr='joy',**CAM)),(87,L,do('dance')),(87,V,do('dance')),(87,K,do('dance'))],0,[F('confetti',[0,.6,.2],[0,-1.4,.2],dur=3.6)],cast=[V,L,K],dist=.98,**ST('golden')),
  sh(93,'close',L,[(93,L,tp(0,.4,0,expr='sly',**CAM)),(97,L,dict(expr='grin'))],-8,cast=[L]),
- sh(99,'full',L,[(99,L,tp(0,.2,0,expr='o',look=[0,4,1])),(103,L,do('recoil',expr='shock'))],0,[F('bolt',[0,1.5,.1],w=102,blink=1,end=104),F('smoke',[0,1.75,.0],[0,2.05,.0],w=103,d=.12,s0=.3,s1=.6,dur=1.0)],cast=[L],dist=1.25,**ST('night')),
+ sh(99,'full',L,[(99,L,tp(0,.2,0,expr='o',look=[0,4,1])),(103,L,do('recoil',expr='shock'))],0,[F('bolt',[0,1.5,.1],w=102,end=104),F('smoke',[0,1.75,.0],[0,2.05,.0],w=103,d=.12,s0=.3,s1=.6,dur=1.0)],cast=[L],dist=1.25,**ST('night')),
  sh(104,'close',L,[(104,L,tp(0,.2,0,expr='grin',**CAM)),(104,L,do('shrug'))],0,[F('smoke',[0,1.75,-.1],[0,2.2,-.1],s0=.4,s1=.6)],cast=[L]),
  sh(105,'full',L,[(105,L,tp(0,.0,0,expr='smile',**CAM)),(107,L,dict(expr='shock',look=[0,4,.5]))],0,[F('fridge',[0,5.5,.35],[0,0,.35],w=108,dur=.42,ease='in',pre=1)],cast=[L],dist=1.3,**ST()),
  sh(110,'full',L,[(110,L,tp(.55,.35,0,expr='grin',**CAM)),(110,L,do('shrug'))],0,[F('fridge',[-.45,0,.0])],cast=[L],dist=1.25,world_angle=True,fixed=True),
