@@ -1,0 +1,2176 @@
+{
+ "title": "Soy inmortal - parte 1",
+ "set": "street",
+ "mood": "day",
+ "end_pad": 1.817,
+ "cast": {
+  "leo": {
+   "look": "teen",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "shirt": "#e0a020",
+    "hair": "#f4f2fa",
+    "skin": "#dba884",
+    "pants": "#38405a",
+    "accent": "#fff4d8",
+    "scale": 0.96
+   }
+  },
+  "luna": {
+   "look": "girl",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "acc": [],
+    "shirt": "#8a5ad0",
+    "scale": 0.84
+   }
+  },
+  "vecina": {
+   "look": "mom",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "shirt": "#2f8fd0",
+    "inner": "#ffffff",
+    "hair": "#7a2e1e",
+    "pants": "#26304a"
+   }
+  },
+  "tendero": {
+   "look": "clerk",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "acc": [],
+    "scale": 1.12
+   }
+  },
+  "tono": {
+   "look": "kid",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "cap": "#e0492f",
+    "shirt": "#2fa39a",
+    "scale": 0.84
+   }
+  },
+  "elias": {
+   "look": "grandpa",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "acc": [
+     "beanie"
+    ],
+    "beanie": "#3f8f5a",
+    "scale": 0.97,
+    "mustache": "#e6e2da"
+   }
+  }
+ },
+ "shots": [
+  {
+   "w": 0,
+   "frame": "wide",
+   "on": [
+    "leo",
+    "tendero",
+    "vecina"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "leo",
+    "vecina",
+    "tendero",
+    "tono"
+   ],
+   "world_angle": true,
+   "fixed": true,
+   "dist": 1.38,
+   "set": "street",
+   "mood": "day",
+   "set_args": {},
+   "do": [
+    {
+     "w": 0,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      0,
+      0.7
+     ],
+     "face": 0,
+     "expr": "smile",
+     "look": "cam"
+    },
+    {
+     "w": 0,
+     "who": "vecina",
+     "act": "teleport",
+     "to": [
+      -0.85,
+      -0.7
+     ],
+     "face": 0,
+     "expr": "joy",
+     "look": "cam"
+    },
+    {
+     "w": 0,
+     "who": "vecina",
+     "act": "fly",
+     "h": 1.35,
+     "rise": 0
+    },
+    {
+     "w": 0,
+     "who": "tendero",
+     "act": "teleport",
+     "to": [
+      0.95,
+      -1.0
+     ],
+     "face": 0,
+     "expr": "grin",
+     "look": "cam"
+    },
+    {
+     "w": 0,
+     "who": "tendero",
+     "act": "lift"
+    },
+    {
+     "w": 0,
+     "who": "tono",
+     "act": "teleport",
+     "to": [
+      -0.85,
+      0.9
+     ],
+     "face": 0,
+     "expr": "grin",
+     "look": "cam"
+    },
+    {
+     "w": 0,
+     "who": "tono",
+     "wear": {
+      "ghost": "1"
+     }
+    },
+    {
+     "w": 3,
+     "who": "tono",
+     "act": "wave",
+     "side": "R"
+    },
+    {
+     "w": 0,
+     "who": "elias",
+     "act": "teleport",
+     "to": [
+      9,
+      9
+     ],
+     "face": 0
+    }
+   ],
+   "fx": [
+    {
+     "p": "car",
+     "a": [
+      0.95,
+      2.2,
+      -1.0
+     ],
+     "d": 0.0,
+     "dur": 1.0,
+     "yaw": 0.3
+    }
+   ]
+  },
+  {
+   "w": 7,
+   "frame": "medium",
+   "on": "vecina",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "vecina"
+   ],
+   "height": "low",
+   "dist": 1.4,
+   "set": "street",
+   "mood": "day",
+   "set_args": {},
+   "do": [
+    {
+     "w": 7,
+     "who": "vecina",
+     "act": "teleport",
+     "to": [
+      -0.6,
+      -0.6
+     ],
+     "face": 0,
+     "expr": "joy",
+     "look": "cam"
+    },
+    {
+     "w": 7,
+     "who": "vecina",
+     "act": "fly",
+     "h": 1.5,
+     "rise": 0.55
+    },
+    {
+     "w": 10,
+     "who": "vecina",
+     "look": "cam"
+    }
+   ]
+  },
+  {
+   "w": 11,
+   "frame": "insert",
+   "on": "tendero",
+   "angle": -8,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "tendero"
+   ],
+   "at": [
+    0,
+    1.85,
+    -1.2
+   ],
+   "world_angle": true,
+   "fixed": true,
+   "dist": 6.6,
+   "do": [
+    {
+     "w": 11,
+     "who": "tendero",
+     "act": "teleport",
+     "to": [
+      0,
+      -1.2
+     ],
+     "face": 0,
+     "expr": "angry",
+     "look": "cam"
+    },
+    {
+     "w": 11,
+     "who": "tendero",
+     "act": "lift"
+    },
+    {
+     "w": 14,
+     "who": "tendero",
+     "expr": "grin"
+    }
+   ],
+   "fx": [
+    {
+     "p": "car",
+     "a": [
+      0,
+      0.0,
+      -1.2
+     ],
+     "d": 0.0,
+     "dur": 0.45,
+     "ease": "back",
+     "yaw": 0.35,
+     "b": [
+      0,
+      2.2,
+      -1.2
+     ]
+    }
+   ]
+  },
+  {
+   "w": 18,
+   "frame": "medium",
+   "on": "tono",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "tono"
+   ],
+   "dist": 1.15,
+   "do": [
+    {
+     "w": 18,
+     "who": "tono",
+     "act": "teleport",
+     "to": [
+      0,
+      0.2
+     ],
+     "face": 0,
+     "expr": "sly",
+     "look": "cam"
+    },
+    {
+     "w": 20,
+     "who": "tono",
+     "act": "pop"
+    },
+    {
+     "w": 20,
+     "who": "tono",
+     "wear": {
+      "ghost": "1"
+     }
+    },
+    {
+     "w": 21,
+     "who": "tono",
+     "act": "wave",
+     "side": "R"
+    }
+   ]
+  },
+  {
+   "w": 22,
+   "frame": "close",
+   "on": "luna",
+   "angle": 8,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "luna"
+   ],
+   "dist": 1.1,
+   "do": [
+    {
+     "w": 22,
+     "who": "luna",
+     "act": "teleport",
+     "to": [
+      0,
+      0.3
+     ],
+     "face": 0,
+     "expr": "sly",
+     "look": "cam"
+    },
+    {
+     "w": 22,
+     "who": "luna",
+     "wear": {
+      "orb": "#c88aff"
+     }
+    },
+    {
+     "w": 27,
+     "who": "luna",
+     "expr": "grin"
+    },
+    {
+     "w": 28,
+     "who": "luna",
+     "act": "nod"
+    }
+   ]
+  },
+  {
+   "w": 29,
+   "frame": "two",
+   "on": [
+    "luna",
+    "leo"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "luna",
+    "leo"
+   ],
+   "dist": 1.22,
+   "do": [
+    {
+     "w": 29,
+     "who": "luna",
+     "act": "teleport",
+     "to": [
+      0.5,
+      0.3
+     ],
+     "face": -25,
+     "expr": "grin",
+     "look": [
+      -0.5,
+      1.5,
+      1.7
+     ],
+     "say": [
+      29,
+      32
+     ],
+     "hands": false
+    },
+    {
+     "w": 29,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      -0.5,
+      0.3
+     ],
+     "face": 20,
+     "expr": "o",
+     "look": [
+      0.5,
+      1.2,
+      1.7
+     ]
+    },
+    {
+     "w": 30,
+     "who": "luna",
+     "act": "point",
+     "side": "R"
+    },
+    {
+     "w": 29,
+     "who": "luna",
+     "wear": {
+      "orb": ""
+     }
+    }
+   ],
+   "fx": [
+    {
+     "p": "pizza",
+     "a": [
+      -0.5,
+      1.8,
+      0.3
+     ],
+     "d": 0.0,
+     "dur": 0.3,
+     "s0": 0.2,
+     "s1": 0.8,
+     "ease": "back",
+     "b": [
+      -0.5,
+      1.9,
+      0.3
+     ],
+     "w": 30
+    }
+   ]
+  },
+  {
+   "w": 33,
+   "frame": "close",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "do": [
+    {
+     "w": 33,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      0,
+      0.2
+     ],
+     "face": 0,
+     "expr": "worried",
+     "look": "cam"
+    },
+    {
+     "w": 34,
+     "who": "leo",
+     "act": "shrug"
+    }
+   ]
+  },
+  {
+   "w": 35,
+   "frame": "full",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "height": "high",
+   "dist": 1.05,
+   "world_angle": true,
+   "do": [
+    {
+     "w": 35,
+     "who": "leo",
+     "expr": "sad",
+     "look": [
+      0,
+      0.3,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "w": 39,
+   "frame": "two",
+   "on": [
+    "tono",
+    "leo",
+    "vecina"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "tono",
+    "leo",
+    "vecina"
+   ],
+   "do": [
+    {
+     "w": 39,
+     "who": "tono",
+     "wear": {
+      "ghost": ""
+     }
+    },
+    {
+     "w": 39,
+     "who": "tono",
+     "act": "teleport",
+     "to": [
+      -0.95,
+      0.2
+     ],
+     "face": 20,
+     "expr": "grin",
+     "look": [
+      0,
+      1.3,
+      0.6
+     ]
+    },
+    {
+     "w": 39,
+     "who": "vecina",
+     "act": "teleport",
+     "to": [
+      0.95,
+      0.2
+     ],
+     "face": -20,
+     "expr": "smile",
+     "look": [
+      0,
+      1.3,
+      0.6
+     ]
+    },
+    {
+     "w": 39,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      0,
+      0.3
+     ],
+     "face": 0,
+     "expr": "sad",
+     "hold": "sign:EL NORMAL",
+     "look": "cam"
+    },
+    {
+     "w": 41,
+     "who": "tono",
+     "act": "point",
+     "side": "L"
+    }
+   ]
+  },
+  {
+   "w": 45,
+   "frame": "insert",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "elias"
+   ],
+   "at": [
+    -4.8,
+    1.0,
+    -6.4
+   ],
+   "dist": 8,
+   "world_angle": true,
+   "fixed": true,
+   "do": [
+    {
+     "w": 45,
+     "who": "leo",
+     "hold": null
+    }
+   ],
+   "fx": [
+    {
+     "p": "car",
+     "a": [
+      -8.0,
+      0,
+      -7.4
+     ],
+     "d": 0.0,
+     "dur": 2.1,
+     "yaw": 1.33,
+     "args": {
+      "col": "#2f6ad0"
+     },
+     "b": [
+      -3.8,
+      0,
+      -6.2
+     ]
+    }
+   ]
+  },
+  {
+   "w": 53,
+   "frame": "full",
+   "on": "luna",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "luna"
+   ],
+   "world_angle": true,
+   "dist": 1.45,
+   "do": [
+    {
+     "w": 53,
+     "who": "luna",
+     "act": "teleport",
+     "to": [
+      1.2,
+      -5.4
+     ],
+     "face": -30,
+     "expr": "shock",
+     "look": [
+      -2.5,
+      1.1,
+      -2.5
+     ]
+    },
+    {
+     "w": 54,
+     "who": "luna",
+     "act": "recoil"
+    }
+   ],
+   "fx": [
+    {
+     "p": "car",
+     "a": [
+      -4.6,
+      0,
+      -6.6
+     ],
+     "d": 0.0,
+     "dur": 1.4,
+     "yaw": 1.5,
+     "args": {
+      "col": "#2f6ad0"
+     },
+     "b": [
+      -1.9,
+      0,
+      -6.6
+     ]
+    }
+   ]
+  },
+  {
+   "w": 57,
+   "frame": "full",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "world_angle": true,
+   "dist": 1.1,
+   "do": [
+    {
+     "w": 57,
+     "who": "leo",
+     "act": "run",
+     "from": [
+      -1.4,
+      -3.2
+     ],
+     "to": [
+      0.9,
+      -4.6
+     ],
+     "expr": "angry"
+    }
+   ]
+  },
+  {
+   "w": 58,
+   "frame": "two",
+   "on": [
+    "leo",
+    "luna"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "leo",
+    "luna"
+   ],
+   "world_angle": true,
+   "dist": 1.2,
+   "do": [
+    {
+     "w": 58,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      0.55,
+      -5.2
+     ],
+     "face": 75,
+     "expr": "angry",
+     "look": [
+      1.6,
+      1,
+      -5
+     ]
+    },
+    {
+     "w": 58,
+     "who": "leo",
+     "act": "shove"
+    },
+    {
+     "w": 58,
+     "who": "luna",
+     "act": "run",
+     "from": [
+      1.15,
+      -5.2
+     ],
+     "to": [
+      2.3,
+      -4.6
+     ],
+     "expr": "shock"
+    }
+   ],
+   "fx": [
+    {
+     "p": "car",
+     "a": [
+      -3.4,
+      0,
+      -6.7
+     ],
+     "d": 0.0,
+     "dur": 0.8,
+     "yaw": 1.5,
+     "args": {
+      "col": "#2f6ad0"
+     },
+     "b": [
+      -2.2,
+      0,
+      -6.7
+     ]
+    }
+   ]
+  },
+  {
+   "w": 60,
+   "frame": "close",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "world_angle": true,
+   "dist": 1.25,
+   "do": [
+    {
+     "w": 60,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      0.6,
+      -5.3
+     ],
+     "face": -25,
+     "expr": "shock",
+     "look": [
+      -1.6,
+      1.2,
+      -2.4
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "p": "car",
+     "a": [
+      -3.9,
+      0,
+      -6.8
+     ],
+     "d": 0.0,
+     "dur": 0.9,
+     "yaw": 1.5,
+     "args": {
+      "col": "#2f6ad0"
+     },
+     "b": [
+      -1.9,
+      0,
+      -6.8
+     ]
+    }
+   ]
+  },
+  {
+   "w": 65,
+   "frame": "insert",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "at": [
+    0,
+    0.3,
+    0.2
+   ],
+   "height": "cenit",
+   "world_angle": true,
+   "fixed": true,
+   "dist": 1.9,
+   "set": "street",
+   "mood": "oscuro",
+   "set_args": {},
+   "do": [
+    {
+     "w": 65,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      0,
+      0.4
+     ],
+     "face": 0,
+     "expr": "peace",
+     "look": null
+    },
+    {
+     "w": 65,
+     "who": "leo",
+     "act": "lie"
+    }
+   ]
+  },
+  {
+   "w": 69,
+   "frame": "insert",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "at": [
+    0,
+    0.3,
+    0.2
+   ],
+   "height": "cenit",
+   "world_angle": true,
+   "fixed": true,
+   "dist": 1.6,
+   "set": "street",
+   "mood": "day",
+   "set_args": {},
+   "do": [
+    {
+     "w": 71,
+     "who": "leo",
+     "expr": "o"
+    },
+    {
+     "w": 72,
+     "who": "leo",
+     "expr": "shock"
+    }
+   ]
+  },
+  {
+   "w": 74,
+   "frame": "full",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "do": [
+    {
+     "w": 74,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      0,
+      0.3
+     ],
+     "face": 0,
+     "expr": "o",
+     "look": [
+      0.4,
+      0.7,
+      1.4
+     ]
+    },
+    {
+     "w": 76,
+     "who": "leo",
+     "act": "cheer",
+     "expr": "joy",
+     "look": "cam"
+    }
+   ]
+  },
+  {
+   "w": 79,
+   "frame": "two",
+   "on": [
+    "luna",
+    "leo"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "luna",
+    "leo"
+   ],
+   "do": [
+    {
+     "w": 79,
+     "who": "luna",
+     "act": "teleport",
+     "to": [
+      -0.45,
+      0.3
+     ],
+     "face": 20,
+     "expr": "joy",
+     "look": [
+      0.5,
+      1.5,
+      1.7
+     ],
+     "say": [
+      79,
+      81
+     ]
+    },
+    {
+     "w": 79,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      0.45,
+      0.3
+     ],
+     "face": -15,
+     "expr": "grin",
+     "look": [
+      -0.4,
+      1.2,
+      1.7
+     ]
+    },
+    {
+     "w": 80,
+     "who": "luna",
+     "act": "jump"
+    }
+   ]
+  },
+  {
+   "w": 82,
+   "frame": "full",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "dist": 1.3,
+   "do": [
+    {
+     "w": 82,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      0,
+      0.2
+     ],
+     "face": 0,
+     "expr": "grin",
+     "hold": "sign:INMORTAL",
+     "look": "cam"
+    }
+   ]
+  },
+  {
+   "w": 87,
+   "frame": "two",
+   "on": [
+    "vecina",
+    "leo",
+    "tendero"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "vecina",
+    "leo",
+    "tendero"
+   ],
+   "dist": 0.98,
+   "set": "street",
+   "mood": "golden",
+   "set_args": {},
+   "do": [
+    {
+     "w": 87,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      0,
+      0.5
+     ],
+     "face": 0,
+     "expr": "joy",
+     "hold": null,
+     "look": "cam"
+    },
+    {
+     "w": 87,
+     "who": "vecina",
+     "act": "teleport",
+     "to": [
+      -1.0,
+      0.1
+     ],
+     "face": 0,
+     "expr": "joy",
+     "look": "cam"
+    },
+    {
+     "w": 87,
+     "who": "tendero",
+     "act": "teleport",
+     "to": [
+      1.0,
+      0.0
+     ],
+     "face": 0,
+     "expr": "joy",
+     "look": "cam"
+    },
+    {
+     "w": 87,
+     "who": "leo",
+     "act": "dance"
+    },
+    {
+     "w": 87,
+     "who": "vecina",
+     "act": "dance"
+    },
+    {
+     "w": 87,
+     "who": "tendero",
+     "act": "dance"
+    }
+   ],
+   "fx": [
+    {
+     "p": "confetti",
+     "a": [
+      0,
+      0.6,
+      0.2
+     ],
+     "d": 0.0,
+     "dur": 3.6,
+     "b": [
+      0,
+      -1.4,
+      0.2
+     ]
+    }
+   ]
+  },
+  {
+   "w": 93,
+   "frame": "close",
+   "on": "leo",
+   "angle": -8,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "do": [
+    {
+     "w": 93,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      0,
+      0.4
+     ],
+     "face": 0,
+     "expr": "sly",
+     "look": "cam"
+    },
+    {
+     "w": 97,
+     "who": "leo",
+     "expr": "grin"
+    }
+   ]
+  },
+  {
+   "w": 99,
+   "frame": "full",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "dist": 1.25,
+   "set": "street",
+   "mood": "night",
+   "set_args": {},
+   "do": [
+    {
+     "w": 99,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      0,
+      0.2
+     ],
+     "face": 0,
+     "expr": "o",
+     "look": [
+      0,
+      4,
+      1
+     ]
+    },
+    {
+     "w": 103,
+     "who": "leo",
+     "act": "recoil",
+     "expr": "shock"
+    }
+   ],
+   "fx": [
+    {
+     "p": "bolt",
+     "a": [
+      0,
+      1.5,
+      0.1
+     ],
+     "d": 0.0,
+     "dur": 1.0,
+     "blink": 1,
+     "end": 104,
+     "w": 102
+    },
+    {
+     "p": "smoke",
+     "a": [
+      0,
+      1.75,
+      0.0
+     ],
+     "d": 0.12,
+     "dur": 1.0,
+     "s0": 0.3,
+     "s1": 0.6,
+     "b": [
+      0,
+      2.05,
+      0.0
+     ],
+     "w": 103
+    }
+   ]
+  },
+  {
+   "w": 104,
+   "frame": "close",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "do": [
+    {
+     "w": 104,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      0,
+      0.2
+     ],
+     "face": 0,
+     "expr": "grin",
+     "look": "cam"
+    },
+    {
+     "w": 104,
+     "who": "leo",
+     "act": "shrug"
+    }
+   ],
+   "fx": [
+    {
+     "p": "smoke",
+     "a": [
+      0,
+      1.75,
+      -0.1
+     ],
+     "d": 0.0,
+     "dur": 1.0,
+     "s0": 0.4,
+     "s1": 0.6,
+     "b": [
+      0,
+      2.2,
+      -0.1
+     ]
+    }
+   ]
+  },
+  {
+   "w": 105,
+   "frame": "full",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "dist": 1.3,
+   "set": "street",
+   "mood": "day",
+   "set_args": {},
+   "do": [
+    {
+     "w": 105,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      0,
+      0.0
+     ],
+     "face": 0,
+     "expr": "smile",
+     "look": "cam"
+    },
+    {
+     "w": 107,
+     "who": "leo",
+     "expr": "shock",
+     "look": [
+      0,
+      4,
+      0.5
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "p": "fridge",
+     "a": [
+      0,
+      5.5,
+      0.35
+     ],
+     "d": 0.0,
+     "dur": 0.42,
+     "ease": "in",
+     "pre": 1,
+     "b": [
+      0,
+      0,
+      0.35
+     ],
+     "w": 108
+    }
+   ]
+  },
+  {
+   "w": 110,
+   "frame": "full",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "dist": 1.25,
+   "world_angle": true,
+   "fixed": true,
+   "do": [
+    {
+     "w": 110,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      0.55,
+      0.35
+     ],
+     "face": 0,
+     "expr": "grin",
+     "look": "cam"
+    },
+    {
+     "w": 110,
+     "who": "leo",
+     "act": "shrug"
+    }
+   ],
+   "fx": [
+    {
+     "p": "fridge",
+     "a": [
+      -0.45,
+      0,
+      0.0
+     ],
+     "d": 0.0,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "w": 111,
+   "frame": "medium",
+   "on": "vecina",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "vecina"
+   ],
+   "dist": 1.4,
+   "set": "street",
+   "mood": "night",
+   "set_args": {},
+   "do": [
+    {
+     "w": 111,
+     "who": "vecina",
+     "act": "teleport",
+     "to": [
+      0,
+      -0.4
+     ],
+     "face": 0,
+     "expr": "smile",
+     "look": "cam"
+    },
+    {
+     "w": 111,
+     "who": "vecina",
+     "act": "fly",
+     "h": 1.05,
+     "rise": 0
+    },
+    {
+     "w": 113,
+     "who": "vecina",
+     "expr": "shock"
+    }
+   ]
+  },
+  {
+   "w": 116,
+   "frame": "wide",
+   "on": "vecina",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "vecina"
+   ],
+   "dist": 0.85,
+   "do": [
+    {
+     "w": 116,
+     "who": "vecina",
+     "act": "teleport",
+     "to": [
+      0,
+      -0.4
+     ],
+     "face": 0,
+     "expr": "shock"
+    },
+    {
+     "w": 116,
+     "who": "vecina",
+     "act": "fall",
+     "h": 1.05
+    },
+    {
+     "w": 118,
+     "who": "vecina",
+     "expr": "sad"
+    }
+   ]
+  },
+  {
+   "w": 120,
+   "frame": "full",
+   "on": "tendero",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "tendero"
+   ],
+   "dist": 1.25,
+   "set": "shop",
+   "mood": "day",
+   "set_args": {
+    "sign": "TIENDA"
+   },
+   "do": [
+    {
+     "w": 120,
+     "who": "tendero",
+     "act": "teleport",
+     "to": [
+      0.2,
+      0.3
+     ],
+     "face": 0,
+     "expr": "angry",
+     "hold": "box",
+     "look": "cam"
+    },
+    {
+     "w": 120,
+     "who": "tendero",
+     "act": "stagger"
+    },
+    {
+     "w": 125,
+     "who": "tendero",
+     "expr": "sad"
+    }
+   ]
+  },
+  {
+   "w": 128,
+   "frame": "two",
+   "on": [
+    "tono",
+    "luna"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "tono",
+    "luna"
+   ],
+   "set": "street",
+   "mood": "day",
+   "set_args": {},
+   "do": [
+    {
+     "w": 128,
+     "who": "tono",
+     "act": "teleport",
+     "to": [
+      -0.45,
+      0.3
+     ],
+     "face": 0,
+     "expr": "sly",
+     "look": "cam"
+    },
+    {
+     "w": 128,
+     "who": "tono",
+     "wear": {
+      "ghost": "1"
+     }
+    },
+    {
+     "w": 131,
+     "who": "tono",
+     "act": "pop",
+     "expr": "shock"
+    },
+    {
+     "w": 131,
+     "who": "tono",
+     "wear": {
+      "ghost": ""
+     }
+    },
+    {
+     "w": 128,
+     "who": "luna",
+     "act": "teleport",
+     "to": [
+      0.55,
+      0.3
+     ],
+     "face": -30,
+     "expr": "o",
+     "look": [
+      -0.5,
+      1.1,
+      1.6
+     ]
+    },
+    {
+     "w": 131,
+     "who": "luna",
+     "act": "point",
+     "side": "R"
+    }
+   ]
+  },
+  {
+   "w": 134,
+   "frame": "two",
+   "on": [
+    "elias",
+    "leo"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "elias",
+    "leo"
+   ],
+   "set": "room",
+   "mood": "night",
+   "set_args": {
+    "photo": 2,
+    "wall": "#b09a78",
+    "blanket": "#5a6a4a"
+   },
+   "do": [
+    {
+     "w": 134,
+     "who": "elias",
+     "act": "teleport",
+     "to": [
+      -0.5,
+      -0.4
+     ],
+     "face": 15,
+     "expr": "neutral",
+     "look": [
+      0.5,
+      1.4,
+      1.0
+     ]
+    },
+    {
+     "w": 134,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      0.6,
+      -0.4
+     ],
+     "face": -20,
+     "expr": "worried",
+     "hold": null,
+     "look": [
+      -0.4,
+      1.5,
+      1.0
+     ]
+    }
+   ]
+  },
+  {
+   "w": 137,
+   "frame": "close",
+   "on": "elias",
+   "angle": 8,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "elias"
+   ],
+   "do": [
+    {
+     "w": 137,
+     "who": "elias",
+     "face": 0,
+     "expr": "worried",
+     "look": "cam"
+    }
+   ]
+  },
+  {
+   "w": 141,
+   "frame": "two",
+   "on": [
+    "elias",
+    "leo"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "elias",
+    "leo"
+   ],
+   "world_angle": true,
+   "fixed": true,
+   "dist": 1.25,
+   "do": [
+    {
+     "w": 141,
+     "who": "elias",
+     "act": "teleport",
+     "to": [
+      -0.45,
+      -1.6
+     ],
+     "face": -60,
+     "expr": "neutral",
+     "look": [
+      -1.35,
+      1.6,
+      -3.1
+     ]
+    },
+    {
+     "w": 141,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      0.35,
+      -1.6
+     ],
+     "face": -70,
+     "expr": "o",
+     "look": [
+      -1.35,
+      1.6,
+      -3.1
+     ]
+    },
+    {
+     "w": 142,
+     "who": "elias",
+     "act": "point",
+     "side": "R"
+    }
+   ]
+  },
+  {
+   "w": 145,
+   "frame": "insert",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "elias"
+   ],
+   "at": [
+    -1.35,
+    1.62,
+    -3.2
+   ],
+   "dist": 2.75,
+   "world_angle": true,
+   "fixed": true,
+   "do": [
+    {
+     "w": 145,
+     "who": "elias",
+     "act": "teleport",
+     "to": [
+      9,
+      9
+     ],
+     "face": 0
+    }
+   ]
+  },
+  {
+   "w": 150,
+   "frame": "insert",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [],
+   "at": [
+    -1.55,
+    1.62,
+    -3.2
+   ],
+   "dist": 1.15,
+   "world_angle": true,
+   "fixed": true,
+   "do": []
+  },
+  {
+   "w": 153,
+   "frame": "close",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "dist": 1.05,
+   "do": [
+    {
+     "w": 153,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      0,
+      -1.2
+     ],
+     "face": 0,
+     "expr": "shock",
+     "look": "cam"
+    }
+   ]
+  },
+  {
+   "w": 156,
+   "frame": "close",
+   "on": "elias",
+   "angle": -6,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "elias"
+   ],
+   "do": [
+    {
+     "w": 156,
+     "who": "elias",
+     "act": "teleport",
+     "to": [
+      0,
+      -1.2
+     ],
+     "face": 0,
+     "expr": "worried",
+     "look": "cam",
+     "say": [
+      156,
+      173
+     ]
+    },
+    {
+     "w": 158,
+     "who": "elias",
+     "act": "shake"
+    }
+   ]
+  },
+  {
+   "w": 162,
+   "frame": "medium",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "dist": 1.55,
+   "do": [
+    {
+     "w": 162,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      0,
+      -1.2
+     ],
+     "face": 0,
+     "expr": "worried",
+     "look": [
+      0,
+      2.2,
+      0.6
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "p": "orb",
+     "a": [
+      -0.6,
+      1.5,
+      -1.1
+     ],
+     "d": 0.0,
+     "dur": 0.3,
+     "s0": 0.2,
+     "s1": 0.8,
+     "ease": "back",
+     "args": {
+      "col": "#4ab8ff"
+     }
+    },
+    {
+     "p": "orb",
+     "a": [
+      0,
+      1.8,
+      -1.1
+     ],
+     "d": 0.0,
+     "dur": 0.3,
+     "s0": 0.2,
+     "s1": 0.8,
+     "ease": "back",
+     "args": {
+      "col": "#ff7a3a"
+     },
+     "w": 163
+    },
+    {
+     "p": "orb",
+     "a": [
+      0.6,
+      1.5,
+      -1.1
+     ],
+     "d": 0.0,
+     "dur": 0.3,
+     "s0": 0.2,
+     "s1": 0.8,
+     "ease": "back",
+     "args": {
+      "col": "#7dff8a"
+     },
+     "w": 164
+    }
+   ]
+  },
+  {
+   "w": 166,
+   "frame": "medium",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "dist": 1.35,
+   "do": [
+    {
+     "w": 168,
+     "who": "leo",
+     "expr": "shock"
+    }
+   ],
+   "fx": [
+    {
+     "p": "orb",
+     "a": [
+      -0.6,
+      1.5,
+      -1.1
+     ],
+     "d": 0.0,
+     "dur": 1.0,
+     "s0": 0.8,
+     "args": {
+      "col": "#4ab8ff"
+     },
+     "end": 168
+    },
+    {
+     "p": "orb",
+     "a": [
+      0,
+      1.8,
+      -1.1
+     ],
+     "d": 0.0,
+     "dur": 1.0,
+     "s0": 0.8,
+     "args": {
+      "col": "#ff7a3a"
+     },
+     "end": 169
+    },
+    {
+     "p": "orb",
+     "a": [
+      0.6,
+      1.5,
+      -1.1
+     ],
+     "d": 0.0,
+     "dur": 1.0,
+     "s0": 0.8,
+     "args": {
+      "col": "#7dff8a"
+     },
+     "end": 170
+    }
+   ]
+  },
+  {
+   "w": 171,
+   "frame": "close",
+   "on": "elias",
+   "angle": 8,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "elias"
+   ],
+   "do": [
+    {
+     "w": 171,
+     "who": "elias",
+     "expr": "sad"
+    }
+   ]
+  },
+  {
+   "w": 174,
+   "frame": "medium",
+   "on": "luna",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "luna"
+   ],
+   "dist": 1.05,
+   "set": "street",
+   "mood": "golden",
+   "set_args": {},
+   "do": [
+    {
+     "w": 174,
+     "who": "luna",
+     "act": "teleport",
+     "to": [
+      0,
+      0.2
+     ],
+     "face": 0,
+     "expr": "smile",
+     "look": "cam"
+    },
+    {
+     "w": 174,
+     "who": "luna",
+     "wear": {
+      "orb": "#c88aff"
+     }
+    },
+    {
+     "w": 176,
+     "who": "luna",
+     "act": "wave",
+     "side": "R"
+    }
+   ]
+  },
+  {
+   "w": 178,
+   "frame": "two",
+   "on": [
+    "luna",
+    "leo"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "luna",
+    "leo"
+   ],
+   "height": "low",
+   "world_angle": true,
+   "dist": 1.35,
+   "set": "street",
+   "mood": "rojo",
+   "set_args": {},
+   "do": [
+    {
+     "w": 178,
+     "who": "luna",
+     "act": "teleport",
+     "to": [
+      0.45,
+      0.3
+     ],
+     "face": 160,
+     "expr": "worried",
+     "look": [
+      2,
+      6,
+      -20
+     ]
+    },
+    {
+     "w": 178,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      -0.45,
+      0.3
+     ],
+     "face": 170,
+     "expr": "shock",
+     "look": [
+      2,
+      6,
+      -20
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "p": "meteor",
+     "a": [
+      6,
+      17,
+      -46
+     ],
+     "d": 0.0,
+     "dur": 4.5,
+     "args": {
+      "r": 2.6
+     },
+     "b": [
+      3.4,
+      11.5,
+      -38
+     ]
+    }
+   ]
+  },
+  {
+   "w": 182,
+   "frame": "close",
+   "on": "leo",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "height": "low",
+   "do": [
+    {
+     "w": 182,
+     "who": "leo",
+     "act": "teleport",
+     "to": [
+      -0.2,
+      0.3
+     ],
+     "face": 0,
+     "expr": "shock",
+     "look": [
+      1,
+      4,
+      3
+     ]
+    },
+    {
+     "w": 182,
+     "who": "luna",
+     "act": "teleport",
+     "to": [
+      5,
+      0.3
+     ],
+     "face": 0
+    }
+   ]
+  }
+ ],
+ "badge": "PARTE 1",
+ "outro": "Parte 2: la verdad",
+ "outro_s": 1.7
+}

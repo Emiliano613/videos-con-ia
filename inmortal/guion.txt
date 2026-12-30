@@ -1,0 +1,61 @@
+# p1
+N En este pueblo todos tenemos un poder.
+N Mi vecina puede volar.
+N El tendero levanta carros con las manos.
+N Toño se hace invisible.
+N Y mi hermana Luna lee la mente.
+I Estás pensando en pizza.
+N ¿Y yo? Yo no tenía nada.
+N Todos me decían: Leo, el normal.
+N Hasta que un carro se quedó sin frenos.
+N Iba directo hacia Luna.
+N Corrí, la empujé, y me pegó a mí.
+N Todo se puso negro.
+N Y entonces, abrí los ojos.
+N No tenía ni un rasguño.
+I ¡Leo! ¡Eres inmortal!
+N Por fin tenía un poder.
+N Todo el pueblo hizo una fiesta.
+N Ya nadie me decía el normal.
+N Luego me cayó un rayo. Nada.
+N Y me cayó un refrigerador. Nada.
+N Pero esa noche, mi vecina ya no pudo volar.
+N El tendero no pudo ni con una caja.
+N Y Toño ya no pudo esconderse.
+N Don Elías, el más viejo del pueblo, me enseñó una foto.
+N Era de hace cien años.
+N Uno de esos niños era yo.
+E Leo, esto no es un regalo.
+E Tres veces te salvaste, y tres poderes se apagaron.
+E Solo queda uno.
+N El de mi hermana.
+N Y entonces, el cielo se puso rojo.
+# p2
+N Cada vez que me salvo, alguien pierde su poder.
+N Y la siguiente era Luna.
+N Don Elías me contó la verdad.
+E Hace cien años, tú tenías todos los poderes.
+E Eras inmortal. Pero estabas muy solo.
+E Así que los regalaste, uno por uno.
+E Y lo olvidaste todo.
+N Ahora, un meteorito venía directo al pueblo.
+N Y ya nadie podía detenerlo.
+I Toma mi poder, Leo. Sálvate tú.
+N Podía vivir para siempre. Pero solo, otra vez.
+N No. Esta vez no.
+N Cerré los ojos, y devolví todos los poderes.
+N Mi vecina voló.
+N El tendero empujó con todas sus fuerzas.
+N Toño... bueno, Toño se hizo invisible.
+N Y Luna nos habló a todos en la mente.
+I ¡Ahora! ¡Todos juntos!
+N Y juntos, lo detuvimos.
+N El pueblo se salvó.
+N Entonces vi mi rodilla. Tenía un raspón.
+N Y me dolió.
+N Ya no era inmortal.
+N Pero por primera vez, me sentí vivo.
+E Esperé cien años por ti, hermano.
+N Don Elías era el otro niño de la foto.
+I Leo, estás pensando en pizza.
+N Siempre.

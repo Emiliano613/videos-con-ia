@@ -1,0 +1,5086 @@
+{
+ "fps": 30,
+ "duration": 61.0,
+ "words": [
+  {
+   "w": "Cada",
+   "s": 0.05,
+   "e": 0.22,
+   "sent": 0
+  },
+  {
+   "w": "vez",
+   "s": 0.23,
+   "e": 0.38,
+   "sent": 0
+  },
+  {
+   "w": "que",
+   "s": 0.39,
+   "e": 0.54,
+   "sent": 0
+  },
+  {
+   "w": "me",
+   "s": 0.55,
+   "e": 0.7,
+   "sent": 0
+  },
+  {
+   "w": "salvo,",
+   "s": 0.71,
+   "e": 1.18,
+   "sent": 0
+  },
+  {
+   "w": "alguien",
+   "s": 1.19,
+   "e": 1.58,
+   "sent": 0
+  },
+  {
+   "w": "pierde",
+   "s": 1.59,
+   "e": 2.06,
+   "sent": 0
+  },
+  {
+   "w": "su",
+   "s": 2.07,
+   "e": 2.22,
+   "sent": 0
+  },
+  {
+   "w": "poder.",
+   "s": 2.23,
+   "e": 2.446,
+   "sent": 0
+  },
+  {
+   "w": "Y",
+   "s": 2.646,
+   "e": 2.736,
+   "sent": 1
+  },
+  {
+   "w": "la",
+   "s": 2.746,
+   "e": 2.896,
+   "sent": 1
+  },
+  {
+   "w": "siguiente",
+   "s": 2.906,
+   "e": 3.376,
+   "sent": 1
+  },
+  {
+   "w": "era",
+   "s": 3.386,
+   "e": 3.616,
+   "sent": 1
+  },
+  {
+   "w": "Luna.",
+   "s": 3.626,
+   "e": 3.936,
+   "sent": 1
+  },
+  {
+   "w": "Don",
+   "s": 4.136,
+   "e": 4.306,
+   "sent": 2
+  },
+  {
+   "w": "El\u00edas",
+   "s": 4.316,
+   "e": 4.786,
+   "sent": 2
+  },
+  {
+   "w": "me",
+   "s": 4.796,
+   "e": 4.946,
+   "sent": 2
+  },
+  {
+   "w": "cont\u00f3",
+   "s": 4.956,
+   "e": 5.346,
+   "sent": 2
+  },
+  {
+   "w": "la",
+   "s": 5.356,
+   "e": 5.436,
+   "sent": 2
+  },
+  {
+   "w": "verdad.",
+   "s": 5.446,
+   "e": 5.771,
+   "sent": 2
+  },
+  {
+   "w": "Hace",
+   "s": 6.051,
+   "e": 6.301,
+   "sent": 3
+  },
+  {
+   "w": "cien",
+   "s": 6.311,
+   "e": 6.701,
+   "sent": 3
+  },
+  {
+   "w": "a\u00f1os,",
+   "s": 6.711,
+   "e": 7.101,
+   "sent": 3
+  },
+  {
+   "w": "t\u00fa",
+   "s": 7.111,
+   "e": 7.421,
+   "sent": 3
+  },
+  {
+   "w": "ten\u00edas",
+   "s": 7.431,
+   "e": 7.981,
+   "sent": 3
+  },
+  {
+   "w": "todos",
+   "s": 7.991,
+   "e": 8.301,
+   "sent": 3
+  },
+  {
+   "w": "los",
+   "s": 8.311,
+   "e": 8.461,
+   "sent": 3
+  },
+  {
+   "w": "poderes.",
+   "s": 8.471,
+   "e": 8.878,
+   "sent": 3
+  },
+  {
+   "w": "Eras",
+   "s": 9.078,
+   "e": 9.568,
+   "sent": 4
+  },
+  {
+   "w": "inmortal.",
+   "s": 9.578,
+   "e": 10.448,
+   "sent": 4
+  },
+  {
+   "w": "Pero",
+   "s": 10.458,
+   "e": 10.848,
+   "sent": 5
+  },
+  {
+   "w": "estabas",
+   "s": 10.858,
+   "e": 11.408,
+   "sent": 5
+  },
+  {
+   "w": "muy",
+   "s": 11.418,
+   "e": 11.728,
+   "sent": 5
+  },
+  {
+   "w": "solo.",
+   "s": 11.738,
+   "e": 12.188,
+   "sent": 5
+  },
+  {
+   "w": "As\u00ed",
+   "s": 12.388,
+   "e": 12.638,
+   "sent": 6
+  },
+  {
+   "w": "que",
+   "s": 12.648,
+   "e": 12.798,
+   "sent": 6
+  },
+  {
+   "w": "los",
+   "s": 12.808,
+   "e": 13.038,
+   "sent": 6
+  },
+  {
+   "w": "regalaste,",
+   "s": 13.048,
+   "e": 13.838,
+   "sent": 6
+  },
+  {
+   "w": "uno",
+   "s": 13.848,
+   "e": 14.158,
+   "sent": 6
+  },
+  {
+   "w": "por",
+   "s": 14.168,
+   "e": 14.398,
+   "sent": 6
+  },
+  {
+   "w": "uno.",
+   "s": 14.408,
+   "e": 14.667,
+   "sent": 6
+  },
+  {
+   "w": "Y",
+   "s": 14.867,
+   "e": 14.957,
+   "sent": 7
+  },
+  {
+   "w": "lo",
+   "s": 14.967,
+   "e": 15.197,
+   "sent": 7
+  },
+  {
+   "w": "olvidaste",
+   "s": 15.207,
+   "e": 16.077,
+   "sent": 7
+  },
+  {
+   "w": "todo.",
+   "s": 16.087,
+   "e": 16.389,
+   "sent": 7
+  },
+  {
+   "w": "Ahora,",
+   "s": 16.669,
+   "e": 16.919,
+   "sent": 8
+  },
+  {
+   "w": "un",
+   "s": 16.929,
+   "e": 17.009,
+   "sent": 8
+  },
+  {
+   "w": "meteorito",
+   "s": 17.019,
+   "e": 17.719,
+   "sent": 8
+  },
+  {
+   "w": "ven\u00eda",
+   "s": 17.729,
+   "e": 18.119,
+   "sent": 8
+  },
+  {
+   "w": "directo",
+   "s": 18.129,
+   "e": 18.519,
+   "sent": 8
+  },
+  {
+   "w": "al",
+   "s": 18.529,
+   "e": 18.609,
+   "sent": 8
+  },
+  {
+   "w": "pueblo.",
+   "s": 18.619,
+   "e": 18.889,
+   "sent": 8
+  },
+  {
+   "w": "Y",
+   "s": 19.089,
+   "e": 19.169,
+   "sent": 9
+  },
+  {
+   "w": "ya",
+   "s": 19.179,
+   "e": 19.339,
+   "sent": 9
+  },
+  {
+   "w": "nadie",
+   "s": 19.349,
+   "e": 19.739,
+   "sent": 9
+  },
+  {
+   "w": "pod\u00eda",
+   "s": 19.749,
+   "e": 20.139,
+   "sent": 9
+  },
+  {
+   "w": "detenerlo.",
+   "s": 20.149,
+   "e": 20.708,
+   "sent": 9
+  },
+  {
+   "w": "Toma",
+   "s": 20.988,
+   "e": 21.238,
+   "sent": 10
+  },
+  {
+   "w": "mi",
+   "s": 21.248,
+   "e": 21.328,
+   "sent": 10
+  },
+  {
+   "w": "poder,",
+   "s": 21.338,
+   "e": 21.718,
+   "sent": 10
+  },
+  {
+   "w": "Leo.",
+   "s": 21.728,
+   "e": 22.198,
+   "sent": 10
+  },
+  {
+   "w": "S\u00e1lvate",
+   "s": 22.208,
+   "e": 22.838,
+   "sent": 11
+  },
+  {
+   "w": "t\u00fa.",
+   "s": 22.848,
+   "e": 23.05,
+   "sent": 11
+  },
+  {
+   "w": "Pod\u00eda",
+   "s": 23.33,
+   "e": 23.74,
+   "sent": 12
+  },
+  {
+   "w": "vivir",
+   "s": 23.75,
+   "e": 24.22,
+   "sent": 12
+  },
+  {
+   "w": "para",
+   "s": 24.23,
+   "e": 24.38,
+   "sent": 12
+  },
+  {
+   "w": "siempre.",
+   "s": 24.39,
+   "e": 25.02,
+   "sent": 12
+  },
+  {
+   "w": "Pero",
+   "s": 25.03,
+   "e": 25.34,
+   "sent": 13
+  },
+  {
+   "w": "solo,",
+   "s": 25.35,
+   "e": 25.82,
+   "sent": 13
+  },
+  {
+   "w": "otra",
+   "s": 25.83,
+   "e": 26.06,
+   "sent": 13
+  },
+  {
+   "w": "vez.",
+   "s": 26.07,
+   "e": 26.242,
+   "sent": 13
+  },
+  {
+   "w": "No.",
+   "s": 26.442,
+   "e": 27.012,
+   "sent": 14
+  },
+  {
+   "w": "Esta",
+   "s": 27.022,
+   "e": 27.332,
+   "sent": 15
+  },
+  {
+   "w": "vez",
+   "s": 27.342,
+   "e": 27.652,
+   "sent": 15
+  },
+  {
+   "w": "no.",
+   "s": 27.662,
+   "e": 27.928,
+   "sent": 15
+  },
+  {
+   "w": "Cerr\u00e9",
+   "s": 28.128,
+   "e": 28.458,
+   "sent": 16
+  },
+  {
+   "w": "los",
+   "s": 28.468,
+   "e": 28.548,
+   "sent": 16
+  },
+  {
+   "w": "ojos,",
+   "s": 28.558,
+   "e": 28.858,
+   "sent": 16
+  },
+  {
+   "w": "y",
+   "s": 28.868,
+   "e": 28.948,
+   "sent": 16
+  },
+  {
+   "w": "devolv\u00ed",
+   "s": 28.958,
+   "e": 29.578,
+   "sent": 16
+  },
+  {
+   "w": "todos",
+   "s": 29.588,
+   "e": 29.818,
+   "sent": 16
+  },
+  {
+   "w": "los",
+   "s": 29.828,
+   "e": 29.978,
+   "sent": 16
+  },
+  {
+   "w": "poderes.",
+   "s": 29.988,
+   "e": 30.34,
+   "sent": 16
+  },
+  {
+   "w": "Mi",
+   "s": 30.54,
+   "e": 30.62,
+   "sent": 17
+  },
+  {
+   "w": "vecina",
+   "s": 30.63,
+   "e": 31.03,
+   "sent": 17
+  },
+  {
+   "w": "vol\u00f3.",
+   "s": 31.04,
+   "e": 31.433,
+   "sent": 17
+  },
+  {
+   "w": "El",
+   "s": 31.633,
+   "e": 31.713,
+   "sent": 18
+  },
+  {
+   "w": "tendero",
+   "s": 31.723,
+   "e": 32.123,
+   "sent": 18
+  },
+  {
+   "w": "empuj\u00f3",
+   "s": 32.133,
+   "e": 32.683,
+   "sent": 18
+  },
+  {
+   "w": "con",
+   "s": 32.693,
+   "e": 32.843,
+   "sent": 18
+  },
+  {
+   "w": "todas",
+   "s": 32.853,
+   "e": 33.163,
+   "sent": 18
+  },
+  {
+   "w": "sus",
+   "s": 33.173,
+   "e": 33.403,
+   "sent": 18
+  },
+  {
+   "w": "fuerzas.",
+   "s": 33.413,
+   "e": 33.749,
+   "sent": 18
+  },
+  {
+   "w": "To\u00f1o...",
+   "s": 33.949,
+   "e": 34.119,
+   "sent": 19
+  },
+  {
+   "w": "bueno,",
+   "s": 34.129,
+   "e": 34.519,
+   "sent": 20
+  },
+  {
+   "w": "To\u00f1o",
+   "s": 34.529,
+   "e": 34.919,
+   "sent": 20
+  },
+  {
+   "w": "se",
+   "s": 34.929,
+   "e": 35.079,
+   "sent": 20
+  },
+  {
+   "w": "hizo",
+   "s": 35.089,
+   "e": 35.319,
+   "sent": 20
+  },
+  {
+   "w": "invisible.",
+   "s": 35.329,
+   "e": 35.893,
+   "sent": 20
+  },
+  {
+   "w": "Y",
+   "s": 36.093,
+   "e": 36.173,
+   "sent": 21
+  },
+  {
+   "w": "Luna",
+   "s": 36.183,
+   "e": 36.503,
+   "sent": 21
+  },
+  {
+   "w": "nos",
+   "s": 36.513,
+   "e": 36.663,
+   "sent": 21
+  },
+  {
+   "w": "habl\u00f3",
+   "s": 36.673,
+   "e": 37.143,
+   "sent": 21
+  },
+  {
+   "w": "a",
+   "s": 37.153,
+   "e": 37.303,
+   "sent": 21
+  },
+  {
+   "w": "todos",
+   "s": 37.313,
+   "e": 37.543,
+   "sent": 21
+  },
+  {
+   "w": "en",
+   "s": 37.553,
+   "e": 37.703,
+   "sent": 21
+  },
+  {
+   "w": "la",
+   "s": 37.713,
+   "e": 37.863,
+   "sent": 21
+  },
+  {
+   "w": "mente.",
+   "s": 37.873,
+   "e": 38.103,
+   "sent": 21
+  },
+  {
+   "w": "\u00a1Ahora!",
+   "s": 38.383,
+   "e": 38.873,
+   "sent": 22
+  },
+  {
+   "w": "\u00a1Todos",
+   "s": 38.883,
+   "e": 39.273,
+   "sent": 23
+  },
+  {
+   "w": "juntos!",
+   "s": 39.283,
+   "e": 39.671,
+   "sent": 23
+  },
+  {
+   "w": "Y",
+   "s": 39.951,
+   "e": 40.031,
+   "sent": 24
+  },
+  {
+   "w": "juntos,",
+   "s": 40.041,
+   "e": 40.441,
+   "sent": 24
+  },
+  {
+   "w": "lo",
+   "s": 40.451,
+   "e": 40.681,
+   "sent": 24
+  },
+  {
+   "w": "detuvimos.",
+   "s": 40.691,
+   "e": 41.254,
+   "sent": 24
+  },
+  {
+   "w": "El",
+   "s": 41.454,
+   "e": 41.544,
+   "sent": 25
+  },
+  {
+   "w": "pueblo",
+   "s": 41.554,
+   "e": 41.944,
+   "sent": 25
+  },
+  {
+   "w": "se",
+   "s": 41.954,
+   "e": 42.184,
+   "sent": 25
+  },
+  {
+   "w": "salv\u00f3.",
+   "s": 42.194,
+   "e": 42.615,
+   "sent": 25
+  },
+  {
+   "w": "Entonces",
+   "s": 42.815,
+   "e": 43.305,
+   "sent": 26
+  },
+  {
+   "w": "vi",
+   "s": 43.315,
+   "e": 43.705,
+   "sent": 26
+  },
+  {
+   "w": "mi",
+   "s": 43.715,
+   "e": 43.865,
+   "sent": 26
+  },
+  {
+   "w": "rodilla.",
+   "s": 43.875,
+   "e": 44.505,
+   "sent": 26
+  },
+  {
+   "w": "Ten\u00eda",
+   "s": 44.515,
+   "e": 44.985,
+   "sent": 27
+  },
+  {
+   "w": "un",
+   "s": 44.995,
+   "e": 45.145,
+   "sent": 27
+  },
+  {
+   "w": "rasp\u00f3n.",
+   "s": 45.155,
+   "e": 45.678,
+   "sent": 27
+  },
+  {
+   "w": "Y",
+   "s": 45.878,
+   "e": 45.958,
+   "sent": 28
+  },
+  {
+   "w": "me",
+   "s": 45.968,
+   "e": 46.128,
+   "sent": 28
+  },
+  {
+   "w": "doli\u00f3.",
+   "s": 46.138,
+   "e": 46.637,
+   "sent": 28
+  },
+  {
+   "w": "Ya",
+   "s": 46.837,
+   "e": 46.927,
+   "sent": 29
+  },
+  {
+   "w": "no",
+   "s": 46.937,
+   "e": 47.087,
+   "sent": 29
+  },
+  {
+   "w": "era",
+   "s": 47.097,
+   "e": 47.407,
+   "sent": 29
+  },
+  {
+   "w": "inmortal.",
+   "s": 47.417,
+   "e": 47.933,
+   "sent": 29
+  },
+  {
+   "w": "Pero",
+   "s": 48.133,
+   "e": 48.223,
+   "sent": 30
+  },
+  {
+   "w": "por",
+   "s": 48.233,
+   "e": 48.463,
+   "sent": 30
+  },
+  {
+   "w": "primera",
+   "s": 48.473,
+   "e": 48.943,
+   "sent": 30
+  },
+  {
+   "w": "vez,",
+   "s": 48.953,
+   "e": 49.263,
+   "sent": 30
+  },
+  {
+   "w": "me",
+   "s": 49.273,
+   "e": 49.503,
+   "sent": 30
+  },
+  {
+   "w": "sent\u00ed",
+   "s": 49.513,
+   "e": 49.903,
+   "sent": 30
+  },
+  {
+   "w": "vivo.",
+   "s": 49.913,
+   "e": 50.197,
+   "sent": 30
+  },
+  {
+   "w": "Esper\u00e9",
+   "s": 50.477,
+   "e": 50.887,
+   "sent": 31
+  },
+  {
+   "w": "cien",
+   "s": 50.897,
+   "e": 51.287,
+   "sent": 31
+  },
+  {
+   "w": "a\u00f1os",
+   "s": 51.297,
+   "e": 51.687,
+   "sent": 31
+  },
+  {
+   "w": "por",
+   "s": 51.697,
+   "e": 51.847,
+   "sent": 31
+  },
+  {
+   "w": "ti,",
+   "s": 51.857,
+   "e": 52.247,
+   "sent": 31
+  },
+  {
+   "w": "hermano.",
+   "s": 52.257,
+   "e": 52.783,
+   "sent": 31
+  },
+  {
+   "w": "Don",
+   "s": 53.063,
+   "e": 53.233,
+   "sent": 32
+  },
+  {
+   "w": "El\u00edas",
+   "s": 53.243,
+   "e": 53.793,
+   "sent": 32
+  },
+  {
+   "w": "era",
+   "s": 53.803,
+   "e": 53.953,
+   "sent": 32
+  },
+  {
+   "w": "el",
+   "s": 53.963,
+   "e": 54.113,
+   "sent": 32
+  },
+  {
+   "w": "otro",
+   "s": 54.123,
+   "e": 54.353,
+   "sent": 32
+  },
+  {
+   "w": "ni\u00f1o",
+   "s": 54.363,
+   "e": 54.673,
+   "sent": 32
+  },
+  {
+   "w": "de",
+   "s": 54.683,
+   "e": 54.833,
+   "sent": 32
+  },
+  {
+   "w": "la",
+   "s": 54.843,
+   "e": 54.923,
+   "sent": 32
+  },
+  {
+   "w": "foto.",
+   "s": 54.933,
+   "e": 55.224,
+   "sent": 32
+  },
+  {
+   "w": "Leo,",
+   "s": 55.504,
+   "e": 55.834,
+   "sent": 33
+  },
+  {
+   "w": "est\u00e1s",
+   "s": 55.844,
+   "e": 56.074,
+   "sent": 33
+  },
+  {
+   "w": "pensando",
+   "s": 56.084,
+   "e": 56.474,
+   "sent": 33
+  },
+  {
+   "w": "en",
+   "s": 56.484,
+   "e": 56.634,
+   "sent": 33
+  },
+  {
+   "w": "pizza.",
+   "s": 56.644,
+   "e": 57.06,
+   "sent": 33
+  },
+  {
+   "w": "Siempre.",
+   "s": 57.34,
+   "e": 57.865,
+   "sent": 34
+  }
+ ],
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 1.19,
+   "w": 0,
+   "frame": "medium",
+   "on": "leo",
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.1,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 0.0,
+     "frame": "medium",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": [
+    {
+     "p": "fridge",
+     "a": [
+      -1.0,
+      0,
+      -0.6
+     ],
+     "d": 0.0,
+     "dur": 1.0,
+     "t": 0.05,
+     "t1": 1000000.0
+    }
+   ]
+  },
+  {
+   "t0": 1.19,
+   "t1": 2.646,
+   "w": 5,
+   "frame": "wide",
+   "on": "vecina",
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.0,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "night",
+   "beats": [
+    {
+     "t": 1.19,
+     "frame": "wide",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "vecina"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 2.646,
+   "t1": 4.136,
+   "w": 9,
+   "frame": "medium",
+   "on": "luna",
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.05,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 2.646,
+     "frame": "medium",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "luna"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 4.136,
+   "t1": 6.051,
+   "w": 14,
+   "frame": "two",
+   "on": [
+    "elias",
+    "leo"
+   ],
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.0,
+   "at": null,
+   "set": "room",
+   "set_args": {
+    "photo": 2,
+    "wall": "#b09a78",
+    "blanket": "#5a6a4a"
+   },
+   "mood": "night",
+   "beats": [
+    {
+     "t": 4.136,
+     "frame": "two",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "elias",
+    "leo"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 6.051,
+   "t1": 7.111,
+   "w": 20,
+   "frame": "insert",
+   "on": "leo",
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 2.75,
+   "at": [
+    -1.35,
+    1.62,
+    -3.2
+   ],
+   "set": "room",
+   "set_args": {
+    "photo": 2,
+    "wall": "#b09a78",
+    "blanket": "#5a6a4a"
+   },
+   "mood": "night",
+   "beats": [
+    {
+     "t": 6.051,
+     "frame": "insert",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "elias"
+   ],
+   "world_angle": true,
+   "lock": true,
+   "fixed": true,
+   "fx": []
+  },
+  {
+   "t0": 7.111,
+   "t1": 9.078,
+   "w": 23,
+   "frame": "wide",
+   "on": "leo",
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.05,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 7.111,
+     "frame": "wide",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "world_angle": true,
+   "lock": true,
+   "fixed": false,
+   "fx": [
+    {
+     "p": "orb",
+     "a": [
+      -0.7,
+      1.5,
+      0.0
+     ],
+     "d": 0.0,
+     "dur": 1.8,
+     "args": {
+      "col": "#4ab8ff"
+     },
+     "b": [
+      -0.6,
+      2.6,
+      0.0
+     ],
+     "t": 7.111,
+     "t1": 1000000.0
+    },
+    {
+     "p": "orb",
+     "a": [
+      0.7,
+      1.9,
+      0.0
+     ],
+     "d": 0.0,
+     "dur": 1.8,
+     "args": {
+      "col": "#ff7a3a"
+     },
+     "b": [
+      0.68,
+      1.2,
+      0.0
+     ],
+     "t": 7.111,
+     "t1": 1000000.0
+    },
+    {
+     "p": "orb",
+     "a": [
+      -0.6,
+      0.6,
+      0.0
+     ],
+     "d": 0.0,
+     "dur": 1.8,
+     "args": {
+      "col": "#7dff8a"
+     },
+     "b": [
+      -0.72,
+      1.3,
+      0.0
+     ],
+     "t": 7.111,
+     "t1": 1000000.0
+    },
+    {
+     "p": "orb",
+     "a": [
+      0.45,
+      3.0,
+      0.0
+     ],
+     "d": 0.0,
+     "dur": 1.8,
+     "args": {
+      "col": "#c88aff"
+     },
+     "b": [
+      0.65,
+      2.5,
+      0.0
+     ],
+     "t": 7.111,
+     "t1": 1000000.0
+    }
+   ]
+  },
+  {
+   "t0": 9.078,
+   "t1": 10.458,
+   "w": 28,
+   "frame": "medium",
+   "on": "leo",
+   "angle": 0,
+   "height": "low",
+   "fov": 50,
+   "dist": 1.0,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 9.078,
+     "frame": "medium",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 10.458,
+   "t1": 12.388,
+   "w": 30,
+   "frame": "full",
+   "on": "leo",
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.25,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 10.458,
+     "frame": "full",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "world_angle": true,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 12.388,
+   "t1": 13.848,
+   "w": 34,
+   "frame": "two",
+   "on": [
+    "leo",
+    "vecina"
+   ],
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.0,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 12.388,
+     "frame": "two",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo",
+    "vecina"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": [
+    {
+     "p": "orb",
+     "a": [
+      -0.3,
+      1.2,
+      0.7
+     ],
+     "d": 0.0,
+     "dur": 0.55,
+     "arc": 0.3,
+     "s0": 0.6,
+     "args": {
+      "col": "#4ab8ff"
+     },
+     "end": 37,
+     "b": [
+      0.6,
+      1.05,
+      0.55
+     ],
+     "t": 12.388,
+     "t1": 13.048
+    }
+   ]
+  },
+  {
+   "t0": 13.848,
+   "t1": 14.867,
+   "w": 38,
+   "frame": "two",
+   "on": [
+    "tendero",
+    "leo",
+    "tono"
+   ],
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.0,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 13.848,
+     "frame": "two",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "tendero",
+    "leo",
+    "tono"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": [
+    {
+     "p": "orb",
+     "a": [
+      0,
+      1.3,
+      0.9
+     ],
+     "d": 0.0,
+     "dur": 0.5,
+     "arc": 0.4,
+     "args": {
+      "col": "#ff7a3a"
+     },
+     "end": 39,
+     "b": [
+      -0.95,
+      1.15,
+      0.7
+     ],
+     "t": 13.848,
+     "t1": 14.168
+    },
+    {
+     "p": "orb",
+     "a": [
+      0,
+      1.3,
+      0.9
+     ],
+     "d": 0.0,
+     "dur": 0.5,
+     "arc": 0.4,
+     "args": {
+      "col": "#7dff8a"
+     },
+     "end": 39,
+     "b": [
+      0.95,
+      0.9,
+      0.7
+     ],
+     "t": 13.848,
+     "t1": 14.168
+    }
+   ]
+  },
+  {
+   "t0": 14.867,
+   "t1": 16.669,
+   "w": 41,
+   "frame": "close",
+   "on": "leo",
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.0,
+   "at": null,
+   "set": "room",
+   "set_args": {
+    "photo": 2,
+    "wall": "#b09a78",
+    "blanket": "#5a6a4a"
+   },
+   "mood": "night",
+   "beats": [
+    {
+     "t": 14.867,
+     "frame": "close",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 16.669,
+   "t1": 19.089,
+   "w": 45,
+   "frame": "wide",
+   "on": [
+    "luna",
+    "leo"
+   ],
+   "angle": 0,
+   "height": "low",
+   "fov": 50,
+   "dist": 1.1,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "rojo",
+   "beats": [
+    {
+     "t": 16.669,
+     "frame": "wide",
+     "angle": 0
+    },
+    {
+     "t": 18.129,
+     "frame": "wide",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "luna",
+    "leo"
+   ],
+   "world_angle": true,
+   "lock": true,
+   "fixed": false,
+   "fx": [
+    {
+     "p": "meteor",
+     "a": [
+      4.2,
+      14.5,
+      -38
+     ],
+     "d": 0.0,
+     "dur": 3.2,
+     "args": {
+      "r": 2.6
+     },
+     "b": [
+      1.6,
+      10.6,
+      -27
+     ],
+     "t": 16.669,
+     "t1": 1000000.0
+    }
+   ]
+  },
+  {
+   "t0": 19.089,
+   "t1": 20.988,
+   "w": 52,
+   "frame": "two",
+   "on": [
+    "vecina",
+    "tendero"
+   ],
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.0,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "rojo",
+   "beats": [
+    {
+     "t": 19.089,
+     "frame": "two",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "vecina",
+    "tendero"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 20.988,
+   "t1": 22.208,
+   "w": 57,
+   "frame": "close",
+   "on": "luna",
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.15,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "rojo",
+   "beats": [
+    {
+     "t": 20.988,
+     "frame": "close",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "luna"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 22.208,
+   "t1": 23.33,
+   "w": 61,
+   "frame": "two",
+   "on": [
+    "luna",
+    "leo"
+   ],
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.0,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "rojo",
+   "beats": [
+    {
+     "t": 22.208,
+     "frame": "two",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "luna",
+    "leo"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 23.33,
+   "t1": 25.03,
+   "w": 63,
+   "frame": "close",
+   "on": "leo",
+   "angle": -8,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.0,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "rojo",
+   "beats": [
+    {
+     "t": 23.33,
+     "frame": "close",
+     "angle": -8
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 25.03,
+   "t1": 26.442,
+   "w": 67,
+   "frame": "wide",
+   "on": "leo",
+   "angle": 0,
+   "height": "high",
+   "fov": 50,
+   "dist": 1.15,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "rojo",
+   "beats": [
+    {
+     "t": 25.03,
+     "frame": "wide",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "world_angle": true,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 26.442,
+   "t1": 28.128,
+   "w": 71,
+   "frame": "close",
+   "on": "leo",
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.0,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "rojo",
+   "beats": [
+    {
+     "t": 26.442,
+     "frame": "close",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 28.128,
+   "t1": 28.868,
+   "w": 75,
+   "frame": "close",
+   "on": "leo",
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.0,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "rojo",
+   "beats": [
+    {
+     "t": 28.128,
+     "frame": "close",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 28.868,
+   "t1": 30.54,
+   "w": 78,
+   "frame": "wide",
+   "on": "leo",
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 0.95,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "rojo",
+   "beats": [
+    {
+     "t": 28.868,
+     "frame": "wide",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "world_angle": true,
+   "lock": true,
+   "fixed": false,
+   "fx": [
+    {
+     "p": "orb",
+     "a": [
+      -0.3,
+      1.75,
+      0.35
+     ],
+     "d": 0.0,
+     "dur": 1.3,
+     "ease": "in",
+     "s0": 0.8,
+     "args": {
+      "col": "#4ab8ff"
+     },
+     "b": [
+      -2.4,
+      3.8,
+      1.0
+     ],
+     "w": 79,
+     "t": 28.958,
+     "t1": 1000000.0
+    },
+    {
+     "p": "orb",
+     "a": [
+      0.3,
+      1.75,
+      0.35
+     ],
+     "d": 0.0,
+     "dur": 1.3,
+     "ease": "in",
+     "s0": 0.8,
+     "args": {
+      "col": "#ff7a3a"
+     },
+     "b": [
+      2.4,
+      3.4,
+      1.0
+     ],
+     "w": 79,
+     "t": 28.958,
+     "t1": 1000000.0
+    },
+    {
+     "p": "orb",
+     "a": [
+      -0.3,
+      1.3,
+      0.35
+     ],
+     "d": 0.0,
+     "dur": 1.4,
+     "ease": "in",
+     "s0": 0.8,
+     "args": {
+      "col": "#7dff8a"
+     },
+     "b": [
+      -2.4,
+      0.8,
+      1.0
+     ],
+     "w": 79,
+     "t": 28.958,
+     "t1": 1000000.0
+    },
+    {
+     "p": "orb",
+     "a": [
+      0.3,
+      1.3,
+      0.35
+     ],
+     "d": 0.0,
+     "dur": 1.4,
+     "ease": "in",
+     "s0": 0.8,
+     "args": {
+      "col": "#c88aff"
+     },
+     "b": [
+      2.4,
+      1.0,
+      1.0
+     ],
+     "w": 79,
+     "t": 28.958,
+     "t1": 1000000.0
+    }
+   ]
+  },
+  {
+   "t0": 30.54,
+   "t1": 31.633,
+   "w": 83,
+   "frame": "wide",
+   "on": "vecina",
+   "angle": 0,
+   "height": "low",
+   "fov": 50,
+   "dist": 0.95,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "rojo",
+   "beats": [
+    {
+     "t": 30.54,
+     "frame": "wide",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "vecina"
+   ],
+   "world_angle": true,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 31.633,
+   "t1": 33.949,
+   "w": 86,
+   "frame": "wide",
+   "on": [
+    "tendero",
+    "vecina"
+   ],
+   "angle": 0,
+   "height": "low",
+   "fov": 50,
+   "dist": 1.35,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "rojo",
+   "beats": [
+    {
+     "t": 31.633,
+     "frame": "wide",
+     "angle": 0
+    },
+    {
+     "t": 33.173,
+     "frame": "wide",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "tendero",
+    "vecina"
+   ],
+   "world_angle": true,
+   "lock": true,
+   "fixed": true,
+   "fx": [
+    {
+     "p": "meteor",
+     "a": [
+      0,
+      5.5,
+      -0.5
+     ],
+     "d": 0.0,
+     "dur": 0.9,
+     "ease": "out",
+     "args": {
+      "r": 0.85
+     },
+     "b": [
+      0,
+      3.15,
+      -0.5
+     ],
+     "t": 31.633,
+     "t1": 1000000.0
+    }
+   ]
+  },
+  {
+   "t0": 33.949,
+   "t1": 36.093,
+   "w": 93,
+   "frame": "medium",
+   "on": "tono",
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.1,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "rojo",
+   "beats": [
+    {
+     "t": 33.949,
+     "frame": "medium",
+     "angle": 0
+    },
+    {
+     "t": 35.329,
+     "frame": "medium",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "tono"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 36.093,
+   "t1": 37.313,
+   "w": 99,
+   "frame": "close",
+   "on": "luna",
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.25,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "rojo",
+   "beats": [
+    {
+     "t": 36.093,
+     "frame": "close",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "luna"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": [
+    {
+     "p": "orb",
+     "a": [
+      -0.3,
+      1.5,
+      0.1
+     ],
+     "d": 0.0,
+     "dur": 0.5,
+     "s0": 0.1,
+     "s1": 0.5,
+     "args": {
+      "col": "#c88aff"
+     },
+     "b": [
+      -0.4,
+      1.62,
+      0.1
+     ],
+     "w": 101,
+     "t": 36.513,
+     "t1": 1000000.0
+    },
+    {
+     "p": "orb",
+     "a": [
+      0.3,
+      1.5,
+      0.1
+     ],
+     "d": 0.0,
+     "dur": 0.5,
+     "s0": 0.1,
+     "s1": 0.5,
+     "args": {
+      "col": "#c88aff"
+     },
+     "b": [
+      0.4,
+      1.66,
+      0.1
+     ],
+     "w": 102,
+     "t": 36.673,
+     "t1": 1000000.0
+    }
+   ]
+  },
+  {
+   "t0": 37.313,
+   "t1": 38.383,
+   "w": 104,
+   "frame": "two",
+   "on": [
+    "vecina",
+    "leo",
+    "tendero"
+   ],
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.0,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "rojo",
+   "beats": [
+    {
+     "t": 37.313,
+     "frame": "two",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "vecina",
+    "leo",
+    "tendero"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": [
+    {
+     "p": "orb",
+     "a": [
+      -0.95,
+      1.95,
+      0.1
+     ],
+     "d": 0.0,
+     "dur": 0.25,
+     "s0": 0.1,
+     "s1": 0.55,
+     "ease": "back",
+     "args": {
+      "col": "#c88aff"
+     },
+     "t": 37.313,
+     "t1": 1000000.0
+    },
+    {
+     "p": "orb",
+     "a": [
+      0,
+      1.9,
+      0.4
+     ],
+     "d": 0.0,
+     "dur": 0.25,
+     "s0": 0.1,
+     "s1": 0.55,
+     "ease": "back",
+     "args": {
+      "col": "#c88aff"
+     },
+     "t": 37.313,
+     "t1": 1000000.0
+    },
+    {
+     "p": "orb",
+     "a": [
+      1.0,
+      2.05,
+      0
+     ],
+     "d": 0.0,
+     "dur": 0.25,
+     "s0": 0.1,
+     "s1": 0.55,
+     "ease": "back",
+     "args": {
+      "col": "#c88aff"
+     },
+     "t": 37.313,
+     "t1": 1000000.0
+    }
+   ]
+  },
+  {
+   "t0": 38.383,
+   "t1": 38.883,
+   "w": 108,
+   "frame": "close",
+   "on": "luna",
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.0,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "rojo",
+   "beats": [
+    {
+     "t": 38.383,
+     "frame": "close",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "luna"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 38.883,
+   "t1": 39.951,
+   "w": 109,
+   "frame": "wide",
+   "on": [
+    "vecina",
+    "leo",
+    "tendero"
+   ],
+   "angle": 0,
+   "height": "low",
+   "fov": 50,
+   "dist": 1.35,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "rojo",
+   "beats": [
+    {
+     "t": 38.883,
+     "frame": "wide",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo",
+    "luna",
+    "vecina",
+    "tendero",
+    "tono"
+   ],
+   "world_angle": true,
+   "lock": true,
+   "fixed": true,
+   "fx": [
+    {
+     "p": "meteor",
+     "a": [
+      0,
+      4.4,
+      -0.1
+     ],
+     "d": 0.0,
+     "dur": 0.6,
+     "ease": "out",
+     "args": {
+      "r": 0.95
+     },
+     "b": [
+      0,
+      3.1,
+      -0.1
+     ],
+     "t": 38.883,
+     "t1": 1000000.0
+    }
+   ]
+  },
+  {
+   "t0": 39.951,
+   "t1": 41.454,
+   "w": 111,
+   "frame": "wide",
+   "on": [
+    "vecina",
+    "leo",
+    "tendero"
+   ],
+   "angle": 0,
+   "height": "low",
+   "fov": 50,
+   "dist": 1.4,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "rojo",
+   "beats": [
+    {
+     "t": 39.951,
+     "frame": "wide",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo",
+    "luna",
+    "vecina",
+    "tendero",
+    "tono"
+   ],
+   "world_angle": true,
+   "lock": true,
+   "fixed": true,
+   "fx": [
+    {
+     "p": "meteor",
+     "a": [
+      0,
+      3.1,
+      -0.1
+     ],
+     "d": 0.0,
+     "dur": 0.6,
+     "ease": "in",
+     "pre": 1,
+     "end": 113,
+     "args": {
+      "r": 0.95
+     },
+     "b": [
+      0,
+      9.5,
+      -14
+     ],
+     "w": 112,
+     "t": 40.041,
+     "t1": 40.451
+    },
+    {
+     "p": "burst",
+     "a": [
+      0,
+      8.2,
+      -12
+     ],
+     "d": 0.0,
+     "dur": 0.7,
+     "s0": 0.8,
+     "s1": 6.5,
+     "ease": "out",
+     "w": 113,
+     "t": 40.451,
+     "t1": 1000000.0
+    }
+   ]
+  },
+  {
+   "t0": 41.454,
+   "t1": 42.815,
+   "w": 115,
+   "frame": "two",
+   "on": [
+    "vecina",
+    "leo",
+    "tendero"
+   ],
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 0.98,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 41.454,
+     "frame": "two",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "vecina",
+    "leo",
+    "tendero"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": [
+    {
+     "p": "confetti",
+     "a": [
+      0,
+      0.6,
+      0.2
+     ],
+     "d": 0.0,
+     "dur": 3,
+     "b": [
+      0,
+      -1.2,
+      0.2
+     ],
+     "t": 41.454,
+     "t1": 1000000.0
+    }
+   ]
+  },
+  {
+   "t0": 42.815,
+   "t1": 44.515,
+   "w": 119,
+   "frame": "close",
+   "on": "leo",
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.0,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 42.815,
+     "frame": "close",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 44.515,
+   "t1": 45.878,
+   "w": 123,
+   "frame": "insert",
+   "on": "leo",
+   "angle": 10,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.25,
+   "at": [
+    0.13,
+    0.42,
+    0.5
+   ],
+   "set": "street",
+   "set_args": {},
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 44.515,
+     "frame": "insert",
+     "angle": 10
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 45.878,
+   "t1": 46.837,
+   "w": 126,
+   "frame": "close",
+   "on": "leo",
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.0,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 45.878,
+     "frame": "close",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 46.837,
+   "t1": 48.133,
+   "w": 129,
+   "frame": "medium",
+   "on": "leo",
+   "angle": -10,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.0,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 46.837,
+     "frame": "medium",
+     "angle": -10
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 48.133,
+   "t1": 50.477,
+   "w": 133,
+   "frame": "full",
+   "on": "leo",
+   "angle": 0,
+   "height": "low",
+   "fov": 50,
+   "dist": 1.0,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 48.133,
+     "frame": "full",
+     "angle": 0
+    },
+    {
+     "t": 49.513,
+     "frame": "full",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "leo"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 50.477,
+   "t1": 53.063,
+   "w": 140,
+   "frame": "close",
+   "on": "elias",
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.0,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 50.477,
+     "frame": "close",
+     "angle": 0
+    },
+    {
+     "t": 51.857,
+     "frame": "close",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "elias"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 53.063,
+   "t1": 53.963,
+   "w": 146,
+   "frame": "two",
+   "on": [
+    "elias",
+    "leo"
+   ],
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.0,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 53.063,
+     "frame": "two",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "elias",
+    "leo"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 53.963,
+   "t1": 54.683,
+   "w": 149,
+   "frame": "insert",
+   "on": "leo",
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.15,
+   "at": [
+    -1.02,
+    1.52,
+    -3.2
+   ],
+   "set": "room",
+   "set_args": {
+    "photo": 2,
+    "wall": "#b09a78",
+    "blanket": "#5a6a4a"
+   },
+   "mood": "night",
+   "beats": [
+    {
+     "t": 53.963,
+     "frame": "insert",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "elias"
+   ],
+   "world_angle": true,
+   "lock": true,
+   "fixed": true,
+   "fx": []
+  },
+  {
+   "t0": 54.683,
+   "t1": 55.504,
+   "w": 152,
+   "frame": "two",
+   "on": [
+    "elias",
+    "leo"
+   ],
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 0.95,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 54.683,
+     "frame": "two",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "elias",
+    "leo"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 55.504,
+   "t1": 56.484,
+   "w": 155,
+   "frame": "close",
+   "on": "luna",
+   "angle": 10,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.0,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 55.504,
+     "frame": "close",
+     "angle": 10
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "luna"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 56.484,
+   "t1": 57.34,
+   "w": 158,
+   "frame": "two",
+   "on": [
+    "tono",
+    "leo",
+    "luna"
+   ],
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 0.98,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 56.484,
+     "frame": "two",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "tono",
+    "leo",
+    "luna"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  },
+  {
+   "t0": 57.34,
+   "t1": 61.0,
+   "w": 160,
+   "frame": "two",
+   "on": [
+    "tono",
+    "leo",
+    "luna"
+   ],
+   "angle": 0,
+   "height": "eye",
+   "fov": 50,
+   "dist": 1.28,
+   "at": null,
+   "set": "street",
+   "set_args": {},
+   "mood": "golden",
+   "beats": [
+    {
+     "t": 57.34,
+     "frame": "two",
+     "angle": 0
+    }
+   ],
+   "fg": false,
+   "cast": [
+    "tono",
+    "leo",
+    "luna"
+   ],
+   "world_angle": false,
+   "lock": true,
+   "fixed": false,
+   "fx": []
+  }
+ ],
+ "cast": {
+  "leo": {
+   "look": "teen",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "shirt": "#e0a020",
+    "hair": "#f4f2fa",
+    "skin": "#dba884",
+    "pants": "#38405a",
+    "accent": "#fff4d8",
+    "scale": 0.96
+   }
+  },
+  "luna": {
+   "look": "girl",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "acc": [],
+    "shirt": "#8a5ad0",
+    "scale": 0.84
+   }
+  },
+  "vecina": {
+   "look": "mom",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "shirt": "#2f8fd0",
+    "inner": "#ffffff",
+    "hair": "#7a2e1e",
+    "pants": "#26304a"
+   }
+  },
+  "tendero": {
+   "look": "clerk",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "acc": [],
+    "scale": 1.12
+   }
+  },
+  "tono": {
+   "look": "kid",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "cap": "#e0492f",
+    "shirt": "#2fa39a",
+    "scale": 0.84
+   }
+  },
+  "elias": {
+   "look": "grandpa",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "acc": [
+     "beanie"
+    ],
+    "beanie": "#3f8f5a",
+    "scale": 0.97,
+    "mustache": "#e6e2da"
+   }
+  }
+ },
+ "events": [
+  {
+   "w": 0,
+   "who": "leo",
+   "act": "teleport",
+   "to": [
+    0,
+    0.2
+   ],
+   "face": 0,
+   "expr": "worried",
+   "look": "cam",
+   "t": 0.05
+  },
+  {
+   "w": 2,
+   "who": "leo",
+   "act": "shrug",
+   "t": 0.39
+  },
+  {
+   "w": 5,
+   "who": "vecina",
+   "act": "teleport",
+   "to": [
+    0,
+    -0.4
+   ],
+   "face": 0,
+   "expr": "shock",
+   "t": 1.19
+  },
+  {
+   "w": 5,
+   "who": "vecina",
+   "act": "fall",
+   "h": 1.1,
+   "t": 1.19
+  },
+  {
+   "w": 6,
+   "who": "vecina",
+   "wear": {
+    "orb": "#4ab8ff"
+   },
+   "t": 1.59
+  },
+  {
+   "w": 8,
+   "who": "vecina",
+   "wear": {
+    "orb": ""
+   },
+   "t": 2.23
+  },
+  {
+   "w": 8,
+   "who": "vecina",
+   "expr": "sad",
+   "t": 2.23
+  },
+  {
+   "w": 9,
+   "who": "luna",
+   "act": "teleport",
+   "to": [
+    0,
+    0.2
+   ],
+   "face": 0,
+   "expr": "worried",
+   "look": "cam",
+   "t": 2.646
+  },
+  {
+   "w": 9,
+   "who": "luna",
+   "wear": {
+    "orb": "#c88aff"
+   },
+   "t": 2.646
+  },
+  {
+   "w": 14,
+   "who": "elias",
+   "act": "teleport",
+   "to": [
+    -0.5,
+    -0.4
+   ],
+   "face": 20,
+   "expr": "worried",
+   "look": [
+    0.5,
+    1.4,
+    0.6
+   ],
+   "t": 4.136
+  },
+  {
+   "w": 14,
+   "who": "leo",
+   "act": "teleport",
+   "to": [
+    0.6,
+    -0.4
+   ],
+   "face": -20,
+   "expr": "worried",
+   "look": [
+    -0.4,
+    1.5,
+    0.6
+   ],
+   "t": 4.136
+  },
+  {
+   "w": 20,
+   "who": "elias",
+   "act": "teleport",
+   "to": [
+    9,
+    9
+   ],
+   "face": 0,
+   "say": [
+    20,
+    44
+   ],
+   "t": 6.051
+  },
+  {
+   "w": 23,
+   "who": "leo",
+   "act": "teleport",
+   "to": [
+    0,
+    -0.2
+   ],
+   "face": 0,
+   "expr": "joy",
+   "look": "cam",
+   "t": 7.111
+  },
+  {
+   "w": 23,
+   "who": "leo",
+   "act": "fly",
+   "h": 1.0,
+   "rise": 0.5,
+   "t": 7.111
+  },
+  {
+   "w": 28,
+   "who": "leo",
+   "act": "teleport",
+   "to": [
+    0,
+    -0.2
+   ],
+   "face": 0,
+   "expr": "grin",
+   "look": "cam",
+   "t": 9.078
+  },
+  {
+   "w": 28,
+   "who": "leo",
+   "act": "cheer",
+   "t": 9.078
+  },
+  {
+   "w": 30,
+   "who": "leo",
+   "act": "teleport",
+   "to": [
+    4.2,
+    -0.92
+   ],
+   "face": 0,
+   "expr": "sad",
+   "look": [
+    4.2,
+    0.4,
+    2
+   ],
+   "t": 10.458
+  },
+  {
+   "w": 30,
+   "who": "leo",
+   "act": "sit",
+   "h": 0.49,
+   "t": 10.458
+  },
+  {
+   "w": 34,
+   "who": "leo",
+   "act": "teleport",
+   "to": [
+    -0.55,
+    0.2
+   ],
+   "face": 25,
+   "expr": "smile",
+   "look": [
+    0.6,
+    1.3,
+    1.5
+   ],
+   "t": 12.388
+  },
+  {
+   "w": 34,
+   "who": "vecina",
+   "act": "teleport",
+   "to": [
+    0.65,
+    0.2
+   ],
+   "face": -25,
+   "expr": "o",
+   "look": [
+    -0.4,
+    1.4,
+    1.5
+   ],
+   "t": 12.388
+  },
+  {
+   "w": 34,
+   "who": "leo",
+   "act": "shove",
+   "dur": 1.2,
+   "t": 12.388
+  },
+  {
+   "w": 36,
+   "who": "vecina",
+   "wear": {
+    "orb": "#4ab8ff"
+   },
+   "t": 12.808
+  },
+  {
+   "w": 36,
+   "who": "vecina",
+   "expr": "joy",
+   "t": 12.808
+  },
+  {
+   "w": 38,
+   "who": "leo",
+   "act": "teleport",
+   "to": [
+    0,
+    0.4
+   ],
+   "face": 0,
+   "expr": "smile",
+   "look": "cam",
+   "t": 13.848
+  },
+  {
+   "w": 38,
+   "who": "tendero",
+   "act": "teleport",
+   "to": [
+    -1.0,
+    0.1
+   ],
+   "face": 15,
+   "expr": "joy",
+   "look": "cam",
+   "t": 13.848
+  },
+  {
+   "w": 38,
+   "who": "tono",
+   "act": "teleport",
+   "to": [
+    1.0,
+    0.2
+   ],
+   "face": -15,
+   "expr": "joy",
+   "look": "cam",
+   "t": 13.848
+  },
+  {
+   "w": 38,
+   "who": "tendero",
+   "wear": {
+    "orb": "#ff7a3a"
+   },
+   "t": 13.848
+  },
+  {
+   "w": 38,
+   "who": "tono",
+   "wear": {
+    "orb": "#7dff8a"
+   },
+   "t": 13.848
+  },
+  {
+   "w": 38,
+   "who": "leo",
+   "act": "cheer",
+   "jump": false,
+   "t": 13.848
+  },
+  {
+   "w": 41,
+   "who": "leo",
+   "act": "teleport",
+   "to": [
+    0,
+    -1.2
+   ],
+   "face": 0,
+   "expr": "sad",
+   "look": "cam",
+   "t": 14.867
+  },
+  {
+   "w": 41,
+   "who": "elias",
+   "act": "teleport",
+   "to": [
+    4,
+    1
+   ],
+   "face": 0,
+   "t": 14.867
+  },
+  {
+   "w": 45,
+   "who": "luna",
+   "act": "teleport",
+   "to": [
+    0.5,
+    0.6
+   ],
+   "face": 165,
+   "expr": "worried",
+   "look": [
+    2,
+    6,
+    -20
+   ],
+   "t": 16.669
+  },
+  {
+   "w": 45,
+   "who": "leo",
+   "act": "teleport",
+   "to": [
+    -0.5,
+    0.6
+   ],
+   "face": 170,
+   "expr": "shock",
+   "look": [
+    2,
+    6,
+    -20
+   ],
+   "t": 16.669
+  },
+  {
+   "w": 52,
+   "who": "vecina",
+   "act": "teleport",
+   "to": [
+    -0.5,
+    0.3
+   ],
+   "face": 0,
+   "expr": "worried",
+   "look": [
+    1,
+    5,
+    4
+   ],
+   "t": 19.089
+  },
+  {
+   "w": 52,
+   "who": "vecina",
+   "wear": {
+    "orb": ""
+   },
+   "t": 19.089
+  },
+  {
+   "w": 52,
+   "who": "tendero",
+   "wear": {
+    "orb": ""
+   },
+   "t": 19.089
+  },
+  {
+   "w": 52,
+   "who": "tono",
+   "wear": {
+    "orb": ""
+   },
+   "t": 19.089
+  },
+  {
+   "w": 52,
+   "who": "tendero",
+   "act": "teleport",
+   "to": [
+    0.6,
+    0.2
+   ],
+   "face": 0,
+   "expr": "sad",
+   "look": [
+    1,
+    5,
+    4
+   ],
+   "t": 19.089
+  },
+  {
+   "w": 54,
+   "who": "vecina",
+   "act": "shake",
+   "t": 19.349
+  },
+  {
+   "w": 54,
+   "who": "tendero",
+   "act": "shrug",
+   "t": 19.349
+  },
+  {
+   "w": 57,
+   "who": "luna",
+   "act": "teleport",
+   "to": [
+    0,
+    0.3
+   ],
+   "face": 0,
+   "expr": "cry",
+   "look": "cam",
+   "say": [
+    57,
+    62
+   ],
+   "t": 20.988
+  },
+  {
+   "w": 57,
+   "who": "luna",
+   "wear": {
+    "orb": "#c88aff"
+   },
+   "t": 20.988
+  },
+  {
+   "w": 58,
+   "who": "luna",
+   "act": "confess",
+   "t": 21.248
+  },
+  {
+   "w": 61,
+   "who": "luna",
+   "act": "teleport",
+   "to": [
+    0.5,
+    0.3
+   ],
+   "face": -30,
+   "expr": "cry",
+   "look": [
+    -0.5,
+    1.5,
+    1.6
+   ],
+   "t": 22.208
+  },
+  {
+   "w": 61,
+   "who": "leo",
+   "act": "teleport",
+   "to": [
+    -0.5,
+    0.3
+   ],
+   "face": 30,
+   "expr": "sad",
+   "look": [
+    0.5,
+    1.1,
+    1.6
+   ],
+   "t": 22.208
+  },
+  {
+   "w": 63,
+   "who": "leo",
+   "act": "teleport",
+   "to": [
+    0,
+    0.3
+   ],
+   "face": 0,
+   "expr": "worried",
+   "look": "cam",
+   "t": 23.33
+  },
+  {
+   "w": 67,
+   "who": "leo",
+   "act": "teleport",
+   "to": [
+    0,
+    -1.5
+   ],
+   "face": 0,
+   "expr": "sad",
+   "look": [
+    0,
+    0.3,
+    2
+   ],
+   "t": 25.03
+  },
+  {
+   "w": 71,
+   "who": "leo",
+   "act": "teleport",
+   "to": [
+    0,
+    0.3
+   ],
+   "face": 0,
+   "expr": "angry",
+   "look": "cam",
+   "t": 26.442
+  },
+  {
+   "w": 72,
+   "who": "leo",
+   "act": "shake",
+   "t": 27.022
+  },
+  {
+   "w": 75,
+   "who": "leo",
+   "expr": "peace",
+   "t": 28.128
+  },
+  {
+   "w": 78,
+   "who": "leo",
+   "act": "teleport",
+   "to": [
+    0,
+    -0.2
+   ],
+   "face": 0,
+   "expr": "peace",
+   "t": 28.868
+  },
+  {
+   "w": 78,
+   "who": "leo",
+   "act": "fly",
+   "h": 0.7,
+   "rise": 0.4,
+   "t": 28.868
+  },
+  {
+   "w": 82,
+   "who": "leo",
+   "expr": "joy",
+   "t": 29.988
+  },
+  {
+   "w": 83,
+   "who": "vecina",
+   "act": "teleport",
+   "to": [
+    0,
+    -0.5
+   ],
+   "face": 0,
+   "expr": "joy",
+   "look": [
+    0,
+    6,
+    2
+   ],
+   "t": 30.54
+  },
+  {
+   "w": 83,
+   "who": "vecina",
+   "wear": {
+    "orb": "#4ab8ff"
+   },
+   "t": 30.54
+  },
+  {
+   "w": 83,
+   "who": "vecina",
+   "act": "fly",
+   "h": 1.4,
+   "rise": 0.7,
+   "arms": 1.0,
+   "t": 30.54
+  },
+  {
+   "w": 86,
+   "who": "tendero",
+   "act": "teleport",
+   "to": [
+    0.45,
+    -0.2
+   ],
+   "face": 0,
+   "expr": "angry",
+   "look": [
+    0,
+    4,
+    1
+   ],
+   "t": 31.633
+  },
+  {
+   "w": 86,
+   "who": "tendero",
+   "wear": {
+    "orb": "#ff7a3a"
+   },
+   "t": 31.633
+  },
+  {
+   "w": 86,
+   "who": "tendero",
+   "act": "lift",
+   "t": 31.633
+  },
+  {
+   "w": 86,
+   "who": "vecina",
+   "act": "teleport",
+   "to": [
+    -0.6,
+    -0.4
+   ],
+   "face": 0,
+   "expr": "angry",
+   "look": [
+    0,
+    4,
+    1
+   ],
+   "t": 31.633
+  },
+  {
+   "w": 86,
+   "who": "vecina",
+   "act": "fly",
+   "h": 0.4,
+   "rise": 0,
+   "arms": 1.0,
+   "t": 31.633
+  },
+  {
+   "w": 93,
+   "who": "tono",
+   "act": "teleport",
+   "to": [
+    0,
+    0.3
+   ],
+   "face": 0,
+   "expr": "smile",
+   "look": "cam",
+   "t": 33.949
+  },
+  {
+   "w": 93,
+   "who": "tono",
+   "wear": {
+    "orb": "#7dff8a"
+   },
+   "t": 33.949
+  },
+  {
+   "w": 94,
+   "who": "tono",
+   "act": "shrug",
+   "t": 34.129
+  },
+  {
+   "w": 96,
+   "who": "tono",
+   "act": "pop",
+   "t": 34.929
+  },
+  {
+   "w": 96,
+   "who": "tono",
+   "wear": {
+    "ghost": "1"
+   },
+   "t": 34.929
+  },
+  {
+   "w": 97,
+   "who": "tono",
+   "act": "wave",
+   "side": "R",
+   "t": 35.089
+  },
+  {
+   "w": 99,
+   "who": "luna",
+   "act": "teleport",
+   "to": [
+    0,
+    0.3
+   ],
+   "face": 0,
+   "expr": "peace",
+   "t": 36.093
+  },
+  {
+   "w": 99,
+   "who": "luna",
+   "wear": {
+    "orb": "#c88aff"
+   },
+   "t": 36.093
+  },
+  {
+   "w": 104,
+   "who": "leo",
+   "act": "teleport",
+   "to": [
+    0,
+    0.4
+   ],
+   "face": 0,
+   "expr": "o",
+   "look": [
+    0,
+    2.6,
+    2
+   ],
+   "t": 37.313
+  },
+  {
+   "w": 104,
+   "who": "vecina",
+   "act": "teleport",
+   "to": [
+    -0.95,
+    0.1
+   ],
+   "face": 0,
+   "expr": "o",
+   "look": [
+    0,
+    2.6,
+    2
+   ],
+   "t": 37.313
+  },
+  {
+   "w": 104,
+   "who": "tendero",
+   "act": "teleport",
+   "to": [
+    1.0,
+    0.0
+   ],
+   "face": 0,
+   "expr": "o",
+   "look": [
+    0,
+    2.6,
+    2
+   ],
+   "t": 37.313
+  },
+  {
+   "w": 108,
+   "who": "luna",
+   "act": "teleport",
+   "to": [
+    0,
+    0.3
+   ],
+   "face": 0,
+   "expr": "angry",
+   "look": "cam",
+   "say": [
+    108,
+    110
+   ],
+   "t": 38.383
+  },
+  {
+   "w": 109,
+   "who": "leo",
+   "act": "teleport",
+   "to": [
+    0,
+    0.1
+   ],
+   "face": 0,
+   "expr": "angry",
+   "look": [
+    0,
+    4,
+    1
+   ],
+   "t": 38.883
+  },
+  {
+   "w": 109,
+   "who": "leo",
+   "act": "lift",
+   "t": 38.883
+  },
+  {
+   "w": 109,
+   "who": "vecina",
+   "act": "teleport",
+   "to": [
+    -0.95,
+    -0.3
+   ],
+   "face": 0,
+   "expr": "angry",
+   "look": [
+    0,
+    4,
+    1
+   ],
+   "t": 38.883
+  },
+  {
+   "w": 109,
+   "who": "vecina",
+   "act": "fly",
+   "h": 0.5,
+   "rise": 0,
+   "arms": 1.0,
+   "t": 38.883
+  },
+  {
+   "w": 109,
+   "who": "tendero",
+   "act": "teleport",
+   "to": [
+    0.95,
+    -0.3
+   ],
+   "face": 0,
+   "expr": "angry",
+   "look": [
+    0,
+    4,
+    1
+   ],
+   "t": 38.883
+  },
+  {
+   "w": 109,
+   "who": "tendero",
+   "act": "lift",
+   "t": 38.883
+  },
+  {
+   "w": 109,
+   "who": "luna",
+   "act": "teleport",
+   "to": [
+    0.55,
+    0.75
+   ],
+   "face": 0,
+   "expr": "angry",
+   "look": [
+    0,
+    4,
+    1
+   ],
+   "t": 38.883
+  },
+  {
+   "w": 109,
+   "who": "luna",
+   "act": "lift",
+   "t": 38.883
+  },
+  {
+   "w": 109,
+   "who": "tono",
+   "act": "teleport",
+   "to": [
+    -0.55,
+    0.75
+   ],
+   "face": 0,
+   "expr": "angry",
+   "look": [
+    0,
+    4,
+    1
+   ],
+   "t": 38.883
+  },
+  {
+   "w": 109,
+   "who": "tono",
+   "wear": {
+    "ghost": ""
+   },
+   "t": 38.883
+  },
+  {
+   "w": 109,
+   "who": "tono",
+   "act": "lift",
+   "t": 38.883
+  },
+  {
+   "w": 114,
+   "who": "leo",
+   "expr": "joy",
+   "t": 40.691
+  },
+  {
+   "w": 114,
+   "who": "tendero",
+   "expr": "joy",
+   "t": 40.691
+  },
+  {
+   "w": 114,
+   "who": "vecina",
+   "expr": "joy",
+   "t": 40.691
+  },
+  {
+   "w": 114,
+   "who": "luna",
+   "expr": "joy",
+   "t": 40.691
+  },
+  {
+   "w": 114,
+   "who": "tono",
+   "expr": "joy",
+   "t": 40.691
+  },
+  {
+   "w": 115,
+   "who": "leo",
+   "act": "teleport",
+   "to": [
+    0,
+    0.5
+   ],
+   "face": 0,
+   "expr": "joy",
+   "look": "cam",
+   "t": 41.454
+  },
+  {
+   "w": 115,
+   "who": "vecina",
+   "act": "teleport",
+   "to": [
+    -1.0,
+    0.1
+   ],
+   "face": 0,
+   "expr": "joy",
+   "look": "cam",
+   "t": 41.454
+  },
+  {
+   "w": 115,
+   "who": "tendero",
+   "act": "teleport",
+   "to": [
+    1.0,
+    0
+   ],
+   "face": 0,
+   "expr": "joy",
+   "look": "cam",
+   "t": 41.454
+  },
+  {
+   "w": 115,
+   "who": "leo",
+   "act": "cheer",
+   "t": 41.454
+  },
+  {
+   "w": 115,
+   "who": "vecina",
+   "act": "clap",
+   "t": 41.454
+  },
+  {
+   "w": 115,
+   "who": "tendero",
+   "act": "cheer",
+   "jump": false,
+   "t": 41.454
+  },
+  {
+   "w": 115,
+   "who": "tono",
+   "wear": {
+    "ghost": ""
+   },
+   "t": 41.454
+  },
+  {
+   "w": 115,
+   "who": "tono",
+   "act": "teleport",
+   "to": [
+    5,
+    3
+   ],
+   "face": 0,
+   "t": 41.454
+  },
+  {
+   "w": 115,
+   "who": "luna",
+   "act": "teleport",
+   "to": [
+    -5,
+    3
+   ],
+   "face": 0,
+   "t": 41.454
+  },
+  {
+   "w": 119,
+   "who": "leo",
+   "act": "teleport",
+   "to": [
+    0,
+    0.3
+   ],
+   "face": 0,
+   "expr": "o",
+   "look": [
+    0.2,
+    0.4,
+    1.0
+   ],
+   "wear": {
+    "scrape": "1"
+   },
+   "t": 42.815
+  },
+  {
+   "w": 123,
+   "who": "leo",
+   "act": "teleport",
+   "to": [
+    0,
+    0.3
+   ],
+   "face": 0,
+   "t": 44.515
+  },
+  {
+   "w": 126,
+   "who": "leo",
+   "expr": "worried",
+   "look": "cam",
+   "t": 45.878
+  },
+  {
+   "w": 129,
+   "who": "leo",
+   "act": "shrug",
+   "expr": "smile",
+   "t": 46.837
+  },
+  {
+   "w": 133,
+   "who": "leo",
+   "act": "teleport",
+   "to": [
+    0,
+    0.3
+   ],
+   "face": 0,
+   "expr": "peace",
+   "t": 48.133
+  },
+  {
+   "w": 137,
+   "who": "leo",
+   "expr": "joy",
+   "look": "cam",
+   "t": 49.273
+  },
+  {
+   "w": 138,
+   "who": "leo",
+   "act": "cheer",
+   "t": 49.513
+  },
+  {
+   "w": 140,
+   "who": "elias",
+   "act": "teleport",
+   "to": [
+    0,
+    0.3
+   ],
+   "face": 0,
+   "expr": "cry",
+   "look": "cam",
+   "say": [
+    140,
+    145
+   ],
+   "t": 50.477
+  },
+  {
+   "w": 142,
+   "who": "elias",
+   "act": "confess",
+   "t": 51.297
+  },
+  {
+   "w": 146,
+   "who": "elias",
+   "act": "teleport",
+   "to": [
+    -0.5,
+    0.3
+   ],
+   "face": 25,
+   "expr": "smile",
+   "look": [
+    0.5,
+    1.4,
+    1.7
+   ],
+   "t": 53.063
+  },
+  {
+   "w": 146,
+   "who": "leo",
+   "act": "teleport",
+   "to": [
+    0.5,
+    0.3
+   ],
+   "face": -25,
+   "expr": "shock",
+   "look": [
+    -0.5,
+    1.4,
+    1.7
+   ],
+   "t": 53.063
+  },
+  {
+   "w": 149,
+   "who": "elias",
+   "act": "teleport",
+   "to": [
+    9,
+    9
+   ],
+   "face": 0,
+   "t": 53.963
+  },
+  {
+   "w": 149,
+   "who": "leo",
+   "act": "teleport",
+   "to": [
+    9,
+    8
+   ],
+   "face": 0,
+   "t": 53.963
+  },
+  {
+   "w": 152,
+   "who": "elias",
+   "act": "teleport",
+   "to": [
+    -0.5,
+    0.3
+   ],
+   "face": 25,
+   "expr": "joy",
+   "look": [
+    0.5,
+    1.4,
+    1.7
+   ],
+   "t": 54.683
+  },
+  {
+   "w": 152,
+   "who": "leo",
+   "act": "teleport",
+   "to": [
+    0.5,
+    0.3
+   ],
+   "face": -25,
+   "expr": "joy",
+   "look": [
+    -0.5,
+    1.4,
+    1.7
+   ],
+   "t": 54.683
+  },
+  {
+   "w": 153,
+   "who": "leo",
+   "act": "confess",
+   "t": 54.843
+  },
+  {
+   "w": 155,
+   "who": "luna",
+   "act": "teleport",
+   "to": [
+    0,
+    0.3
+   ],
+   "face": 0,
+   "expr": "sly",
+   "look": "cam",
+   "say": [
+    155,
+    159
+   ],
+   "t": 55.504
+  },
+  {
+   "w": 158,
+   "who": "leo",
+   "act": "teleport",
+   "to": [
+    0,
+    0.4
+   ],
+   "face": 0,
+   "expr": "grin",
+   "hold": "pizza",
+   "look": "cam",
+   "t": 56.484
+  },
+  {
+   "w": 158,
+   "who": "luna",
+   "act": "teleport",
+   "to": [
+    0.95,
+    0.3
+   ],
+   "face": -10,
+   "expr": "joy",
+   "hold": "pizza",
+   "look": "cam",
+   "t": 56.484
+  },
+  {
+   "w": 158,
+   "who": "tono",
+   "act": "teleport",
+   "to": [
+    -0.95,
+    0.3
+   ],
+   "face": 10,
+   "expr": "joy",
+   "hold": "pizza",
+   "look": "cam",
+   "t": 56.484
+  },
+  {
+   "w": 158,
+   "who": "leo",
+   "look": [
+    1,
+    1.2,
+    1
+   ],
+   "t": 56.484
+  },
+  {
+   "w": 160,
+   "who": "tono",
+   "wear": {
+    "ghost": "1"
+   },
+   "t": 57.34
+  },
+  {
+   "w": 160,
+   "who": "leo",
+   "expr": "joy",
+   "look": "cam",
+   "t": 57.34
+  }
+ ],
+ "captions": [
+  {
+   "s": 0.0,
+   "words": [
+    "Cada",
+    "vez"
+   ],
+   "e": 0.323
+  },
+  {
+   "s": 0.323,
+   "words": [
+    "que",
+    "me"
+   ],
+   "e": 0.643
+  },
+  {
+   "s": 0.643,
+   "words": [
+    "salvo,"
+   ],
+   "e": 1.123
+  },
+  {
+   "s": 1.123,
+   "words": [
+    "alguien"
+   ],
+   "e": 1.523
+  },
+  {
+   "s": 1.523,
+   "words": [
+    "pierde"
+   ],
+   "e": 2.003
+  },
+  {
+   "s": 2.003,
+   "words": [
+    "su",
+    "poder."
+   ],
+   "e": 2.579
+  },
+  {
+   "s": 2.579,
+   "words": [
+    "Y",
+    "la"
+   ],
+   "e": 2.839
+  },
+  {
+   "s": 2.839,
+   "words": [
+    "siguiente"
+   ],
+   "e": 3.319
+  },
+  {
+   "s": 3.319,
+   "words": [
+    "era",
+    "Luna."
+   ],
+   "e": 4.069
+  },
+  {
+   "s": 4.069,
+   "words": [
+    "Don",
+    "El\u00edas"
+   ],
+   "e": 4.729
+  },
+  {
+   "s": 4.729,
+   "words": [
+    "me",
+    "cont\u00f3"
+   ],
+   "e": 5.289
+  },
+  {
+   "s": 5.289,
+   "words": [
+    "la",
+    "verdad."
+   ],
+   "e": 5.984
+  },
+  {
+   "s": 5.984,
+   "words": [
+    "Hace",
+    "cien"
+   ],
+   "e": 6.644
+  },
+  {
+   "s": 6.644,
+   "words": [
+    "a\u00f1os,"
+   ],
+   "e": 7.044
+  },
+  {
+   "s": 7.044,
+   "words": [
+    "t\u00fa",
+    "ten\u00edas"
+   ],
+   "e": 7.924
+  },
+  {
+   "s": 7.924,
+   "words": [
+    "todos"
+   ],
+   "e": 8.244
+  },
+  {
+   "s": 8.244,
+   "words": [
+    "los"
+   ],
+   "e": 8.404
+  },
+  {
+   "s": 8.404,
+   "words": [
+    "poderes."
+   ],
+   "e": 9.011
+  },
+  {
+   "s": 9.011,
+   "words": [
+    "Eras"
+   ],
+   "e": 9.511
+  },
+  {
+   "s": 9.511,
+   "words": [
+    "inmortal."
+   ],
+   "e": 10.391
+  },
+  {
+   "s": 10.391,
+   "words": [
+    "Pero"
+   ],
+   "e": 10.791
+  },
+  {
+   "s": 10.791,
+   "words": [
+    "estabas"
+   ],
+   "e": 11.351
+  },
+  {
+   "s": 11.351,
+   "words": [
+    "muy",
+    "solo."
+   ],
+   "e": 12.321
+  },
+  {
+   "s": 12.321,
+   "words": [
+    "As\u00ed",
+    "que"
+   ],
+   "e": 12.741
+  },
+  {
+   "s": 12.741,
+   "words": [
+    "los"
+   ],
+   "e": 12.981
+  },
+  {
+   "s": 12.981,
+   "words": [
+    "regalaste,"
+   ],
+   "e": 13.781
+  },
+  {
+   "s": 13.781,
+   "words": [
+    "uno",
+    "por"
+   ],
+   "e": 14.341
+  },
+  {
+   "s": 14.341,
+   "words": [
+    "uno."
+   ],
+   "e": 14.8
+  },
+  {
+   "s": 14.8,
+   "words": [
+    "Y",
+    "lo"
+   ],
+   "e": 15.14
+  },
+  {
+   "s": 15.14,
+   "words": [
+    "olvidaste"
+   ],
+   "e": 16.02
+  },
+  {
+   "s": 16.02,
+   "words": [
+    "todo."
+   ],
+   "e": 16.602
+  },
+  {
+   "s": 16.602,
+   "words": [
+    "Ahora,"
+   ],
+   "e": 16.862
+  },
+  {
+   "s": 16.862,
+   "words": [
+    "un"
+   ],
+   "e": 16.952
+  },
+  {
+   "s": 16.952,
+   "words": [
+    "meteorito"
+   ],
+   "e": 17.662
+  },
+  {
+   "s": 17.662,
+   "words": [
+    "ven\u00eda"
+   ],
+   "e": 18.062
+  },
+  {
+   "s": 18.062,
+   "words": [
+    "directo"
+   ],
+   "e": 18.462
+  },
+  {
+   "s": 18.462,
+   "words": [
+    "al",
+    "pueblo."
+   ],
+   "e": 19.022
+  },
+  {
+   "s": 19.022,
+   "words": [
+    "Y",
+    "ya"
+   ],
+   "e": 19.282
+  },
+  {
+   "s": 19.282,
+   "words": [
+    "nadie"
+   ],
+   "e": 19.682
+  },
+  {
+   "s": 19.682,
+   "words": [
+    "pod\u00eda"
+   ],
+   "e": 20.082
+  },
+  {
+   "s": 20.082,
+   "words": [
+    "detenerlo."
+   ],
+   "e": 20.921
+  },
+  {
+   "s": 20.921,
+   "words": [
+    "Toma",
+    "mi"
+   ],
+   "e": 21.271
+  },
+  {
+   "s": 21.271,
+   "words": [
+    "poder,"
+   ],
+   "e": 21.661
+  },
+  {
+   "s": 21.661,
+   "words": [
+    "Leo."
+   ],
+   "e": 22.141
+  },
+  {
+   "s": 22.141,
+   "words": [
+    "S\u00e1lvate"
+   ],
+   "e": 22.781
+  },
+  {
+   "s": 22.781,
+   "words": [
+    "t\u00fa."
+   ],
+   "e": 23.263
+  },
+  {
+   "s": 23.263,
+   "words": [
+    "Pod\u00eda"
+   ],
+   "e": 23.683
+  },
+  {
+   "s": 23.683,
+   "words": [
+    "vivir"
+   ],
+   "e": 24.163
+  },
+  {
+   "s": 24.163,
+   "words": [
+    "para"
+   ],
+   "e": 24.323
+  },
+  {
+   "s": 24.323,
+   "words": [
+    "siempre."
+   ],
+   "e": 24.963
+  },
+  {
+   "s": 24.963,
+   "words": [
+    "Pero",
+    "solo,"
+   ],
+   "e": 25.763
+  },
+  {
+   "s": 25.763,
+   "words": [
+    "otra",
+    "vez."
+   ],
+   "e": 26.375
+  },
+  {
+   "s": 26.375,
+   "words": [
+    "No."
+   ],
+   "e": 26.955
+  },
+  {
+   "s": 26.955,
+   "words": [
+    "Esta",
+    "vez"
+   ],
+   "e": 27.595
+  },
+  {
+   "s": 27.595,
+   "words": [
+    "no."
+   ],
+   "e": 28.061
+  },
+  {
+   "s": 28.061,
+   "words": [
+    "Cerr\u00e9"
+   ],
+   "e": 28.401
+  },
+  {
+   "s": 28.401,
+   "words": [
+    "los",
+    "ojos,"
+   ],
+   "e": 28.801
+  },
+  {
+   "s": 28.801,
+   "words": [
+    "y"
+   ],
+   "e": 28.891
+  },
+  {
+   "s": 28.891,
+   "words": [
+    "devolv\u00ed"
+   ],
+   "e": 29.521
+  },
+  {
+   "s": 29.521,
+   "words": [
+    "todos"
+   ],
+   "e": 29.761
+  },
+  {
+   "s": 29.761,
+   "words": [
+    "los"
+   ],
+   "e": 29.921
+  },
+  {
+   "s": 29.921,
+   "words": [
+    "poderes."
+   ],
+   "e": 30.473
+  },
+  {
+   "s": 30.473,
+   "words": [
+    "Mi",
+    "vecina"
+   ],
+   "e": 30.973
+  },
+  {
+   "s": 30.973,
+   "words": [
+    "vol\u00f3."
+   ],
+   "e": 31.566
+  },
+  {
+   "s": 31.566,
+   "words": [
+    "El"
+   ],
+   "e": 31.656
+  },
+  {
+   "s": 31.656,
+   "words": [
+    "tendero"
+   ],
+   "e": 32.066
+  },
+  {
+   "s": 32.066,
+   "words": [
+    "empuj\u00f3"
+   ],
+   "e": 32.626
+  },
+  {
+   "s": 32.626,
+   "words": [
+    "con",
+    "todas"
+   ],
+   "e": 33.106
+  },
+  {
+   "s": 33.106,
+   "words": [
+    "sus"
+   ],
+   "e": 33.346
+  },
+  {
+   "s": 33.346,
+   "words": [
+    "fuerzas."
+   ],
+   "e": 33.882
+  },
+  {
+   "s": 33.882,
+   "words": [
+    "To\u00f1o..."
+   ],
+   "e": 34.062
+  },
+  {
+   "s": 34.062,
+   "words": [
+    "bueno,"
+   ],
+   "e": 34.462
+  },
+  {
+   "s": 34.462,
+   "words": [
+    "To\u00f1o",
+    "se"
+   ],
+   "e": 35.022
+  },
+  {
+   "s": 35.022,
+   "words": [
+    "hizo"
+   ],
+   "e": 35.262
+  },
+  {
+   "s": 35.262,
+   "words": [
+    "invisible."
+   ],
+   "e": 36.026
+  },
+  {
+   "s": 36.026,
+   "words": [
+    "Y",
+    "Luna"
+   ],
+   "e": 36.446
+  },
+  {
+   "s": 36.446,
+   "words": [
+    "nos",
+    "habl\u00f3"
+   ],
+   "e": 37.086
+  },
+  {
+   "s": 37.086,
+   "words": [
+    "a",
+    "todos"
+   ],
+   "e": 37.486
+  },
+  {
+   "s": 37.486,
+   "words": [
+    "en",
+    "la"
+   ],
+   "e": 37.806
+  },
+  {
+   "s": 37.806,
+   "words": [
+    "mente."
+   ],
+   "e": 38.316
+  },
+  {
+   "s": 38.316,
+   "words": [
+    "\u00a1Ahora!"
+   ],
+   "e": 38.816
+  },
+  {
+   "s": 38.816,
+   "words": [
+    "\u00a1Todos"
+   ],
+   "e": 39.216
+  },
+  {
+   "s": 39.216,
+   "words": [
+    "juntos!"
+   ],
+   "e": 39.884
+  },
+  {
+   "s": 39.884,
+   "words": [
+    "Y",
+    "juntos,"
+   ],
+   "e": 40.384
+  },
+  {
+   "s": 40.384,
+   "words": [
+    "lo"
+   ],
+   "e": 40.624
+  },
+  {
+   "s": 40.624,
+   "words": [
+    "detuvimos."
+   ],
+   "e": 41.387
+  },
+  {
+   "s": 41.387,
+   "words": [
+    "El",
+    "pueblo"
+   ],
+   "e": 41.887
+  },
+  {
+   "s": 41.887,
+   "words": [
+    "se",
+    "salv\u00f3."
+   ],
+   "e": 42.748
+  },
+  {
+   "s": 42.748,
+   "words": [
+    "Entonces"
+   ],
+   "e": 43.248
+  },
+  {
+   "s": 43.248,
+   "words": [
+    "vi",
+    "mi"
+   ],
+   "e": 43.808
+  },
+  {
+   "s": 43.808,
+   "words": [
+    "rodilla."
+   ],
+   "e": 44.448
+  },
+  {
+   "s": 44.448,
+   "words": [
+    "Ten\u00eda"
+   ],
+   "e": 44.928
+  },
+  {
+   "s": 44.928,
+   "words": [
+    "un",
+    "rasp\u00f3n."
+   ],
+   "e": 45.811
+  },
+  {
+   "s": 45.811,
+   "words": [
+    "Y",
+    "me"
+   ],
+   "e": 46.071
+  },
+  {
+   "s": 46.071,
+   "words": [
+    "doli\u00f3."
+   ],
+   "e": 46.77
+  },
+  {
+   "s": 46.77,
+   "words": [
+    "Ya",
+    "no"
+   ],
+   "e": 47.03
+  },
+  {
+   "s": 47.03,
+   "words": [
+    "era"
+   ],
+   "e": 47.35
+  },
+  {
+   "s": 47.35,
+   "words": [
+    "inmortal."
+   ],
+   "e": 48.066
+  },
+  {
+   "s": 48.066,
+   "words": [
+    "Pero",
+    "por"
+   ],
+   "e": 48.406
+  },
+  {
+   "s": 48.406,
+   "words": [
+    "primera"
+   ],
+   "e": 48.886
+  },
+  {
+   "s": 48.886,
+   "words": [
+    "vez,"
+   ],
+   "e": 49.206
+  },
+  {
+   "s": 49.206,
+   "words": [
+    "me",
+    "sent\u00ed"
+   ],
+   "e": 49.846
+  },
+  {
+   "s": 49.846,
+   "words": [
+    "vivo."
+   ],
+   "e": 50.41
+  },
+  {
+   "s": 50.41,
+   "words": [
+    "Esper\u00e9"
+   ],
+   "e": 50.83
+  },
+  {
+   "s": 50.83,
+   "words": [
+    "cien",
+    "a\u00f1os"
+   ],
+   "e": 51.63
+  },
+  {
+   "s": 51.63,
+   "words": [
+    "por",
+    "ti,"
+   ],
+   "e": 52.19
+  },
+  {
+   "s": 52.19,
+   "words": [
+    "hermano."
+   ],
+   "e": 52.996
+  },
+  {
+   "s": 52.996,
+   "words": [
+    "Don",
+    "El\u00edas"
+   ],
+   "e": 53.736
+  },
+  {
+   "s": 53.736,
+   "words": [
+    "era",
+    "el"
+   ],
+   "e": 54.056
+  },
+  {
+   "s": 54.056,
+   "words": [
+    "otro",
+    "ni\u00f1o"
+   ],
+   "e": 54.616
+  },
+  {
+   "s": 54.616,
+   "words": [
+    "de",
+    "la"
+   ],
+   "e": 54.866
+  },
+  {
+   "s": 54.866,
+   "words": [
+    "foto."
+   ],
+   "e": 55.437
+  },
+  {
+   "s": 55.437,
+   "words": [
+    "Leo,"
+   ],
+   "e": 55.777
+  },
+  {
+   "s": 55.777,
+   "words": [
+    "est\u00e1s"
+   ],
+   "e": 56.017
+  },
+  {
+   "s": 56.017,
+   "words": [
+    "pensando"
+   ],
+   "e": 56.417
+  },
+  {
+   "s": 56.417,
+   "words": [
+    "en",
+    "pizza."
+   ],
+   "e": 57.273
+  },
+  {
+   "s": 57.273,
+   "words": [
+    "Siempre."
+   ],
+   "e": 61.0
+  }
+ ],
+ "props": [],
+ "lowercase": true,
+ "badge": "PARTE 2",
+ "outro": "\u00bfQu\u00e9 poder tendr\u00edas t\u00fa?",
+ "outro_s": 2.6
+}
