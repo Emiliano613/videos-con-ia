@@ -1199,7 +1199,7 @@ diff -ruN -x __pycache__ orig/shorts-de-bloques/blockyphone/qa.py skill/shorts-d
                  for name in on:
 diff -ruN -x __pycache__ orig/shorts-de-bloques/blockyphone/render.py skill/shorts-de-bloques/blockyphone/render.py
 --- orig/shorts-de-bloques/blockyphone/render.py	1980-01-01 00:00:00.000000000 +0000
-+++ skill/shorts-de-bloques/blockyphone/render.py	2026-12-30 21:41:58.262773945 +0000
++++ skill/shorts-de-bloques/blockyphone/render.py	2026-12-30 21:49:38.283826804 +0000
 @@ -3,6 +3,7 @@
  Frames are rendered natively at 1080x1920 (--fast: 720x1280, --draft: 360x640, both scaled by ffmpeg).
  `render` renders missing 1-second segments until the time budget is used; run it again until it prints DONE.
@@ -1216,7 +1216,7 @@ diff -ruN -x __pycache__ orig/shorts-de-bloques/blockyphone/render.py skill/shor
  from . import sets as S
  from .deferred import Deferred, Cam
  from .deferred import rbox
-@@ -66,13 +68,41 @@
+@@ -66,18 +68,46 @@
              self._extra = objs
          return self._extra
  
@@ -1258,6 +1258,12 @@ diff -ruN -x __pycache__ orig/shorts-de-bloques/blockyphone/render.py skill/shor
          return sh, mood, st
  
      def frame(self, f):
+         fps = self.plan['fps']
+-        t = f / fps
++        t = max(f, 1) / fps                 # frame 0 = frame 1: gestures are already in place on the cover frame
+         if self.blur == 1:
+             img = self._render(t, t, True)
+         else:
 @@ -104,14 +134,18 @@
                  p0, t0_, *_ = self.story.camera(beat['t'], self.w, self.h)
                  self._fg = {key: S.foreground(st['fg'], p0, t0_, seed=int(beat['t'] * 10))}
