@@ -1,0 +1,1575 @@
+{
+ "title": "La lujuria",
+ "set": "room",
+ "mood": "night",
+ "end_pad": 1.8,
+ "cast": {
+  "past": {
+   "look": "dad",
+   "at": [
+    0,
+    -1.2
+   ],
+   "face": "cam",
+   "over": {
+    "top": "jacket",
+    "shirt": "#2b3f6b",
+    "inner": "#f4f0e6",
+    "sleeve": 1.68,
+    "acc": [],
+    "scale": 1.0,
+    "pants": "#3a3a44"
+   }
+  },
+  "marcos": {
+   "look": "dad",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "top": "hoodie",
+    "shirt": "#6d7f99",
+    "sleeve": 1.68,
+    "acc": [],
+    "hair": "#2a1c14",
+    "hair_style": "swept",
+    "mustache": "#2a1c14",
+    "skin": "#cf9a72",
+    "pants": "#33363f",
+    "collar": false,
+    "scale": 1.0
+   }
+  },
+  "amigo": {
+   "look": "dad",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "top": "jacket",
+    "shirt": "#7a3f2e",
+    "inner": "#e8e4dc",
+    "sleeve": 1.68,
+    "skin": "#8f5f42",
+    "hair": "#15100e",
+    "scale": 1.03,
+    "collar": false,
+    "acc": []
+   }
+  },
+  "ella": {
+   "look": "mom",
+   "at": "center",
+   "face": "cam"
+  },
+  "el": {
+   "look": "dad",
+   "at": "center",
+   "face": "cam",
+   "over": {
+    "shirt": "#2f7a5a",
+    "acc": [],
+    "hair": "#4a2f1c"
+   }
+  }
+ },
+ "shots": [
+  {
+   "w": 0,
+   "frame": "medium",
+   "on": "marcos",
+   "angle": -8,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "marcos"
+   ],
+   "set": "room",
+   "mood": "night",
+   "set_args": {
+    "poster": "",
+    "wall": "#77809c",
+    "blanket": "#4a4f6a"
+   },
+   "do": [
+    {
+     "w": 0,
+     "who": "marcos",
+     "act": "teleport",
+     "to": [
+      0.1,
+      0.2
+     ],
+     "face": 0,
+     "expr": "worried",
+     "look": [
+      -0.2,
+      1.0,
+      1.4
+     ],
+     "hold": "phone"
+    },
+    {
+     "w": 0,
+     "who": "marcos",
+     "wear": {
+      "chain": "1"
+     }
+    },
+    {
+     "w": 4,
+     "who": "marcos",
+     "expr": "sad",
+     "look": "cam"
+    }
+   ]
+  },
+  {
+   "w": 5,
+   "frame": "face",
+   "on": "marcos",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "dist": 1.15,
+   "do": [
+    {
+     "w": 5,
+     "who": "marcos",
+     "expr": "worried"
+    }
+   ]
+  },
+  {
+   "w": 8,
+   "frame": "close",
+   "on": "past",
+   "angle": 6,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "past"
+   ],
+   "dist": 1.1,
+   "set": "church",
+   "mood": "day",
+   "set_args": {},
+   "do": [
+    {
+     "w": 8,
+     "who": "past",
+     "expr": "neutral",
+     "look": "cam",
+     "say": [
+      8,
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "w": 11,
+   "frame": "full",
+   "on": "marcos",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "marcos"
+   ],
+   "set": "street",
+   "mood": "day",
+   "set_args": {},
+   "do": [
+    {
+     "w": 11,
+     "who": "marcos",
+     "act": "teleport",
+     "to": [
+      0,
+      0.2
+     ],
+     "face": 0,
+     "expr": "smile",
+     "hold": null,
+     "look": "cam"
+    },
+    {
+     "w": 11,
+     "who": "marcos",
+     "wear": {
+      "chain": ""
+     }
+    },
+    {
+     "w": 12,
+     "who": "marcos",
+     "act": "wave",
+     "side": "R"
+    }
+   ]
+  },
+  {
+   "w": 15,
+   "frame": "medium",
+   "on": "marcos",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "marcos"
+   ],
+   "do": [
+    {
+     "w": 15,
+     "who": "marcos",
+     "act": "teleport",
+     "to": [
+      0,
+      0.2
+     ],
+     "face": 0,
+     "expr": "o",
+     "look": [
+      2.5,
+      1.5,
+      1.5
+     ]
+    }
+   ]
+  },
+  {
+   "w": 19,
+   "frame": "full",
+   "on": "marcos",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "marcos"
+   ],
+   "set": "room",
+   "mood": "night",
+   "set_args": {
+    "poster": "",
+    "wall": "#77809c",
+    "blanket": "#4a4f6a"
+   },
+   "do": [
+    {
+     "w": 19,
+     "who": "marcos",
+     "act": "teleport",
+     "to": [
+      0.1,
+      0.1
+     ],
+     "face": 0,
+     "hold": "phone",
+     "expr": "worried",
+     "look": [
+      2.5,
+      1.4,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "w": 22,
+   "frame": "close",
+   "on": "marcos",
+   "angle": 10,
+   "lock": true,
+   "fg": false,
+   "do": [
+    {
+     "w": 22,
+     "who": "marcos",
+     "look": [
+      -0.3,
+      1.0,
+      1.4
+     ],
+     "expr": "sly"
+    }
+   ]
+  },
+  {
+   "w": 25,
+   "frame": "close",
+   "on": "marcos",
+   "angle": -6,
+   "lock": true,
+   "fg": false,
+   "do": [
+    {
+     "w": 25,
+     "who": "marcos",
+     "look": "cam",
+     "expr": "smile",
+     "say": [
+      25,
+      30
+     ],
+     "hands": false
+    }
+   ]
+  },
+  {
+   "w": 28,
+   "frame": "medium",
+   "on": "marcos",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "do": [
+    {
+     "w": 28,
+     "who": "marcos",
+     "wear": {
+      "chain": "1"
+     }
+    },
+    {
+     "w": 29,
+     "who": "marcos",
+     "act": "shrug"
+    }
+   ]
+  },
+  {
+   "w": 31,
+   "frame": "medium",
+   "on": "marcos",
+   "angle": 8,
+   "lock": true,
+   "fg": false,
+   "do": [
+    {
+     "w": 31,
+     "who": "marcos",
+     "act": "teleport",
+     "to": [
+      0.1,
+      0.1
+     ],
+     "face": 0,
+     "expr": "worried",
+     "look": [
+      0,
+      0.9,
+      1.5
+     ]
+    },
+    {
+     "w": 31,
+     "who": "marcos",
+     "wear": {
+      "chain": "2"
+     }
+    }
+   ]
+  },
+  {
+   "w": 34,
+   "frame": "full",
+   "on": "marcos",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "do": [
+    {
+     "w": 34,
+     "who": "marcos",
+     "act": "stagger",
+     "dur": 1.1,
+     "expr": "sad",
+     "hold": null
+    },
+    {
+     "w": 34,
+     "who": "marcos",
+     "wear": {
+      "chain": "3"
+     }
+    }
+   ]
+  },
+  {
+   "w": 38,
+   "frame": "close",
+   "on": "past",
+   "angle": -6,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "past"
+   ],
+   "set": "church",
+   "mood": "day",
+   "set_args": {},
+   "do": [
+    {
+     "w": 38,
+     "who": "past",
+     "expr": "worried",
+     "say": [
+      38,
+      45
+     ]
+    },
+    {
+     "w": 40,
+     "who": "past",
+     "act": "shake"
+    }
+   ]
+  },
+  {
+   "w": 42,
+   "frame": "wide",
+   "on": "marcos",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "marcos"
+   ],
+   "height": "high",
+   "world_angle": true,
+   "dist": 0.8,
+   "set": "room",
+   "mood": "night",
+   "set_args": {
+    "poster": "",
+    "wall": "#77809c",
+    "blanket": "#4a4f6a"
+   },
+   "do": [
+    {
+     "w": 42,
+     "who": "marcos",
+     "act": "teleport",
+     "to": [
+      0.1,
+      0
+     ],
+     "face": 0,
+     "expr": "sad",
+     "look": [
+      0,
+      0.3,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "w": 46,
+   "frame": "two",
+   "on": [
+    "ella",
+    "el"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "ella",
+    "el"
+   ],
+   "set": "street",
+   "mood": "golden",
+   "set_args": {},
+   "do": [
+    {
+     "w": 46,
+     "who": "ella",
+     "act": "teleport",
+     "to": [
+      -0.5,
+      0.3
+     ],
+     "face": 20,
+     "expr": "love",
+     "look": [
+      0.5,
+      1.5,
+      1.4
+     ]
+    },
+    {
+     "w": 46,
+     "who": "el",
+     "act": "teleport",
+     "to": [
+      0.5,
+      0.3
+     ],
+     "face": -20,
+     "expr": "smile",
+     "look": [
+      -0.5,
+      1.5,
+      1.4
+     ]
+    },
+    {
+     "w": 48,
+     "who": "ella",
+     "wear": {
+      "heart": "on"
+     }
+    },
+    {
+     "w": 48,
+     "who": "el",
+     "wear": {
+      "heart": "on"
+     }
+    }
+   ]
+  },
+  {
+   "w": 52,
+   "frame": "medium",
+   "on": "marcos",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "marcos"
+   ],
+   "set": "room",
+   "mood": "night",
+   "set_args": {
+    "poster": "",
+    "wall": "#77809c",
+    "blanket": "#4a4f6a"
+   },
+   "do": [
+    {
+     "w": 52,
+     "who": "marcos",
+     "act": "teleport",
+     "to": [
+      0.1,
+      0.1
+     ],
+     "face": 0,
+     "expr": "neutral",
+     "hold": "phone",
+     "look": [
+      -0.3,
+      1.0,
+      1.4
+     ]
+    }
+   ]
+  },
+  {
+   "w": 55,
+   "frame": "close",
+   "on": "marcos",
+   "angle": 6,
+   "lock": true,
+   "fg": false,
+   "dist": 1.1,
+   "do": [
+    {
+     "w": 55,
+     "who": "marcos",
+     "expr": "sad",
+     "look": "cam"
+    }
+   ]
+  },
+  {
+   "w": 58,
+   "frame": "medium",
+   "on": "past",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "past"
+   ],
+   "dist": 1.3,
+   "set": "church",
+   "mood": "golden",
+   "set_args": {
+    "verse": "MATEO 5:28"
+   },
+   "do": [
+    {
+     "w": 58,
+     "who": "past",
+     "act": "teleport",
+     "to": [
+      0,
+      -1.0
+     ],
+     "face": 0,
+     "expr": "neutral",
+     "look": "cam",
+     "say": [
+      58,
+      76
+     ]
+    }
+   ]
+  },
+  {
+   "w": 63,
+   "frame": "medium",
+   "on": "marcos",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "marcos"
+   ],
+   "set": "church",
+   "mood": "golden",
+   "set_args": {},
+   "do": [
+    {
+     "w": 63,
+     "who": "marcos",
+     "act": "teleport",
+     "to": [
+      0,
+      -1.0
+     ],
+     "face": 0,
+     "expr": "sad",
+     "hold": null,
+     "look": [
+      0,
+      0.8,
+      1.5
+     ]
+    },
+    {
+     "w": 63,
+     "who": "marcos",
+     "wear": {
+      "chain": ""
+     }
+    },
+    {
+     "w": 63,
+     "who": "marcos",
+     "wear": {
+      "heart": "on"
+     }
+    }
+   ]
+  },
+  {
+   "w": 67,
+   "frame": "close",
+   "on": "past",
+   "angle": 6,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "past"
+   ],
+   "set": "church",
+   "mood": "day",
+   "set_args": {},
+   "do": [
+    {
+     "w": 67,
+     "who": "past",
+     "act": "teleport",
+     "to": [
+      0,
+      -1.2
+     ],
+     "face": 0,
+     "expr": "smile",
+     "look": "cam"
+    }
+   ]
+  },
+  {
+   "w": 69,
+   "frame": "medium",
+   "on": "past",
+   "angle": -8,
+   "lock": true,
+   "fg": false,
+   "dist": 1.1,
+   "do": [
+    {
+     "w": 69,
+     "who": "past",
+     "act": "shake"
+    }
+   ]
+  },
+  {
+   "w": 72,
+   "frame": "full",
+   "on": "marcos",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "marcos"
+   ],
+   "set": "room",
+   "mood": "night",
+   "set_args": {
+    "poster": "",
+    "wall": "#77809c",
+    "blanket": "#4a4f6a"
+   },
+   "do": [
+    {
+     "w": 72,
+     "who": "marcos",
+     "act": "teleport",
+     "to": [
+      -0.3,
+      0.1
+     ],
+     "face": 0,
+     "expr": "worried",
+     "look": [
+      2.5,
+      1.2,
+      1
+     ]
+    },
+    {
+     "w": 72,
+     "who": "marcos",
+     "wear": {
+      "heart": ""
+     }
+    },
+    {
+     "w": 72,
+     "who": "marcos",
+     "wear": {
+      "chain": "3"
+     }
+    },
+    {
+     "w": 74,
+     "who": "marcos",
+     "expr": "angry",
+     "look": [
+      2.6,
+      1.4,
+      1.2
+     ]
+    }
+   ]
+  },
+  {
+   "w": 77,
+   "frame": "medium",
+   "on": "past",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "past"
+   ],
+   "dist": 1.3,
+   "set": "church",
+   "mood": "golden",
+   "set_args": {
+    "verse": "GÉNESIS 39:12"
+   },
+   "do": [
+    {
+     "w": 77,
+     "who": "past",
+     "act": "teleport",
+     "to": [
+      0,
+      -1.0
+     ],
+     "face": 0,
+     "expr": "smile",
+     "look": "cam",
+     "say": [
+      77,
+      89
+     ]
+    }
+   ]
+  },
+  {
+   "w": 81,
+   "frame": "full",
+   "on": "marcos",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "marcos"
+   ],
+   "world_angle": true,
+   "dist": 1.1,
+   "set": "street",
+   "mood": "day",
+   "set_args": {},
+   "do": [
+    {
+     "w": 81,
+     "who": "marcos",
+     "act": "run",
+     "from": [
+      -1.3,
+      0.4
+     ],
+     "to": [
+      1.4,
+      0.4
+     ],
+     "expr": "angry",
+     "look": [
+      4,
+      1.5,
+      1
+     ]
+    },
+    {
+     "w": 81,
+     "who": "marcos",
+     "wear": {
+      "chain": ""
+     }
+    }
+   ]
+  },
+  {
+   "w": 84,
+   "frame": "close",
+   "on": "past",
+   "angle": -6,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "past"
+   ],
+   "set": "church",
+   "mood": "golden",
+   "set_args": {},
+   "do": [
+    {
+     "w": 84,
+     "who": "past",
+     "act": "teleport",
+     "to": [
+      0,
+      -1.2
+     ],
+     "face": 0,
+     "expr": "neutral"
+    },
+    {
+     "w": 85,
+     "who": "past",
+     "act": "shake"
+    }
+   ]
+  },
+  {
+   "w": 88,
+   "frame": "full",
+   "on": "marcos",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "marcos"
+   ],
+   "height": "low",
+   "set": "street",
+   "mood": "golden",
+   "set_args": {},
+   "do": [
+    {
+     "w": 88,
+     "who": "marcos",
+     "act": "teleport",
+     "to": [
+      0,
+      0.2
+     ],
+     "face": 0,
+     "expr": "angry",
+     "look": "cam"
+    },
+    {
+     "w": 88,
+     "who": "marcos",
+     "act": "cheer",
+     "expr": "joy"
+    }
+   ]
+  },
+  {
+   "w": 90,
+   "frame": "full",
+   "on": "marcos",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "world_angle": true,
+   "cast": [
+    "marcos"
+   ],
+   "set": "street",
+   "mood": "day",
+   "set_args": {},
+   "do": [
+    {
+     "w": 90,
+     "who": "marcos",
+     "act": "run",
+     "from": [
+      1.2,
+      0.4
+     ],
+     "to": [
+      -1.2,
+      0.4
+     ],
+     "expr": "worried"
+    }
+   ]
+  },
+  {
+   "w": 93,
+   "frame": "medium",
+   "on": "marcos",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "marcos"
+   ],
+   "set": "room",
+   "mood": "night",
+   "set_args": {
+    "poster": "",
+    "wall": "#77809c",
+    "blanket": "#4a4f6a"
+   },
+   "do": [
+    {
+     "w": 93,
+     "who": "marcos",
+     "act": "teleport",
+     "to": [
+      0.1,
+      0.1
+     ],
+     "face": 0,
+     "hold": "phone",
+     "expr": "angry",
+     "look": [
+      -0.3,
+      1.0,
+      1.4
+     ]
+    },
+    {
+     "w": 95,
+     "who": "marcos",
+     "hold": null,
+     "look": "cam",
+     "expr": "smile"
+    }
+   ]
+  },
+  {
+   "w": 96,
+   "frame": "two",
+   "on": [
+    "marcos",
+    "amigo"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "marcos",
+    "amigo"
+   ],
+   "set": "street",
+   "mood": "golden",
+   "set_args": {},
+   "do": [
+    {
+     "w": 96,
+     "who": "marcos",
+     "act": "teleport",
+     "to": [
+      -0.55,
+      0.3
+     ],
+     "face": 25,
+     "expr": "sad",
+     "look": [
+      0.55,
+      1.5,
+      1.4
+     ]
+    },
+    {
+     "w": 96,
+     "who": "amigo",
+     "act": "teleport",
+     "to": [
+      0.55,
+      0.3
+     ],
+     "face": -25,
+     "expr": "worried",
+     "look": [
+      -0.55,
+      1.5,
+      1.4
+     ]
+    },
+    {
+     "w": 97,
+     "who": "marcos",
+     "act": "confess"
+    },
+    {
+     "w": 99,
+     "who": "amigo",
+     "act": "nod",
+     "expr": "smile"
+    }
+   ]
+  },
+  {
+   "w": 101,
+   "frame": "medium",
+   "on": "marcos",
+   "angle": -6,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "marcos"
+   ],
+   "set": "room",
+   "mood": "night",
+   "set_args": {
+    "poster": "",
+    "wall": "#77809c",
+    "blanket": "#4a4f6a"
+   },
+   "do": [
+    {
+     "w": 101,
+     "who": "marcos",
+     "act": "teleport",
+     "to": [
+      0.1,
+      0
+     ],
+     "face": 0,
+     "expr": "sad",
+     "look": "cam"
+    },
+    {
+     "w": 101,
+     "who": "marcos",
+     "wear": {
+      "chain": "3"
+     }
+    }
+   ]
+  },
+  {
+   "w": 105,
+   "frame": "full",
+   "on": "marcos",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "dist": 0.95,
+   "do": [
+    {
+     "w": 105,
+     "who": "marcos",
+     "expr": "pray"
+    },
+    {
+     "w": 105,
+     "who": "marcos",
+     "act": "pray"
+    }
+   ]
+  },
+  {
+   "w": 107,
+   "frame": "close",
+   "on": "marcos",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "do": [
+    {
+     "w": 107,
+     "who": "marcos",
+     "expr": "pray",
+     "say": [
+      107,
+      110
+     ],
+     "hands": false
+    }
+   ]
+  },
+  {
+   "w": 111,
+   "frame": "full",
+   "on": "marcos",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "marcos"
+   ],
+   "set": "church",
+   "mood": "golden",
+   "set_args": {},
+   "do": [
+    {
+     "w": 111,
+     "who": "marcos",
+     "act": "teleport",
+     "to": [
+      0,
+      -1.0
+     ],
+     "face": 0,
+     "expr": "sad",
+     "look": "cam"
+    },
+    {
+     "w": 111,
+     "who": "marcos",
+     "wear": {
+      "chain": "2"
+     }
+    },
+    {
+     "w": 113,
+     "who": "marcos",
+     "wear": {
+      "chain": "1"
+     }
+    }
+   ]
+  },
+  {
+   "w": 115,
+   "frame": "medium",
+   "on": "marcos",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "do": [
+    {
+     "w": 115,
+     "who": "marcos",
+     "expr": "o"
+    },
+    {
+     "w": 118,
+     "who": "marcos",
+     "wear": {
+      "chain": ""
+     }
+    },
+    {
+     "w": 118,
+     "who": "marcos",
+     "wear": {
+      "heart": "on"
+     }
+    },
+    {
+     "w": 118,
+     "who": "marcos",
+     "act": "pop",
+     "expr": "joy"
+    }
+   ]
+  },
+  {
+   "w": 119,
+   "frame": "close",
+   "on": "past",
+   "angle": 6,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "past"
+   ],
+   "do": [
+    {
+     "w": 119,
+     "who": "past",
+     "act": "teleport",
+     "to": [
+      0,
+      -1.2
+     ],
+     "face": 0,
+     "expr": "smile",
+     "look": "cam",
+     "say": [
+      119,
+      132
+     ]
+    }
+   ]
+  },
+  {
+   "w": 122,
+   "frame": "medium",
+   "on": "past",
+   "angle": -8,
+   "lock": true,
+   "fg": false,
+   "dist": 1.1,
+   "do": [
+    {
+     "w": 122,
+     "who": "past",
+     "act": "shake"
+    }
+   ]
+  },
+  {
+   "w": 126,
+   "frame": "wide",
+   "on": "marcos",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "marcos"
+   ],
+   "world_angle": true,
+   "dist": 1.05,
+   "do": [
+    {
+     "w": 126,
+     "who": "marcos",
+     "act": "teleport",
+     "to": [
+      0,
+      -0.9
+     ],
+     "face": 180,
+     "look": [
+      0,
+      3,
+      -4
+     ],
+     "expr": "peace"
+    },
+    {
+     "w": 126,
+     "who": "marcos",
+     "act": "pray"
+    }
+   ]
+  },
+  {
+   "w": 129,
+   "frame": "full",
+   "on": "marcos",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "height": "low",
+   "do": [
+    {
+     "w": 129,
+     "who": "marcos",
+     "act": "teleport",
+     "to": [
+      0,
+      -1.0
+     ],
+     "face": 0,
+     "expr": "smile",
+     "look": "cam"
+    },
+    {
+     "w": 131,
+     "who": "marcos",
+     "act": "cheer",
+     "expr": "joy",
+     "jump": false
+    }
+   ]
+  },
+  {
+   "w": 133,
+   "frame": "medium",
+   "on": "marcos",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "marcos"
+   ],
+   "set": "room",
+   "mood": "night",
+   "set_args": {
+    "poster": "",
+    "wall": "#77809c",
+    "blanket": "#4a4f6a"
+   },
+   "do": [
+    {
+     "w": 133,
+     "who": "marcos",
+     "act": "teleport",
+     "to": [
+      0.1,
+      0.1
+     ],
+     "face": 0,
+     "expr": "sad",
+     "look": [
+      0,
+      0.8,
+      1.6
+     ]
+    },
+    {
+     "w": 133,
+     "who": "marcos",
+     "wear": {
+      "heart": ""
+     }
+    }
+   ]
+  },
+  {
+   "w": 136,
+   "frame": "close",
+   "on": "marcos",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "do": [
+    {
+     "w": 136,
+     "who": "marcos",
+     "expr": "neutral",
+     "look": "cam"
+    },
+    {
+     "w": 137,
+     "who": "marcos",
+     "act": "nod"
+    }
+   ]
+  },
+  {
+   "w": 139,
+   "frame": "wide",
+   "on": "marcos",
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "marcos"
+   ],
+   "world_angle": true,
+   "dist": 1.05,
+   "set": "church",
+   "mood": "golden",
+   "set_args": {},
+   "do": [
+    {
+     "w": 139,
+     "who": "marcos",
+     "act": "teleport",
+     "to": [
+      0,
+      -0.9
+     ],
+     "face": 180,
+     "look": [
+      0,
+      3,
+      -4
+     ]
+    }
+   ]
+  },
+  {
+   "w": 141,
+   "frame": "two",
+   "on": [
+    "marcos",
+    "amigo"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "marcos",
+    "amigo"
+   ],
+   "do": [
+    {
+     "w": 141,
+     "who": "marcos",
+     "act": "teleport",
+     "to": [
+      -0.5,
+      -1.0
+     ],
+     "face": 0,
+     "expr": "smile",
+     "look": "cam"
+    },
+    {
+     "w": 141,
+     "who": "amigo",
+     "act": "teleport",
+     "to": [
+      0.55,
+      -1.0
+     ],
+     "face": 0,
+     "expr": "smile",
+     "look": "cam"
+    }
+   ]
+  },
+  {
+   "w": 144,
+   "frame": "close",
+   "on": "past",
+   "angle": 6,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "past"
+   ],
+   "do": [
+    {
+     "w": 144,
+     "who": "past",
+     "act": "teleport",
+     "to": [
+      0,
+      -1.2
+     ],
+     "face": 0,
+     "expr": "smile",
+     "look": "cam",
+     "say": [
+      144,
+      149
+     ]
+    },
+    {
+     "w": 146,
+     "who": "past",
+     "act": "confess"
+    }
+   ]
+  },
+  {
+   "w": 147,
+   "frame": "two",
+   "on": [
+    "amigo",
+    "past",
+    "marcos"
+   ],
+   "angle": 0,
+   "lock": true,
+   "fg": false,
+   "cast": [
+    "amigo",
+    "past",
+    "marcos"
+   ],
+   "dist": 1.32,
+   "do": [
+    {
+     "w": 147,
+     "who": "past",
+     "act": "teleport",
+     "to": [
+      0,
+      -1.3
+     ],
+     "face": 0,
+     "expr": "smile",
+     "look": "cam"
+    },
+    {
+     "w": 147,
+     "who": "marcos",
+     "act": "teleport",
+     "to": [
+      0.95,
+      -0.9
+     ],
+     "face": 0,
+     "expr": "smile",
+     "look": "cam"
+    },
+    {
+     "w": 147,
+     "who": "marcos",
+     "wear": {
+      "heart": "on"
+     }
+    },
+    {
+     "w": 147,
+     "who": "amigo",
+     "act": "teleport",
+     "to": [
+      -0.95,
+      -0.9
+     ],
+     "face": 0,
+     "expr": "smile",
+     "look": "cam"
+    },
+    {
+     "w": 147,
+     "who": "amigo",
+     "wear": {
+      "heart": "on"
+     }
+    },
+    {
+     "w": 150,
+     "who": "marcos",
+     "act": "wave",
+     "side": "R"
+    }
+   ]
+  }
+ ],
+ "outro": "Escribe AMÉN",
+ "outro_s": 2.3
+}

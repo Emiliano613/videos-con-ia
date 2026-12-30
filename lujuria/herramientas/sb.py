@@ -1,0 +1,59 @@
+import json
+exec(open('/home/user/videos-con-ia/cristiano/herramientas/sb.py').read().split("S=[")[0])
+R='/home/user/videos-con-ia/lujuria/'
+A='marcos';F='amigo';E1='ella';E2='el'
+cast=dict(past=cast['past'],
+ marcos=dict(look="dad",at="center",face="cam",over=dict(top="hoodie",shirt="#6d7f99",sleeve=1.68,acc=[],hair="#2a1c14",hair_style="swept",mustache="#2a1c14",skin="#cf9a72",pants="#33363f",collar=False,scale=1.0)),
+ amigo=dict(look="dad",at="center",face="cam",over=dict(top="jacket",shirt="#7a3f2e",inner="#e8e4dc",sleeve=1.68,skin="#8f5f42",hair="#15100e",scale=1.03,collar=False,acc=[])),
+ ella=dict(look="mom",at="center",face="cam"),
+ el=dict(look="dad",at="center",face="cam",over=dict(shirt="#2f7a5a",acc=[],hair="#4a2f1c")))
+CA2=dict(CA,mood='golden');CN=dict(CA,mood='night')
+CU=dict(set='room',mood='night',set_args={"poster":"","wall":"#77809c","blanket":"#4a4f6a"})
+PR=dict(act='pray');H=dict(wear={"heart":"on"});NH=dict(wear={"heart":""})
+def ch(n): return dict(wear={"chain":str(n) if n else ""})
+S=[
+ sh(0,'medium',A,[(0,A,tp(.1,.2,0,expr='worried',look=[-.2,1.0,1.4],hold='phone')),(0,A,ch(1)),(4,A,dict(expr='sad',look='cam'))],-8,cast=[A],**CU),
+ sh(5,'face',A,[(5,A,dict(expr='worried'))],0,dist=1.15),
+ sh(8,'close',P,[(8,P,dict(expr='neutral',**CAM,say=[8,10]))],6,cast=[P],dist=1.1,**IG()),
+ sh(11,'full',A,[(11,A,tp(0,.2,0,expr='smile',hold=None,**CAM)),(11,A,ch(0)),(12,A,dict(act='wave',side='R'))],0,cast=[A],**CA),
+ sh(15,'medium',A,[(15,A,tp(0,.2,0,expr='o',look=[2.5,1.5,1.5]))],0,cast=[A]),
+ sh(19,'full',A,[(19,A,tp(.1,.1,0,hold='phone',expr='worried',look=[2.5,1.4,1]))],0,cast=[A],**CU),
+ sh(22,'close',A,[(22,A,dict(look=[-.3,1.0,1.4],expr='sly'))],10),
+ sh(25,'close',A,[(25,A,dict(**CAM,expr='smile',say=[25,30],hands=False))],-6),
+ sh(28,'medium',A,[(28,A,ch(1)),(29,A,dict(act='shrug'))],0),
+ sh(31,'medium',A,[(31,A,tp(.1,.1,0,expr='worried',look=[0,.9,1.5])),(31,A,ch(2))],8),
+ sh(34,'full',A,[(34,A,dict(act='stagger',dur=1.1,expr='sad',hold=None)),(34,A,ch(3))],0),
+ sh(38,'close',P,[(38,P,dict(expr='worried',say=[38,45])),(40,P,dict(act='shake'))],-6,cast=[P],**IG()),
+ sh(42,'wide',A,[(42,A,tp(.1,0,0,expr='sad',look=[0,.3,2]))],0,cast=[A],height='high',world_angle=True,dist=.8,**CU),
+ sh(46,'two',[E1,E2],[(46,E1,tp(-.5,.3,20,expr='love',look=[.5,1.5,1.4])),(46,E2,tp(.5,.3,-20,expr='smile',look=[-.5,1.5,1.4])),(48,E1,H),(48,E2,H)],0,cast=[E1,E2],**CA2),
+ sh(52,'medium',A,[(52,A,tp(.1,.1,0,expr='neutral',hold='phone',look=[-.3,1.0,1.4]))],0,cast=[A],**CU),
+ sh(55,'close',A,[(55,A,dict(expr='sad',look='cam'))],6,dist=1.1),
+ sh(58,'medium',P,[(58,P,tp(0,-1.0,0,expr='neutral',**CAM,say=[58,76]))],0,cast=[P],dist=1.3,**IG('golden',verse='MATEO 5:28')),
+ sh(63,'medium',A,[(63,A,tp(0,-1.0,0,expr='sad',hold=None,look=[0,.8,1.5])),(63,A,ch(0)),(63,A,H)],0,cast=[A],**IG('golden')),
+ sh(67,'close',P,[(67,P,tp(0,-1.2,0,expr='smile',**CAM))],6,cast=[P],**IG()),
+ sh(69,'medium',P,[(69,P,dict(act='shake'))],-8,dist=1.1),
+ sh(72,'full',A,[(72,A,tp(-.3,.1,0,expr='worried',look=[2.5,1.2,1])),(72,A,NH),(72,A,ch(3)),(74,A,dict(expr='angry',look=[2.6,1.4,1.2]))],0,cast=[A],**CU),
+ sh(77,'medium',P,[(77,P,tp(0,-1.0,0,expr='smile',**CAM,say=[77,89]))],0,cast=[P],dist=1.3,**IG('golden',verse='GÉNESIS 39:12')),
+ sh(81,'full',A,[(81,A,dict(act='run',**{'from':[-1.3,.4],'to':[1.4,.4]},expr='angry',look=[4,1.5,1])),(81,A,ch(0))],0,cast=[A],world_angle=True,dist=1.1,**CA),
+ sh(84,'close',P,[(84,P,tp(0,-1.2,0,expr='neutral')),(85,P,dict(act='shake'))],-6,cast=[P],**IG('golden')),
+ sh(88,'full',A,[(88,A,tp(0,.2,0,expr='angry',**CAM)),(88,A,dict(act='cheer',expr='joy'))],0,cast=[A],height='low',**CA2),
+ sh(90,'full',A,[(90,A,dict(act='run',**{'from':[1.2,.4],'to':[-1.2,.4]},expr='worried'))],0,world_angle=True,cast=[A],**CA),
+ sh(93,'medium',A,[(93,A,tp(.1,.1,0,hold='phone',expr='angry',look=[-.3,1.0,1.4])),(95,A,dict(hold=None,look='cam',expr='smile'))],0,cast=[A],**CU),
+ sh(96,'two',[A,F],[(96,A,tp(-.55,.3,25,expr='sad',look=[.55,1.5,1.4])),(96,F,tp(.55,.3,-25,expr='worried',look=[-.55,1.5,1.4])),(97,A,dict(act='confess')),(99,F,dict(act='nod',expr='smile'))],0,cast=[A,F],**CA2),
+ sh(101,'medium',A,[(101,A,tp(.1,0,0,expr='sad',**CAM)),(101,A,ch(3))],-6,cast=[A],**CU),
+ sh(105,'full',A,[(105,A,dict(expr='pray')),(105,A,PR)],0,dist=.95),
+ sh(107,'close',A,[(107,A,dict(expr='pray',say=[107,110],hands=False))],0),
+ sh(111,'full',A,[(111,A,tp(0,-1.0,0,expr='sad',**CAM)),(111,A,ch(2)),(113,A,ch(1))],0,cast=[A],**IG('golden')),
+ sh(115,'medium',A,[(115,A,dict(expr='o')),(118,A,ch(0)),(118,A,H),(118,A,dict(act='pop',expr='joy'))],0),
+ sh(119,'close',P,[(119,P,tp(0,-1.2,0,expr='smile',**CAM,say=[119,132]))],6,cast=[P]),
+ sh(122,'medium',P,[(122,P,dict(act='shake'))],-8,dist=1.1),
+ sh(126,'wide',A,[(126,A,tp(0,-.9,180,look=[0,3,-4],expr='peace')),(126,A,PR)],0,cast=[A],world_angle=True,dist=1.05),
+ sh(129,'full',A,[(129,A,tp(0,-1.0,0,expr='smile',**CAM)),(131,A,dict(act='cheer',expr='joy',jump=False))],0,height='low'),
+ sh(133,'medium',A,[(133,A,tp(.1,.1,0,expr='sad',look=[0,.8,1.6])),(133,A,NH)],0,cast=[A],**CU),
+ sh(136,'close',A,[(136,A,dict(expr='neutral',look='cam')),(137,A,dict(act='nod'))],0),
+ sh(139,'wide',A,[(139,A,tp(0,-.9,180,look=[0,3,-4]))],0,cast=[A],world_angle=True,dist=1.05,**IG('golden')),
+ sh(141,'two',[A,F],[(141,A,tp(-.5,-1.0,0,expr='smile',**CAM)),(141,F,tp(.55,-1.0,0,expr='smile',**CAM))],0,cast=[A,F]),
+ sh(144,'close',P,[(144,P,tp(0,-1.2,0,expr='smile',**CAM,say=[144,149])),(146,P,dict(act='confess'))],6,cast=[P]),
+ sh(147,'two',[F,P,A],[(147,P,tp(0,-1.3,0,expr='smile',**CAM)),(147,A,tp(.95,-.9,0,expr='smile',**CAM)),(147,A,H),(147,F,tp(-.95,-.9,0,expr='smile',**CAM)),(147,F,H),(150,A,dict(act='wave',side='R'))],0,cast=[F,P,A],dist=1.32),
+]
+json.dump(dict(title="La lujuria",set="room",mood="night",end_pad=1.8,cast=cast,shots=S,outro="Escribe AMÉN",outro_s=2.3),open(R+'storyboard.json','w'),ensure_ascii=False,indent=1)
