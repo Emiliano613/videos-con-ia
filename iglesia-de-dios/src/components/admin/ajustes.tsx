@@ -1,0 +1,59 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
+import { CampoArchivo } from "@/components/admin/campo-archivo";
+import { BotonConfirmar } from "@/components/ui/confirmar";
+import { Campo, Casilla, Enviar, Formulario } from "@/components/ui/formulario";
+import { borrarEjemplos, guardarAjustes } from "@/lib/acciones/admin";
+import type { Configuracion } from "@/lib/tipos";
+
+function Bloque({ titulo, children }: { titulo: string; children: ReactNode }) {
+  return <section className="grid gap-6 border-t border-linea py-10 lg:grid-cols-[14rem_1fr] lg:gap-12"><h2 className="text-2xl text-marino">{titulo}</h2><div className="grid max-w-2xl gap-5 sm:grid-cols-2 [&>.ancho]:sm:col-span-2">{children}</div></section>;
+}
+
+export function Ajustes({ c }: { c: Configuracion }) {
+  const [subiendo, setSubiendo] = useState(false);
+  const t = (k: keyof Configuracion) => (c[k] as string | null) ?? "";
+  return (
+    <>
+      <Formulario accion={guardarAjustes} className="">
+        <Bloque titulo="Congregación">
+          <Campo className="ancho" etiqueta="Nombre" nombre="nombre_congregacion" defaultValue={t("nombre_congregacion")} opcional />
+          <Campo como="textarea" className="ancho" etiqueta="Presentación" nombre="presentacion" rows={5} defaultValue={t("presentacion")} opcional ayuda="Aparece en el inicio y en La iglesia." />
+          <Campo como="textarea" className="ancho" etiqueta="Horarios" nombre="horarios" rows={4} defaultValue={t("horarios")} opcional ayuda="Un horario por línea." />
+        </Bloque>
+        <Bloque titulo="Contacto">
+          <Campo className="ancho" etiqueta="Dirección" nombre="direccion" defaultValue={t("direccion")} opcional />
+          <Campo className="ancho" etiqueta="Enlace del mapa" nombre="mapa_url" type="url" placeholder="https://" defaultValue={t("mapa_url")} opcional />
+          <Campo etiqueta="Teléfono" nombre="telefono" type="tel" defaultValue={t("telefono")} opcional />
+          <Campo etiqueta="WhatsApp" nombre="whatsapp" type="tel" defaultValue={t("whatsapp")} opcional ayuda="Con código de país, por ejemplo +52." />
+          <Campo className="ancho" etiqueta="Correo" nombre="correo" type="email" defaultValue={t("correo")} opcional />
+        </Bloque>
+        <Bloque titulo="Pastor">
+          <Campo className="ancho" etiqueta="Nombre" nombre="pastor_nombre" defaultValue={t("pastor_nombre")} opcional />
+          <Campo como="textarea" className="ancho" etiqueta="Mensaje de bienvenida" nombre="pastor_mensaje" rows={7} defaultValue={t("pastor_mensaje")} opcional />
+          <div className="ancho"><CampoArchivo etiqueta="Fotografía" bucket="imagenes" campo="pastor_foto" acepta="image/jpeg,image/png,image/webp" ayuda="JPG, PNG o WebP vertical de hasta 5 MB." inicial={{ ruta: c.pastor_foto, nombre: "Fotografía actual" }} alCambiar={setSubiendo} /></div>
+        </Bloque>
+        <Bloque titulo="Redes y transmisión">
+          <Campo className="ancho" etiqueta="Facebook" nombre="facebook_url" type="url" placeholder="https://" defaultValue={t("facebook_url")} opcional />
+          <Campo className="ancho" etiqueta="YouTube" nombre="youtube_url" type="url" placeholder="https://" defaultValue={t("youtube_url")} opcional />
+          <Campo className="ancho" etiqueta="Instagram" nombre="instagram_url" type="url" placeholder="https://" defaultValue={t("instagram_url")} opcional />
+          <Campo className="ancho" etiqueta="Enlace de la transmisión" nombre="transmision_url" type="url" placeholder="https://" defaultValue={t("transmision_url")} opcional ayuda="El video en vivo de YouTube o Facebook." />
+          <div className="ancho"><Casilla nombre="en_vivo" defaultChecked={c.en_vivo} etiqueta="Estamos transmitiendo ahora" ayuda="Muestra el aviso En vivo en todo el sitio. Desactívalo al terminar." /></div>
+        </Bloque>
+        <Bloque titulo="Versículo destacado">
+          <Campo como="textarea" className="ancho" etiqueta="Texto" nombre="versiculo_texto" rows={3} defaultValue={c.versiculo_texto} required />
+          <Campo etiqueta="Cita" nombre="versiculo_cita" defaultValue={c.versiculo_cita} required />
+        </Bloque>
+        <Bloque titulo="Registros">
+          <div className="ancho"><Casilla nombre="aprobar_registros" defaultChecked={c.aprobar_registros} etiqueta="Aprobar cada cuenta nueva" ayuda="Recomendado. Si lo desactivas, cualquiera que confirme su correo entra al portal." /></div>
+        </Bloque>
+        <div className="sticky bottom-20 z-10 mb-4 lg:bottom-4"><Enviar variante="oro" enviando={subiendo ? "Subiendo…" : "Guardando…"} className="shadow-alto">Guardar ajustes</Enviar></div>
+      </Formulario>
+      <section className="mt-10 grid gap-6 border-t border-linea py-10 lg:grid-cols-[14rem_1fr] lg:gap-12">
+        <h2 className="text-2xl text-marino">Contenido de ejemplo</h2>
+        <div className="max-w-2xl"><p className="mb-5">El sitio se entrega con eventos, predicaciones y textos marcados como “Ejemplo”. Bórralos cuando tengas contenido propio. Lo que hayas editado se conserva.</p><BotonConfirmar pregunta="¿Borrar todos los ejemplos?" confirmar="Sí, borrar" accion={borrarEjemplos}>Borrar contenido de ejemplo</BotonConfirmar></div>
+      </section>
+    </>
+  );
+}
