@@ -22,12 +22,12 @@ function FilaUsuario({ u, yo }: { u: Perfil; yo: boolean }) {
     <li className="flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4 sm:px-6">
       <div className="min-w-0 flex-1 basis-64">
         <p className="flex flex-wrap items-center gap-2 font-bold text-marino">{u.nombre} {yo && <span className="font-normal text-tenue">(tú)</span>} <Etiqueta tono={ESTADOS[u.estado].tono}>{ESTADOS[u.estado].texto}</Etiqueta></p>
-        <p className="break-all text-sm text-tenue">{u.correo}{u.telefono ? `, ${u.telefono}` : ""}. Desde el {fechaCorta(u.creado_en)}</p>
+        <p className="[overflow-wrap:anywhere] text-sm text-tenue">{u.correo}{u.telefono ? `, ${u.telefono}` : ""}. Desde el {fechaCorta(u.creado_en)}</p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <label>
           <span className="sr-only">Rol de {u.nombre}</span>
-          <select value={u.rol} disabled={pendiente} onChange={(e) => cambiar(e.target.value, u.estado)} className="min-h-10 rounded-full border border-[#aebccb] bg-white px-4 text-sm">
+          <select value={u.rol} disabled={pendiente} onChange={(e) => cambiar(e.target.value, u.estado)} className="min-h-10 rounded-full border border-[#aebccb] pl-4 pr-10 text-sm">
             {Object.entries(ROLES).map(([k, t]) => <option key={k} value={k}>{t}</option>)}
           </select>
         </label>
@@ -54,7 +54,7 @@ export function ListaUsuarios({ usuarios, yo, estadoInicial }: { usuarios: Perfi
         </label>
         <label>
           <span className="sr-only">Estado</span>
-          <select value={estado} onChange={(e) => setEstado(e.target.value as EstadoCuenta | "")} className="min-h-12 rounded-full border border-[#aebccb] bg-white px-5 text-base">
+          <select value={estado} onChange={(e) => setEstado(e.target.value as EstadoCuenta | "")} className="min-h-12 rounded-full border border-[#aebccb] pl-5 pr-10 text-base">
             <option value="">Todas las cuentas</option><option value="pendiente">Por aprobar</option><option value="activo">Activas</option><option value="suspendido">Suspendidas</option>
           </select>
         </label>

@@ -15,7 +15,7 @@ function Tarjeta({ p }: { p: Peticion }) {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div><h2 className="text-xl text-marino">{p.asunto}</h2><p className="text-sm text-tenue">{p.autor_nombre}, {fechaMedia(p.creado_en)}. Folio {String(p.folio).padStart(5, "0")}</p></div>
         <label className="flex items-center gap-2 text-sm"><span className="text-tenue">Estado</span>
-          <select value={p.estado} disabled={pendiente} onChange={(e) => { const v = e.target.value; ejecutar(() => cambiarEstadoPeticion(p.id, v)); }} className="min-h-10 rounded-full border border-[#aebccb] bg-white px-4">
+          <select value={p.estado} disabled={pendiente} onChange={(e) => { const v = e.target.value; ejecutar(() => cambiarEstadoPeticion(p.id, v)); }} className="min-h-10 rounded-full border border-[#aebccb] pl-4 pr-10">
             {Object.entries(ESTADOS_PETICION).map(([k, t]) => <option key={k} value={k}>{t}</option>)}
           </select>
         </label>

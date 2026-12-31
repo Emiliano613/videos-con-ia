@@ -1,36 +1,115 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Iglesia de Dios (7° día) · Plataforma web
 
-## Getting Started
+Sitio público, portal de miembros «Mi Iglesia» y panel de administración.
+Next.js 16, React 19, TypeScript, Tailwind CSS 4, Motion y Supabase (cuentas, base de datos y archivos).
 
-First, run the development server:
+## Qué incluye
+
+| Área | Dirección | Para quién |
+| --- | --- | --- |
+| Sitio público | `/`, `/nosotros`, `/eventos`, `/predicaciones`, `/biblioteca`, `/privacidad` | Todos |
+| Cuentas | `/registro`, `/acceso`, `/recuperar` | Todos |
+| Mi Iglesia | `/mi-iglesia` | Miembros con cuenta activa |
+| Administración | `/admin` | Líderes de oración, editores y administradores, cada uno con sus secciones |
+
+## Verlo en tu computadora
+
+Necesitas Node.js 20.9 o posterior.
+
+```bash
+npm install
+```
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre <http://localhost:3000>. Sin Supabase, el sitio público funciona con contenido marcado como «Ejemplo», y los formularios avisan que el portal todavía no está conectado.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Conectar Supabase
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Crea un proyecto en [supabase.com](https://supabase.com).
+2. Copia `.env.example` como `.env.local` y escribe la URL del proyecto y la clave **publicable**. Nunca uses aquí la clave secreta: el sitio no la necesita.
+3. Crea las tablas, los permisos y los espacios de archivos:
 
-## Learn More
+   ```bash
+   npx supabase link --project-ref TU_PROYECTO
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   npx supabase db push --include-seed
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   `--include-seed` carga el contenido de ejemplo. Quítalo para empezar en blanco.
+4. En **Authentication → URL Configuration**, pon la dirección pública en *Site URL* y agrega `https://tu-dominio/**` en *Redirect URLs*.
+5. En **Authentication → Email Templates**, pega `supabase/templates/confirmacion.html` en *Confirm signup* y `supabase/templates/recuperacion.html` en *Reset password*. Deja activada la confirmación por correo y pide contraseñas de al menos 8 caracteres.
+6. En **Authentication → SMTP Settings**, conecta un servicio de correo. El que trae Supabase es solo para pruebas y envía muy pocos mensajes.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Primer administrador
 
-## Deploy on Vercel
+Regístrate en `/registro`, confirma tu correo y ejecuta esto una sola vez en el **SQL Editor** de Supabase:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```sql
+update perfiles set rol = 'admin', estado = 'activo' where correo = 'tu-correo@ejemplo.com';
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Los demás roles se asignan desde **Administración → Usuarios**.
+
+## Publicar en Vercel
+
+1. Importa el repositorio y elige `iglesia-de-dios` como *Root Directory*.
+2. Agrega las cuatro variables de `.env.example`. `NEXT_PUBLIC_SITIO_URL` es la dirección pública, sin diagonal final.
+3. Publica. Si cambias una variable, vuelve a publicar: se leen al compilar.
+
+## Poner los datos reales
+
+Todo se hace desde la administración, sin tocar código:
+
+- **Ajustes**: nombre, dirección, horarios, contacto, pastor, redes, transmisión y versículo. Lo vacío aparece como «Por confirmar».
+- **Eventos, Predicaciones, Biblioteca y Anuncios**: contenido propio.
+- **Ajustes → Borrar contenido de ejemplo**: retira los ejemplos y conserva lo que hayas editado.
+
+Las fotografías están en `public/fotos`; son ilustrativas (origen en `CREDITOS.txt`). Para usar las tuyas, reemplaza cada archivo con el mismo nombre y ajusta su descripción en `src/lib/fotos.ts`. Quita entonces la nota «Las fotografías del sitio son ilustrativas» de `src/components/sitio/pie.tsx`.
+
+## Roles y privacidad
+
+| Rol | Puede |
+| --- | --- |
+| Miembro | Usar el portal, pedir oración y enviar testimonios |
+| Líder de oración | Además, leer y responder las peticiones compartidas |
+| Editor | Además de miembro, publicar contenido y revisar testimonios. No ve peticiones |
+| Administrador | Todo lo anterior, más usuarios y ajustes |
+
+- Las cuentas nuevas esperan aprobación. Se puede cambiar en Ajustes.
+- Una petición **privada** solo la lee quien la escribió; ni los administradores pueden abrirla desde el sitio. Quien tenga acceso directo a la base de datos en Supabase sí podría verla.
+- Los permisos se aplican en la base de datos (Row Level Security), no solo en las pantallas. Los archivos reservados se entregan con enlaces temporales.
+- Las estadísticas son totales; no registran qué hizo cada persona.
+
+El aviso de `/privacidad` es una base. Complétalo y revísalo con un asesor legal antes de publicar.
+
+## Comprobar
+
+```bash
+npm run lint && npm run tipos && npm test
+```
+
+Las pruebas de permisos crean y borran cuentas, así que solo corren contra una base local (requieren Docker):
+
+```bash
+npx supabase start
+```
+
+```bash
+npm run test:seguridad
+```
+
+## Dónde está cada cosa
+
+```
+src/app          páginas: (sitio), (acceso), mi-iglesia, admin
+src/components   marca, ui, sitio, contenido, portal, admin
+src/lib          datos, acciones del servidor, sesión y fechas
+supabase         tablas, permisos, plantillas de correo y ejemplos
+scripts          genera los ejemplos (db:semilla) y los íconos (iconos)
+tests            pruebas de unidad y de permisos
+```

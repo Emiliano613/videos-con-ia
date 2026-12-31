@@ -26,7 +26,7 @@ function Visibilidad() {
         {OPCIONES.map(({ valor, titulo, texto, icono: Icono }) => (
           <label key={valor} className="flex cursor-pointer gap-3 rounded-campo border border-[#aebccb] bg-white p-4 transition-colors hover:border-acero has-checked:border-marino has-checked:bg-cielo has-checked:ring-1 has-checked:ring-marino has-focus-visible:outline-3 has-focus-visible:outline-oro">
             <input type="radio" name="visibilidad" value={valor} data-invalido={error ? "" : undefined} className="mt-1.5 size-4 shrink-0 accent-marino" />
-            <span><span className="flex items-center gap-2 font-bold text-marino"><Icono className="size-4" aria-hidden /> {titulo}</span><span className="block text-sm text-tenue">{texto}</span></span>
+            <span><span className="flex items-center gap-2 font-bold text-marino"><Icono className="shrink-0 size-4" aria-hidden /> {titulo}</span><span className="block text-sm text-tenue">{texto}</span></span>
           </label>
         ))}
       </div>

@@ -33,7 +33,7 @@ export default async function Nosotros() {
             {c.presentacion ?? "Somos una congregación que se reúne para adorar a Dios, estudiar su Palabra y cuidarse unos a otros. Aquí hay lugar para niños, jóvenes, adultos y familias completas.\n\nEste texto es un ejemplo. Un administrador puede escribir aquí la historia y la presentación reales de la congregación."}
           </p>
         </Revelar>
-        <Revelar retraso={0.1} className="relative aspect-[4/3] overflow-hidden rounded-panel"><Image src={FOTOS.valle.src} alt={FOTOS.valle.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" /></Revelar>
+        <Revelar retraso={0.1} className="relative aspect-[4/3] overflow-hidden rounded-panel"><Image src={FOTOS.congregacion.src} alt={FOTOS.congregacion.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" /></Revelar>
       </section>
       <section className="bg-niebla py-20 sm:py-28">
         <div className="contenedor grid gap-12 md:grid-cols-3 md:gap-10">

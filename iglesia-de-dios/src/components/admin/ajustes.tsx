@@ -2,8 +2,9 @@
 
 import { useState, type ReactNode } from "react";
 import { CampoArchivo } from "@/components/admin/campo-archivo";
+import { Boton } from "@/components/ui/boton";
 import { BotonConfirmar } from "@/components/ui/confirmar";
-import { Campo, Casilla, Enviar, Formulario } from "@/components/ui/formulario";
+import { Campo, Casilla, Formulario, Mensaje, useFormulario } from "@/components/ui/formulario";
 import { borrarEjemplos, guardarAjustes } from "@/lib/acciones/admin";
 import type { Configuracion } from "@/lib/tipos";
 
@@ -11,12 +12,23 @@ function Bloque({ titulo, children }: { titulo: string; children: ReactNode }) {
   return <section className="grid gap-6 border-t border-linea py-10 lg:grid-cols-[14rem_1fr] lg:gap-12"><h2 className="text-2xl text-marino">{titulo}</h2><div className="grid max-w-2xl gap-5 sm:grid-cols-2 [&>.ancho]:sm:col-span-2">{children}</div></section>;
 }
 
+/** Barra que acompaña al formulario para que guardar y su confirmación estén siempre a la vista. */
+function BarraGuardar({ subiendo }: { subiendo: boolean }) {
+  const { estado, pendiente } = useFormulario();
+  return (
+    <div className="sticky bottom-20 z-10 flex flex-wrap items-center gap-3 rounded-panel border border-linea bg-white/92 p-3 shadow-alto backdrop-blur lg:bottom-4">
+      <Boton type="submit" variante="oro" disabled={pendiente || subiendo}>{subiendo ? "Espera a que suba la foto" : pendiente ? "Guardando…" : "Guardar ajustes"}</Boton>
+      {estado?.mensaje && !pendiente ? <Mensaje ok={estado.ok}>{estado.mensaje}</Mensaje> : <p className="px-2 text-sm text-tenue">Los cambios se publican al guardar.</p>}
+    </div>
+  );
+}
+
 export function Ajustes({ c }: { c: Configuracion }) {
   const [subiendo, setSubiendo] = useState(false);
   const t = (k: keyof Configuracion) => (c[k] as string | null) ?? "";
   return (
     <>
-      <Formulario accion={guardarAjustes} className="">
+      <Formulario accion={guardarAjustes} className="" sinMensaje>
         <Bloque titulo="Congregación">
           <Campo className="ancho" etiqueta="Nombre" nombre="nombre_congregacion" defaultValue={t("nombre_congregacion")} opcional />
           <Campo como="textarea" className="ancho" etiqueta="Presentación" nombre="presentacion" rows={5} defaultValue={t("presentacion")} opcional ayuda="Aparece en el inicio y en La iglesia." />
@@ -48,7 +60,7 @@ export function Ajustes({ c }: { c: Configuracion }) {
         <Bloque titulo="Registros">
           <div className="ancho"><Casilla nombre="aprobar_registros" defaultChecked={c.aprobar_registros} etiqueta="Aprobar cada cuenta nueva" ayuda="Recomendado. Si lo desactivas, cualquiera que confirme su correo entra al portal." /></div>
         </Bloque>
-        <div className="sticky bottom-20 z-10 mb-4 lg:bottom-4"><Enviar variante="oro" enviando={subiendo ? "Subiendo…" : "Guardando…"} className="shadow-alto">Guardar ajustes</Enviar></div>
+        <BarraGuardar subiendo={subiendo} />
       </Formulario>
       <section className="mt-10 grid gap-6 border-t border-linea py-10 lg:grid-cols-[14rem_1fr] lg:gap-12">
         <h2 className="text-2xl text-marino">Contenido de ejemplo</h2>

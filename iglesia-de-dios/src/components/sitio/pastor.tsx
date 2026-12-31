@@ -11,7 +11,7 @@ Nuestro deseo es sencillo: conocer más a Cristo y crecer juntos en Él. En este
 export function Pastor({ c }: { c: Configuracion }) {
   return (
     <div className="grid items-center gap-10 md:grid-cols-[minmax(0,22rem)_1fr] lg:gap-20">
-      <div className="relative mx-auto w-full max-w-xs md:max-w-none">
+      <div className="relative mx-auto w-full max-w-[13rem] md:max-w-none">
         <div aria-hidden className="absolute -inset-3 rounded-[50%] border border-oro/60" />
         <div className="relative aspect-[4/5] overflow-hidden rounded-[50%] bg-cielo">
           {c.pastor_foto ? (

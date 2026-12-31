@@ -61,7 +61,7 @@ export function Encabezado({ enVivo }: { enVivo: boolean }) {
               <span aria-hidden className="size-2.5 rounded-full bg-[#e5484d] animate-[pulso_1.6s_ease-in-out_infinite]" /> En vivo
             </Link>
           )}
-          <EnlaceBoton href="/mi-iglesia" variante={claro ? "marino" : "cristal"} tamano="s" className="hidden sm:inline-flex">
+          <EnlaceBoton href="/mi-iglesia" variante={claro ? "marino" : "cristal"} tamano="s" className="max-sm:hidden">
             <UserRound className="size-4" aria-hidden /> Mi Iglesia
           </EnlaceBoton>
           <button type="button" onClick={() => menu.current?.showModal()} aria-label="Abrir menú" className="-mr-2 grid size-12 place-items-center rounded-full lg:hidden">

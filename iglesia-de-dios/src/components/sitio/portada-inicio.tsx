@@ -28,7 +28,7 @@ export function PortadaInicio({ proximo, enVivo }: { proximo: { id: string; titu
       </m.div>
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(7_23_40/0.72)_0%,rgb(7_23_40/0.28)_38%,rgb(7_23_40/0.55)_72%,#071728_100%),linear-gradient(90deg,rgb(7_23_40/0.78)_0%,rgb(7_23_40/0.3)_55%,transparent_100%)]" />
 
-      <m.div style={{ y: globo }} className="pointer-events-none absolute -right-[38%] top-[9%] -z-10 w-[118%] sm:-right-[22%] sm:w-[86%] lg:-right-[9%] lg:top-[7%] lg:w-[60%]">
+      <m.div style={{ y: globo }} className="pointer-events-none absolute max-lg:[mask-image:linear-gradient(#000_42%,transparent_78%)] -right-[42%] top-[4%] -z-10 w-[118%] sm:-right-[22%] sm:w-[86%] lg:-right-[9%] lg:top-[7%] lg:w-[60%]">
         <div className="absolute inset-[8%] rounded-full bg-[radial-gradient(closest-side,rgb(240_217_164/0.34),transparent)]" />
         <Globo className="entra-suave relative aspect-[5/4] w-full" />
       </m.div>

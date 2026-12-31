@@ -73,10 +73,10 @@ export function Pie({ c, anio }: { c: Configuracion; anio: string }) {
           <Contacto c={c} />
         </div>
       </div>
-      <div className="contenedor flex flex-wrap items-center justify-between gap-4 border-t border-white/10 py-6 text-sm">
-        <p>© {anio} {c.nombre_congregacion ?? "Iglesia de Dios (7° día)"}</p>
+      <div className="contenedor"><div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 py-6 text-sm">
+        <p>© {anio} {c.nombre_congregacion ?? "Iglesia de Dios (7° día)"}<span className="block opacity-70">Las fotografías del sitio son ilustrativas.</span></p>
         <Septimo className="text-white" />
-      </div>
+      </div></div>
     </footer>
   );
 }

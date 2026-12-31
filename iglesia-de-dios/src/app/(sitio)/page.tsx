@@ -47,7 +47,7 @@ export default async function Inicio() {
 
       <section className="overflow-hidden bg-niebla py-24 sm:py-32">
         <div className="contenedor grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
-          <div className="relative mb-6 lg:col-span-7 lg:mb-0">
+          <div className="relative mb-14 lg:col-span-7 lg:mb-0">
             <Paralaje recorrido={24} className="w-[86%]"><div className="relative aspect-[4/3] overflow-hidden rounded-panel"><Image src={FOTOS.adoracion.src} alt={FOTOS.adoracion.alt} fill sizes="(min-width: 1024px) 50vw, 86vw" className="object-cover" /></div></Paralaje>
             <Paralaje recorrido={64} className="absolute -bottom-10 right-0 w-[42%]"><div className="relative aspect-[3/4] overflow-hidden rounded-panel border-8 border-niebla"><Image src={FOTOS.biblia.src} alt={FOTOS.biblia.alt} fill sizes="(min-width: 1024px) 25vw, 42vw" className="object-cover" /></div></Paralaje>
           </div>

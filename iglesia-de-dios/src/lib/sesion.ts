@@ -1,4 +1,5 @@
 import "server-only";
+import { io } from "next/cache";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { SUPABASE_LISTO } from "@/lib/entorno";
@@ -7,7 +8,10 @@ import type { Perfil, Rol } from "@/lib/tipos";
 
 /** Perfil de quien visita, o null. Se consulta una sola vez por petición. */
 export const obtenerPerfil = cache(async (): Promise<Perfil | null> => {
-  if (!SUPABASE_LISTO) return null;
+  if (!SUPABASE_LISTO) {
+    await io(); // sin base conectada también se decide por petición, no al compilar
+    return null;
+  }
   const supabase = await crearCliente();
   const { data: sesion } = await supabase.auth.getClaims();
   const id = sesion?.claims?.sub;
@@ -23,7 +27,6 @@ export const obtenerPerfil = cache(async (): Promise<Perfil | null> => {
 
 /** Exige sesión iniciada con cuenta activa. */
 export async function exigirMiembro(): Promise<Perfil> {
-  if (!SUPABASE_LISTO) redirect("/acceso");
   const perfil = await obtenerPerfil();
   if (!perfil) redirect("/acceso");
   if (perfil.estado !== "activo") redirect("/cuenta-en-revision");

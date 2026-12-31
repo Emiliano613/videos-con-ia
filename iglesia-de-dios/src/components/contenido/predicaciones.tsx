@@ -43,7 +43,7 @@ export function ArchivoPredicaciones({ lista, base }: { lista: Predicacion[]; ba
         {series.length > 0 && (
           <label>
             <span className="sr-only">Serie</span>
-            <select value={serie} onChange={(e) => setSerie(e.target.value)} className="min-h-12 w-full rounded-full border border-[#aebccb] bg-white px-5 text-base">
+            <select value={serie} onChange={(e) => setSerie(e.target.value)} className="min-h-12 w-full rounded-full border border-[#aebccb] pl-5 pr-10 text-base">
               <option value="">Todas las series</option>
               {series.map((s) => <option key={s}>{s}</option>)}
             </select>

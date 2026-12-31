@@ -54,6 +54,9 @@ export function Calendario({ eventos, hoy }: { eventos: Evento[]; hoy: string })
     const d = new Date(Date.UTC(v.anio, v.mes + n, 1));
     return { anio: d.getUTCFullYear(), mes: d.getUTCMonth(), sentido: n };
   });
+  const irA = (clave: string) => { const [a, n] = clave.split("-").map(Number); setMes({ anio: a, mes: n - 1, sentido: 0 }); };
+  const proxima = eventos.filter((e) => (!filtro || e.tipo === filtro) && claveDia(e.fin ?? e.inicio) >= hoy).sort((a, b) => a.inicio.localeCompare(b.inicio))[0];
+  const mismoDia = detalle ? (porDia.get(claveDia(detalle.inicio)) ?? []).filter((e) => e.id !== detalle.id) : [];
   const abrir = (e: Evento) => { setDetalle(e); setAbierto(true); };
   const nombreMes = mesAnio(mes.anio, mes.mes);
 
@@ -65,7 +68,7 @@ export function Calendario({ eventos, hoy }: { eventos: Evento[]; hoy: string })
           <button type="button" onClick={() => mover(-1)} aria-label="Mes anterior" className="ml-2 grid size-11 place-items-center rounded-full text-marino transition-colors hover:bg-cielo"><ChevronLeft aria-hidden /></button>
           <button type="button" onClick={() => mover(1)} aria-label="Mes siguiente" className="grid size-11 place-items-center rounded-full text-marino transition-colors hover:bg-cielo"><ChevronRight aria-hidden /></button>
           {!hoy.startsWith(prefijo) && (
-            <Boton variante="suave" tamano="s" onClick={() => { const [a, n] = hoy.split("-").map(Number); setMes({ anio: a, mes: n - 1, sentido: 0 }); }}>Hoy</Boton>
+            <Boton variante="suave" tamano="s" onClick={() => irA(hoy)}>Hoy</Boton>
           )}
         </div>
       </div>
@@ -128,7 +131,14 @@ export function Calendario({ eventos, hoy }: { eventos: Evento[]; hoy: string })
 
         <section aria-label={`Agenda de ${nombreMes}`}>
           <h3 className="text-xl text-marino">Agenda del mes</h3>
-          {delMes.length === 0 && <p className="mt-3 text-tenue">{filtro ? `No hay actividades de tipo “${TIPOS_EVENTO[filtro]}” este mes.` : "Todavía no hay actividades este mes."}</p>}
+          {delMes.length === 0 && <p className="mt-3 text-tenue">{filtro ? `No hay actividades de tipo “${TIPOS_EVENTO[filtro]}” este mes.` : "No hay actividades este mes."}</p>}
+          {delMes.length === 0 && proxima && (
+            <button type="button" onClick={() => { irA(claveDia(proxima.inicio)); abrir(proxima); }} className="mt-5 block w-full rounded-panel bg-cielo p-5 text-left transition-colors hover:bg-linea">
+              <span className="block text-sm text-tenue">La próxima</span>
+              <span className="mt-1 block font-titulo text-xl leading-snug text-marino">{proxima.titulo}</span>
+              <span className="mt-1 block text-sm text-tenue first-letter:uppercase">{fechaLarga(proxima.inicio)}</span>
+            </button>
+          )}
           <ul className="mt-2 divide-y divide-linea">
             {delMes.map((e) => (
               <li key={e.id}>
@@ -159,6 +169,12 @@ export function Calendario({ eventos, hoy }: { eventos: Evento[]; hoy: string })
               <div className="flex gap-3"><dt><MapPin className="mt-1 size-5 text-oro-hondo" aria-hidden /><span className="sr-only">Dónde</span></dt><dd>{detalle.lugar ?? <span className="text-tenue">Lugar por confirmar</span>}</dd></div>
             </dl>
             {detalle.descripcion && <p className="mt-5 whitespace-pre-line">{detalle.descripcion}</p>}
+            {mismoDia.length > 0 && (
+              <div className="mt-6 border-t border-linea pt-4">
+                <h4 className="mb-1 font-sans font-bold text-marino">También ese día</h4>
+                <ul>{mismoDia.map((e) => <li key={e.id}><button type="button" onClick={() => setDetalle(e)} className="min-h-11 text-left text-marino underline decoration-oro underline-offset-4 hover:decoration-marino">{e.titulo}, {horario(e)}</button></li>)}</ul>
+              </div>
+            )}
             <div className="mt-7 flex flex-wrap gap-3">
               <Boton onClick={() => descargarIcs(detalle)}><CalendarPlus className="size-5" aria-hidden /> Guardar en mi calendario</Boton>
               {detalle.enlace && <a href={detalle.enlace} target="_blank" rel="noopener noreferrer" className={claseBoton({ variante: "linea" })}>Abrir enlace <ExternalLink className="size-4" aria-hidden /></a>}

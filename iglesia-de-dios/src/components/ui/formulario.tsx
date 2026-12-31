@@ -1,6 +1,7 @@
 "use client";
 
 import { CircleAlert, CircleCheck } from "lucide-react";
+import { unstable_rethrow } from "next/navigation";
 import { createContext, startTransition, use, useActionState, useEffect, useId, useRef, type ComponentProps, type ReactNode } from "react";
 import { Boton, type EstiloBoton } from "@/components/ui/boton";
 import type { Resultado } from "@/lib/tipos";
@@ -16,14 +17,23 @@ interface PropsFormulario {
   alExito?: (r: Resultado, form: HTMLFormElement) => void;
   /** Oculta el mensaje general de éxito cuando la pantalla ya muestra el suyo. */
   sinExito?: boolean;
+  /** No muestra ningún mensaje general: la pantalla lo coloca con useFormulario. */
+  sinMensaje?: boolean;
 }
 
 /**
  * Formulario conectado a una acción del servidor. Conserva lo escrito si hay
  * errores (React vacía el formulario por defecto) y lleva el foco al primero.
  */
-export function Formulario({ accion, children, className = "space-y-5", alExito, sinExito }: PropsFormulario) {
-  const [estado, enviar, pendiente] = useActionState(accion, null);
+export function Formulario({ accion, children, className = "space-y-5", alExito, sinExito, sinMensaje }: PropsFormulario) {
+  const [estado, enviar, pendiente] = useActionState(async (previo: Resultado | null, datos: FormData): Promise<Resultado> => {
+    try {
+      return await accion(previo, datos);
+    } catch (e) {
+      unstable_rethrow(e); // redirecciones de Next
+      return { ok: false, mensaje: "Sin conexión con el servidor. Lo que escribiste sigue aquí: vuelve a intentarlo." };
+    }
+  }, null);
   const ref = useRef<HTMLFormElement>(null);
   const atendido = useRef<Resultado | null>(null);
 
@@ -48,7 +58,7 @@ export function Formulario({ accion, children, className = "space-y-5", alExito,
         }}
       >
         {children}
-        {estado?.mensaje && !(estado.ok && sinExito) && <Mensaje ok={estado.ok}>{estado.mensaje}</Mensaje>}
+        {!sinMensaje && estado?.mensaje && !(estado.ok && sinExito) && <Mensaje ok={estado.ok}>{estado.mensaje}</Mensaje>}
       </form>
     </Contexto>
   );
@@ -87,7 +97,7 @@ export function Campo({ etiqueta, nombre, ayuda, opcional, className = "", ...co
         {etiqueta} {opcional && <span className="font-normal text-tenue">(opcional)</span>}
       </label>
       {como === "textarea" ? <textarea {...(resto as ComponentProps<"textarea">)} {...comunes} />
-        : como === "select" ? <select {...(resto as ComponentProps<"select">)} {...comunes} />
+        : como === "select" ? <select {...(resto as ComponentProps<"select">)} {...comunes} className={CONTROL.replace("bg-white px-4", "pl-4 pr-10")} />
         : <input {...(resto as ComponentProps<"input">)} {...comunes} />}
       {error && <p id={`${id}-e`} className="mt-1.5 text-sm text-alerta">{error}</p>}
       {ayuda && <p id={`${id}-a`} className="mt-1.5 text-sm text-tenue">{ayuda}</p>}
