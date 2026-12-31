@@ -26,7 +26,7 @@ async function Contenido({ children }: { children: React.ReactNode }) {
   const opciones = TODAS.filter((o) => o.roles.includes(p.rol)).map(({ href, texto, icono }): Opcion => ({ href, texto, icono }));
   return (
     <Armazon
-      titulo="Administración" opciones={opciones} abajo={opciones.slice(0, 5)}
+      titulo="Administración" opciones={opciones} abajo={opciones.slice(0, 5).map((o) => (o.icono === "predicaciones" ? { ...o, texto: "Mensajes" } : o))}
       extra={<><Link href="/mi-iglesia" className="flex min-h-11 items-center font-bold text-oro underline-offset-4 hover:underline">Volver a Mi Iglesia</Link><BotonSalir variante="cristal" /></>}
     >
       {children}

@@ -33,7 +33,7 @@ export function Biblioteca({ documentos, base, categorias = Object.keys(CATEGORI
 
   return (
     <div className="grid gap-8 lg:grid-cols-[15rem_1fr] lg:gap-14">
-      <div role="group" aria-label="Categorías" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-col lg:gap-0.5 lg:px-0">
+      <div role="group" aria-label="Categorías" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 lg:flex-col lg:flex-nowrap lg:gap-0.5">
         {[null, ...categorias].map((c) => {
           const n = buscados.filter((d) => !c || d.categoria === c).length;
           const Icono = c ? ICONOS[c] : null;

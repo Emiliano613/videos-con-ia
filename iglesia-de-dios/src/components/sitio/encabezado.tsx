@@ -38,9 +38,9 @@ export function Encabezado({ enVivo }: { enVivo: boolean }) {
       }`}
     >
       <div className="contenedor flex h-[4.75rem] items-center justify-between gap-6">
-        <Link href="/" aria-label="Iglesia de Dios (7° día), inicio" className="relative shrink-0">
+        <Link href="/" aria-label="Iglesia de Dios (7° día), inicio" className="relative flex min-h-11 shrink-0 items-center">
           <Logo tono="marino" prioridad className={`h-9 transition-opacity duration-500 sm:h-10 ${claro ? "" : "opacity-0"}`} />
-          {portada && <span aria-hidden className={`absolute inset-0 transition-opacity duration-500 ${claro ? "opacity-0" : ""}`}><Logo tono="blanco" prioridad className="h-9 sm:h-10" /></span>}
+          {portada && <span aria-hidden className={`absolute inset-0 flex items-center transition-opacity duration-500 ${claro ? "opacity-0" : ""}`}><Logo tono="blanco" prioridad className="h-9 sm:h-10" /></span>}
         </Link>
 
         <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">

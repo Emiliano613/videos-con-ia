@@ -31,7 +31,7 @@ export function Armazon({ opciones, abajo, titulo, extra, children }: {
         const Icono = ICONOS[o.icono];
         return (
           <li key={o.href}>
-            <Link href={o.href} aria-current={activo(o.href) ? "page" : undefined} className="flex min-h-12 items-center gap-3.5 rounded-campo px-4 text-white/80 transition-colors hover:bg-white/10 hover:text-white aria-[current=page]:bg-white/15 aria-[current=page]:font-bold aria-[current=page]:text-white">
+            <Link href={o.href} aria-current={activo(o.href) ? "page" : undefined} className="flex min-h-12 items-center gap-3.5 rounded-campo lg:[@media(max-height:52rem)]:min-h-10 px-4 text-white/80 transition-colors hover:bg-white/10 hover:text-white aria-[current=page]:bg-white/15 aria-[current=page]:font-bold aria-[current=page]:text-white">
               <Icono className={`size-5 ${activo(o.href) ? "text-oro" : ""}`} aria-hidden /> {o.texto}
             </Link>
           </li>
@@ -42,16 +42,16 @@ export function Armazon({ opciones, abajo, titulo, extra, children }: {
 
   return (
     <div className="flex min-h-dvh flex-1 bg-niebla">
-      <aside className="fondo-noche no-imprimir sticky top-0 hidden h-dvh w-72 shrink-0 flex-col overflow-y-auto px-4 py-7 text-white lg:flex">
+      <aside className="fondo-noche no-imprimir sticky top-0 hidden h-dvh w-72 shrink-0 flex-col overflow-y-auto px-4 py-7 text-white lg:flex lg:[@media(max-height:52rem)]:py-5">
         <Link href="/" aria-label="Ir al sitio público" className="px-4"><Logo tono="blanco" prioridad className="h-10" /></Link>
-        <p className="mt-8 px-4 font-titulo text-xl text-oro-claro">{titulo}</p>
+        <p className="mt-8 px-4 [@media(max-height:52rem)]:mt-5 font-titulo text-xl text-oro-claro">{titulo}</p>
         <nav aria-label={titulo} className="mt-3">{lista}</nav>
-        <div className="mt-auto space-y-3 px-4 pt-8">{extra}</div>
+        <div className="mt-auto space-y-3 px-4 pt-8 [@media(max-height:52rem)]:space-y-1 [@media(max-height:52rem)]:pt-3">{extra}</div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="fondo-noche no-imprimir sticky top-0 z-40 flex h-16 items-center justify-between px-5 text-white lg:hidden">
-          <Link href={raiz} className="flex items-center gap-3"><Emblema tono="blanco" className="h-7" /><span className="font-titulo text-xl">{titulo}</span></Link>
+          <Link href={raiz} className="flex min-h-12 items-center gap-3"><Emblema tono="blanco" className="h-7" /><span className="font-titulo text-xl">{titulo}</span></Link>
           <button type="button" onClick={() => menu.current?.showModal()} aria-label="Abrir menú" className="-mr-2 grid size-12 place-items-center rounded-full"><Menu className="size-6" aria-hidden /></button>
         </header>
         <main id="contenido" className="mx-auto w-full max-w-6xl flex-1 px-5 pb-32 pt-8 sm:px-8 lg:px-12 lg:pb-16 lg:pt-12">{children}</main>

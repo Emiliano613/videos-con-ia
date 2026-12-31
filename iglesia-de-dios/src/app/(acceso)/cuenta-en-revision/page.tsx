@@ -19,7 +19,7 @@ async function Estado() {
       <p className="mt-5 text-lg">
         {suspendida
           ? "Por ahora no puedes entrar a Mi Iglesia. Habla con los responsables de la congregación para resolverlo."
-          : "Tu correo está confirmado. Para cuidar la información de los hermanos, un administrador aprueba cada cuenta antes de abrir el portal."}
+          : "Tu cuenta ya está creada. Para cuidar la información de los hermanos, un administrador aprueba cada cuenta antes de abrir el portal."}
       </p>
       {!suspendida && <p className="mt-4 text-tenue">Mientras tanto puedes ver el calendario y las predicaciones públicas.</p>}
       <div className="mt-8 flex flex-wrap gap-3">

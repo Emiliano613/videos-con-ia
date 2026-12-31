@@ -43,7 +43,9 @@ Abre <http://localhost:3000>. Sin Supabase, el sitio público funciona con conte
    `--include-seed` carga el contenido de ejemplo. Quítalo para empezar en blanco.
 4. En **Authentication → URL Configuration**, pon la dirección pública en *Site URL* y agrega `https://tu-dominio/**` en *Redirect URLs*.
 5. En **Authentication → Email Templates**, pega `supabase/templates/confirmacion.html` en *Confirm signup* y `supabase/templates/recuperacion.html` en *Reset password*. Deja activada la confirmación por correo y pide contraseñas de al menos 8 caracteres.
-6. En **Authentication → SMTP Settings**, conecta un servicio de correo. El que trae Supabase es solo para pruebas y envía muy pocos mensajes.
+6. En **Authentication → SMTP Settings**, conecta un servicio de correo. El que trae Supabase solo escribe a los integrantes de tu organización de Supabase, y muy pocos mensajes por hora.
+
+   Mientras no tengas ese servicio, puedes apagar *Confirm email* en **Authentication → Sign In / Providers** para que la gente se registre solo con correo y contraseña. Conserva entonces la aprobación de cuentas en Ajustes, y vuelve a encenderlo antes de abrir el sitio al público.
 
 ### Primer administrador
 

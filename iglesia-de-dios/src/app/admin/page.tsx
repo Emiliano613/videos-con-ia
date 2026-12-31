@@ -39,7 +39,7 @@ export default async function Resumen() {
         {cifras.map(([t, n]) => <div key={t} className="flex flex-col-reverse"><dt className="text-tenue">{t}</dt><dd className="font-titulo text-5xl text-marino">{n}</dd></div>)}
       </dl>
       <h2 className="mb-5 text-2xl text-marino">Uso en los últimos 30 días</h2>
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid gap-5 xl:grid-cols-3">
         <BarrasDiarias titulo="Visitas a Mi Iglesia" unidad={["visita", "visitas"]} datos={serie("visitas")} />
         <BarrasDiarias titulo="Predicaciones reproducidas" unidad={["reproducción", "reproducciones"]} datos={serie("predicaciones")} />
         <BarrasDiarias titulo="Archivos descargados" unidad={["descarga", "descargas"]} datos={serie("descargas")} />

@@ -19,6 +19,11 @@ function mensajeAuth(codigo: string | undefined) {
     case "email_not_confirmed": return "Aún no confirmas tu correo. Busca el mensaje que te enviamos y abre el enlace.";
     case "over_email_send_rate_limit":
     case "over_request_rate_limit": return "Hubo demasiados intentos seguidos. Espera unos minutos y vuelve a probar.";
+    // No confirma que la cuenta exista: pertenecer a la congregación es un dato privado.
+    case "email_exists":
+    case "user_already_exists": return "No pudimos crear la cuenta con ese correo. Si ya tienes una, entra o recupera tu contraseña.";
+    case "email_address_invalid": return "Ese correo no parece válido. Revísalo.";
+    case "email_address_not_authorized": return "Todavía no podemos enviar correos a esa dirección. Avisa a los responsables del sitio.";
     case "weak_password": return "Esa contraseña es muy fácil de adivinar. Prueba con una más larga.";
     case "same_password": return "La contraseña nueva debe ser distinta de la anterior.";
     case "signup_disabled": return "Los registros están cerrados por ahora.";

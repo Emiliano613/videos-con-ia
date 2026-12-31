@@ -25,7 +25,7 @@ export function Telefono() {
             {[House, CalendarDays, BookOpenText, HandHeart].map((I, i) => <I key={i} className={`mx-auto size-5 ${i === 0 ? "text-marino" : ""}`} />)}
           </div>
         </div>
-        <div className="absolute -right-24 top-[16%] hidden rounded-campo border border-white/25 bg-marino px-4 shadow-alto py-3 text-white [transform:translateZ(70px)] sm:block"><p className="text-xs text-oro-claro">Petición de oración</p><p className="text-sm font-bold">Un líder está orando</p></div>
+        <div className="absolute -right-24 lg:-right-12 xl:-right-24 top-[16%] hidden rounded-campo border border-white/25 bg-marino px-4 shadow-alto py-3 text-white [transform:translateZ(70px)] sm:block"><p className="text-xs text-oro-claro">Petición de oración</p><p className="text-sm font-bold">Un líder está orando</p></div>
       </div>
     </Inclinar>
   );

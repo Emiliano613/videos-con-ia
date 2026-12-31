@@ -56,12 +56,14 @@ export function PortadaInicio({ proximo, enVivo }: { proximo: { id: string; titu
               <ArrowRight className="transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
           ) : proximo ? (
-            <Link href={`/eventos?evento=${proximo.id}`} className="group flex min-w-0 flex-1 flex-wrap items-center gap-x-6 gap-y-1">
-              <span className="text-oro-claro">Próxima actividad</span>
-              <span className="order-3 w-full min-w-0 text-lg font-bold sm:order-none sm:w-auto">{proximo.titulo}</span>
-              <span className="order-4 text-white/85 first-letter:uppercase sm:order-none">{proximo.cuando}</span>
-              <Ejemplo si={proximo.ejemplo} />
-              <ArrowRight className="ml-auto hidden transition-transform group-hover:translate-x-1 sm:block" aria-hidden />
+            <Link href={`/eventos?evento=${proximo.id}`} className="group flex min-w-0 flex-1 items-center gap-5">
+              <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-1 xl:gap-x-6">
+                <span className="text-oro-claro">Próxima actividad</span>
+              <Ejemplo si={proximo.ejemplo} className="lg:order-last" />
+                <span className="w-full min-w-0 text-lg font-bold lg:w-auto">{proximo.titulo}</span>
+                <span className="text-white/85 first-letter:uppercase">{proximo.cuando}</span>
+              </span>
+              <ArrowRight className="hidden shrink-0 transition-transform group-hover:translate-x-1 sm:block" aria-hidden />
             </Link>
           ) : (
             <Link href="/eventos" className="flex-1">Muy pronto publicaremos las próximas actividades.</Link>

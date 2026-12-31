@@ -49,11 +49,11 @@ export default async function PanelPersonal() {
         <p className="text-white/80">{saludo()}</p>
         <h1 className="titulo-l mt-1">{perfil.nombre.split(" ")[0]}</h1>
         {siguiente ? (
-          <Link href={`/mi-iglesia/calendario?evento=${siguiente.id}`} className="cristal group mt-8 flex flex-wrap items-center gap-x-6 gap-y-1 rounded-campo px-5 py-4">
+          <Link href={`/mi-iglesia/calendario?evento=${siguiente.id}`} className="cristal group mt-8 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-campo xl:gap-x-6 px-5 py-4">
             <span className="text-oro-claro">Próxima actividad</span>
-            <span className="text-lg font-bold">{siguiente.titulo}</span>
-            <span className="text-white/85">{fechaLarga(siguiente.inicio)}, {horario(siguiente)}</span>
-            <Ejemplo si={siguiente.es_ejemplo} />
+            <Ejemplo si={siguiente.es_ejemplo} className="xl:order-last" />
+            <span className="w-full text-lg font-bold xl:w-auto">{siguiente.titulo}</span>
+            <span className="text-white/85 first-letter:uppercase">{fechaLarga(siguiente.inicio)}, {horario(siguiente)}</span>
           </Link>
         ) : <p className="mt-6 text-white/80">No hay actividades programadas por ahora.</p>}
       </section>
@@ -70,7 +70,7 @@ export default async function PanelPersonal() {
         </ul>
       </nav>
 
-      <div className="grid gap-12 lg:grid-cols-[1.35fr_1fr]">
+      <div className="grid gap-12 xl:grid-cols-[1.35fr_1fr]">
         <section>
           <Titulo href="/mi-iglesia/avisos" enlace="Todos">Avisos</Titulo>
           {avisos.length ? <ul className="space-y-3">{avisos.map((a) => <Aviso key={a.id} a={a} resumen />)}</ul> : <p className="text-tenue">No hay avisos nuevos.</p>}
@@ -90,7 +90,7 @@ export default async function PanelPersonal() {
         </section>
       </div>
 
-      <div className="grid gap-12 lg:grid-cols-[1.35fr_1fr]">
+      <div className="grid gap-12 xl:grid-cols-[1.35fr_1fr]">
         <section>
           <Titulo href="/mi-iglesia/predicaciones" enlace="Archivo">Mensajes recientes</Titulo>
           {predicaciones.length ? <ul className="grid gap-6 text-marino sm:grid-cols-2">{predicaciones.slice(0, 2).map((p) => <li key={p.id}><TarjetaPredicacion p={p} base="/mi-iglesia/predicaciones" /></li>)}</ul> : <p className="text-tenue">Todavía no hay predicaciones.</p>}

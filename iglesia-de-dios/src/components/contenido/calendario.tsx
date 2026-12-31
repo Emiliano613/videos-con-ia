@@ -63,10 +63,10 @@ export function Calendario({ eventos, hoy }: { eventos: Evento[]; hoy: string })
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-2">
-          <h2 aria-live="polite" className="titulo-m min-w-[9ch] text-marino first-letter:uppercase">{nombreMes}</h2>
-          <button type="button" onClick={() => mover(-1)} aria-label="Mes anterior" className="ml-2 grid size-11 place-items-center rounded-full text-marino transition-colors hover:bg-cielo"><ChevronLeft aria-hidden /></button>
-          <button type="button" onClick={() => mover(1)} aria-label="Mes siguiente" className="grid size-11 place-items-center rounded-full text-marino transition-colors hover:bg-cielo"><ChevronRight aria-hidden /></button>
+        <div className="flex w-full items-center gap-1 sm:gap-2">
+          <h2 aria-live="polite" className="titulo-m min-w-0 max-sm:flex-1 sm:min-w-[9ch] text-marino first-letter:uppercase">{nombreMes}</h2>
+          <button type="button" onClick={() => mover(-1)} aria-label="Mes anterior" className="grid size-11 shrink-0 sm:ml-2 place-items-center rounded-full text-marino transition-colors hover:bg-cielo"><ChevronLeft aria-hidden /></button>
+          <button type="button" onClick={() => mover(1)} aria-label="Mes siguiente" className="grid size-11 shrink-0 place-items-center rounded-full text-marino transition-colors hover:bg-cielo"><ChevronRight aria-hidden /></button>
           {!hoy.startsWith(prefijo) && (
             <Boton variante="suave" tamano="s" onClick={() => irA(hoy)}>Hoy</Boton>
           )}
@@ -113,8 +113,8 @@ export function Calendario({ eventos, hoy }: { eventos: Evento[]; hoy: string })
                         <ul className="mt-1 hidden space-y-1 md:block">
                           {lista.slice(0, 2).map((e) => (
                             <li key={e.id}>
-                              <button type="button" onClick={() => abrir(e)} title={e.titulo} className="flex w-full items-center gap-1.5 rounded-md bg-marino px-2 py-1 text-left text-xs leading-snug text-white transition-colors hover:bg-acero">
-                                <IconoEvento tipo={e.tipo} className="size-3.5 shrink-0 text-oro" /><span className="truncate">{e.titulo}</span>
+                              <button type="button" onClick={() => abrir(e)} title={e.titulo} className="flex min-h-10 w-full items-center gap-1.5 rounded-md bg-marino px-1.5 py-1 text-left text-xs leading-tight text-white transition-colors hover:bg-acero">
+                                <IconoEvento tipo={e.tipo} className="hidden size-3.5 shrink-0 text-oro 2xl:block" /><span className="line-clamp-2 [overflow-wrap:anywhere]">{e.titulo}</span>
                               </button>
                             </li>
                           ))}
@@ -146,7 +146,7 @@ export function Calendario({ eventos, hoy }: { eventos: Evento[]; hoy: string })
                   <span className="w-10 shrink-0 text-center font-titulo text-3xl leading-none text-marino">{fechaDia(e.inicio)}</span>
                   <span className="min-w-0">
                     <span className="block font-bold leading-snug text-marino underline-offset-4 group-hover:underline">{e.titulo}</span>
-                    <span className="block text-sm text-tenue"><span className="capitalize">{fechaSemana(e.inicio)}</span>, {horario(e)}</span>
+                    <span className="block text-sm text-tenue"><span className="capitalize">{fechaSemana(e.inicio)}</span>, {horario(e).replace("Todo", "todo")}</span>
                   </span>
                 </button>
               </li>
