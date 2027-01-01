@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  BookOpenText, CalendarDays, FileText, HandHeart, House, LayoutDashboard, LibraryBig, Megaphone, Menu, MessageSquareQuote, Mic, Settings, UserRound, Users, X, type LucideIcon,
+  BookOpenText, CalendarDays, FileText, HandHeart, House, LayoutDashboard, LibraryBig, Megaphone, Menu, MessageSquareQuote, MessagesSquare, Mic, Settings, UserRound, Users, X, type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -10,7 +10,7 @@ import { Emblema, Logo } from "@/components/marca/logo";
 
 const ICONOS = {
   inicio: House, avisos: Megaphone, calendario: CalendarDays, biblioteca: BookOpenText, predicaciones: Mic, oracion: HandHeart,
-  testimonios: MessageSquareQuote, recursos: LibraryBig, perfil: UserRound, panel: LayoutDashboard, usuarios: Users, documentos: FileText, ajustes: Settings,
+  testimonios: MessageSquareQuote, recursos: LibraryBig, perfil: UserRound, panel: LayoutDashboard, usuarios: Users, documentos: FileText, ajustes: Settings, asistente: MessagesSquare,
 } satisfies Record<string, LucideIcon>;
 
 export interface Opcion { href: string; texto: string; icono: keyof typeof ICONOS }

@@ -139,6 +139,20 @@ export async function guardarAjustes(_: Resultado | null, form: FormData): Promi
   return { ok: true, mensaje: "Ajustes guardados. El sitio público ya los muestra." };
 }
 
+export async function guardarAsistente(_: Resultado | null, form: FormData): Promise<Resultado> {
+  const supabase = await conRol("admin");
+  if (!supabase) return SIN_PERMISO;
+  const v = z.object({
+    activo: casilla, notas: opcional(6000),
+    limite_diario: z.coerce.number("Escribe un número.").int("Escribe un número entero.").min(1, "Mínimo 1 pregunta.").max(200, "Máximo 200 preguntas."),
+  }).safeParse(Object.fromEntries(form));
+  if (!v.success) return erroresDe(v.error);
+  const { data, error } = await supabase.from("asistente_ajustes").update(v.data).eq("id", true).select("id");
+  if (error || !data?.length) return { ok: false, mensaje: "No se guardaron los cambios del asistente." };
+  refresh();
+  return { ok: true, mensaje: "Asistente actualizado." };
+}
+
 export async function borrarEjemplos(): Promise<Resultado> {
   const supabase = await conRol("admin");
   if (!supabase) return SIN_PERMISO;

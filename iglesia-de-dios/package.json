@@ -14,8 +14,10 @@
     "iconos": "node scripts/iconos.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.121.0",
+    "@vercel/oidc": "^6.0.10",
     "lucide-react": "^1.97.0",
     "motion": "^15.0.4",
     "next": "16.5.3",
