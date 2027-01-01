@@ -2,11 +2,9 @@ import { ArrowRight, BookOpenText, HandHeart, MessageSquareQuote, UserRound } fr
 import Link from "next/link";
 import { after } from "next/server";
 import { TarjetaPredicacion } from "@/components/contenido/predicaciones";
-import { EnlaceAsistente } from "@/components/portal/asistente";
 import { Aviso } from "@/components/portal/aviso";
 import { EstadoDePeticion } from "@/components/portal/estado-peticion";
 import { Ejemplo, Septimo } from "@/components/ui/piezas";
-import { ASISTENTE_LISTO } from "@/lib/asistente/servicio";
 import { anunciosVigentes, eventosMiembro, misPeticiones, predicacionesMiembro } from "@/lib/datos/miembro";
 import { fechaDia, fechaLarga, fechaMesCorto, horario } from "@/lib/fechas";
 import { exigirMiembro } from "@/lib/sesion";
@@ -70,7 +68,6 @@ export default async function PanelPersonal() {
             </li>
           ))}
         </ul>
-        {ASISTENTE_LISTO && <div className="mt-3 sm:mt-4"><EnlaceAsistente /></div>}
       </nav>
 
       <div className="grid gap-12 xl:grid-cols-[1.35fr_1fr]">

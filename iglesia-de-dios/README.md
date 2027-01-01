@@ -10,7 +10,6 @@ Next.js 16, React 19, TypeScript, Tailwind CSS 4, Motion y Supabase (cuentas, ba
 | Sitio público | `/`, `/nosotros`, `/eventos`, `/predicaciones`, `/biblioteca`, `/privacidad` | Todos |
 | Cuentas | `/registro`, `/acceso`, `/recuperar` | Todos |
 | Mi Iglesia | `/mi-iglesia` | Miembros con cuenta activa |
-| Asistente | `/mi-iglesia/asistente` | Miembros con cuenta activa, dentro de su límite diario |
 | Administración | `/admin` | Líderes de oración, editores y administradores, cada uno con sus secciones |
 
 ## Verlo en tu computadora
@@ -61,7 +60,7 @@ Los demás roles se asignan desde **Administración → Usuarios**.
 ## Publicar en Vercel
 
 1. Importa el repositorio y elige `iglesia-de-dios` como *Root Directory*.
-2. Agrega las cuatro primeras variables de `.env.example`. `NEXT_PUBLIC_SITIO_URL` es la dirección pública, sin diagonal final.
+2. Agrega las cuatro variables de `.env.example`. `NEXT_PUBLIC_SITIO_URL` es la dirección pública, sin diagonal final.
 3. Publica. Si cambias una variable, vuelve a publicar: se leen al compilar.
 
 ## Poner los datos reales
@@ -73,22 +72,6 @@ Todo se hace desde la administración, sin tocar código:
 - **Ajustes → Borrar contenido de ejemplo**: retira los ejemplos y conserva lo que hayas editado.
 
 Las fotografías están en `public/fotos`; son ilustrativas (origen en `CREDITOS.txt`). Para usar las tuyas, reemplaza cada archivo con el mismo nombre y ajusta su descripción en `src/lib/fotos.ts`. Quita entonces la nota «Las fotografías del sitio son ilustrativas» de `src/components/sitio/pie.tsx`.
-
-## Activar el asistente
-
-El chat usa Llama, un modelo abierto, ejecutado en [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/). El plan gratis da 10,000 unidades («neurons») al día, que alcanzan para unas 50 preguntas entre toda la congregación. Al agotarse, el asistente avisa y vuelve a responder al día siguiente; en el plan gratis no cobra.
-
-1. Crea una cuenta en [Cloudflare](https://dash.cloudflare.com/sign-up) y abre **Workers AI → Use REST API**.
-2. Elige **Create a Workers AI API Token**, crea la clave y cópiala. En la misma página está el **Account ID**.
-3. En Vercel, en **Settings → Environment Variables** del proyecto, agrega `CLOUDFLARE_ACCOUNT_ID` y `CLOUDFLARE_API_TOKEN`, y vuelve a publicar.
-
-Para usar otro modelo de Workers AI, define `ASISTENTE_MODELO` con su identificador.
-
-En **Administración → Ajustes → Asistente** puedes pausarlo, cambiar el límite diario por persona y escribir lo que debe saber de la congregación. Conoce además los datos de Ajustes, las próximas actividades, los avisos, las predicaciones y los títulos de la biblioteca. Sus reglas de conducta están en `src/lib/asistente/instrucciones.ts`.
-
-Si alguien escribe que está en peligro, la página muestra un aviso fijo con teléfonos de emergencia de México, sin depender del modelo (`hayPeligro`, en `src/lib/asistente/mensajes.ts`).
-
-No recibe el nombre de quien pregunta ni puede leer peticiones, testimonios o cuentas. Las conversaciones no se guardan.
 
 ## Roles y privacidad
 

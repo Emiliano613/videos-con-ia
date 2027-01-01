@@ -158,30 +158,6 @@ test("archivos: subir exige rol y leer exige poder ver la ficha", async () => {
   await servicio.storage.from("documentos").remove([ruta]);
 });
 
-test("asistente: solo cuentas activas, límite diario exacto y ajustes solo del administrador", async () => {
-  for (const c of [anonimo, u.nuevo.c, u.suspendida.c]) {
-    vacio(await c.from("asistente_ajustes").select("notas"));
-    rechazado(await c.rpc("asistente_apartar"));
-  }
-  for (const k of ["ana", "lider", "editor"]) vacio(await u[k].c.from("asistente_ajustes").update({ limite_diario: 200 }).eq("id", true).select());
-  const { data: antes } = await u.admin.c.from("asistente_ajustes").select("activo, limite_diario").single();
-  try {
-    assert.ifError((await u.admin.c.from("asistente_ajustes").update({ activo: true, limite_diario: 3 }).eq("id", true)).error);
-    // Cinco a la vez: solo pasan tres.
-    const r = (await Promise.all(Array.from({ length: 5 }, () => u.ana.c.rpc("asistente_apartar")))).map((x) => x.data);
-    assert.deepEqual(r.toSorted((a, b) => a - b), [-1, -1, 0, 1, 2]);
-    assert.equal((await u.beto.c.rpc("asistente_apartar")).data, 2, "el límite es por persona");
-    // Nadie puede leer ni reiniciar su contador.
-    rechazado(await u.ana.c.from("asistente_uso").select("*"));
-    rechazado(await u.ana.c.from("asistente_uso").delete().eq("usuario_id", u.ana.id));
-    // Al día siguiente vuelve a empezar.
-    assert.ifError((await servicio.from("asistente_uso").update({ dia: "2020-01-01" }).eq("usuario_id", u.ana.id)).error);
-    assert.equal((await u.ana.c.rpc("asistente_apartar")).data, 2);
-    await u.admin.c.from("asistente_ajustes").update({ activo: false }).eq("id", true);
-    assert.equal((await u.beto.c.rpc("asistente_apartar")).data, null, "en pausa no cuenta ni responde");
-  } finally { await servicio.from("asistente_ajustes").update(antes).eq("id", true); }
-});
-
 test("un administrador gestiona cuentas y cada persona puede borrar la suya", async () => {
   assert.ifError((await u.admin.c.rpc("admin_actualizar_usuario", { p_id: u.nuevo.id, p_rol: "miembro", p_estado: "activo" })).error);
   assert.ok((await u.nuevo.c.from("anuncios").select("id")).data);

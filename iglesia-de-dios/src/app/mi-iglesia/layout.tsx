@@ -10,7 +10,6 @@ export const metadata: Metadata = { title: { default: "Mi Iglesia", template: "%
 
 const OPCIONES: Opcion[] = [
   { href: "/mi-iglesia", texto: "Inicio", icono: "inicio" },
-  { href: "/mi-iglesia/asistente", texto: "Asistente", icono: "asistente" },
   { href: "/mi-iglesia/avisos", texto: "Avisos", icono: "avisos" },
   { href: "/mi-iglesia/calendario", texto: "Calendario", icono: "calendario" },
   { href: "/mi-iglesia/oracion", texto: "Oración", icono: "oracion" },
@@ -20,7 +19,7 @@ const OPCIONES: Opcion[] = [
   { href: "/mi-iglesia/recursos", texto: "Recursos cristianos", icono: "recursos" },
   { href: "/mi-iglesia/perfil", texto: "Mi perfil", icono: "perfil" },
 ];
-const ABAJO = [OPCIONES[0], OPCIONES[3], OPCIONES[4], OPCIONES[5], { ...OPCIONES[6], texto: "Mensajes" }];
+const ABAJO = [OPCIONES[0], OPCIONES[2], OPCIONES[3], OPCIONES[4], { ...OPCIONES[5], texto: "Mensajes" }];
 
 async function EnlaceAdmin() {
   const p = await obtenerPerfil();

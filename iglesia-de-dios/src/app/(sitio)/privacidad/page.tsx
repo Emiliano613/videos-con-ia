@@ -43,15 +43,6 @@ Puedes cambiar una petición de compartida a privada, o eliminarla, en cualquier
 
 Un testimonio se muestra a los miembros únicamente después de que un editor lo aprueba. Tú decides si aparece con tu nombre o como anónimo.
 
-## Asistente con inteligencia artificial
-
-Mi Iglesia puede ofrecer un asistente para resolver dudas. Usarlo es voluntario. Cuando le escribes, tu pregunta y los mensajes recientes de esa conversación pasan por Vercel, donde está publicado este sitio, y se envían a Cloudflare, que ejecuta el modelo de inteligencia artificial y los procesa para generar la respuesta según sus propias políticas.
-
-- No enviamos tu nombre, tu correo, tus peticiones ni tus testimonios.
-- Este sitio no guarda la conversación: desaparece al cerrar o recargar la página. Solo contamos cuántas preguntas hiciste en el día, para aplicar el límite de uso.
-- Evita escribir datos de salud, datos de otras personas u otra información privada.
-- Las respuestas son automáticas, pueden tener errores y no representan la postura oficial de la iglesia.
-
 ## Dónde se guarda la información
 
 Los datos y archivos se almacenan en Supabase, un proveedor de base de datos en la nube, con conexión cifrada y permisos por usuario. Los videos incrustados provienen de YouTube y Facebook: esas empresas reciben datos tuyos solo cuando presionas reproducir o abres una transmisión en vivo, y aplican sus propias políticas.

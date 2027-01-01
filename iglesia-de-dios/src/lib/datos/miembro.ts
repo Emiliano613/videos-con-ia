@@ -1,6 +1,6 @@
 import "server-only";
 import { crearCliente } from "@/lib/supabase/servidor";
-import type { AjustesAsistente, Anuncio, Documento, Evento, Peticion, Predicacion, Testimonio } from "@/lib/tipos";
+import type { Anuncio, Documento, Evento, Peticion, Predicacion, Testimonio } from "@/lib/tipos";
 
 /*
  * Lecturas con la sesión de cada persona. No se guardan en caché: la RLS decide
@@ -52,9 +52,4 @@ export async function misTestimonios(usuarioId: string) {
   const s = await crearCliente();
   return datos<Testimonio[]>("tus testimonios", await s.from("testimonios").select("id, titulo, contenido, autor_nombre, es_ejemplo, creado_en, estado")
     .eq("usuario_id", usuarioId).order("creado_en", { ascending: false }));
-}
-
-export async function ajustesAsistente() {
-  const s = await crearCliente();
-  return datos<AjustesAsistente>("el asistente", await s.from("asistente_ajustes").select("activo, limite_diario, notas").single());
 }

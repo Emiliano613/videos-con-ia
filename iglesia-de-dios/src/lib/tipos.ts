@@ -29,12 +29,6 @@ export interface Configuracion {
   aprobar_registros: boolean;
 }
 
-export interface AjustesAsistente {
-  activo: boolean;
-  limite_diario: number;
-  notas: string | null;
-}
-
 export interface Perfil {
   id: string;
   nombre: string;
