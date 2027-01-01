@@ -45,7 +45,7 @@ Un testimonio se muestra a los miembros únicamente después de que un editor lo
 
 ## Asistente con inteligencia artificial
 
-Mi Iglesia puede ofrecer un asistente para resolver dudas. Usarlo es voluntario. Cuando le escribes, tu pregunta y los mensajes recientes de esa conversación se envían a Vercel y al proveedor del modelo de inteligencia artificial, que los procesan para generar la respuesta y pueden conservarlos por un tiempo limitado, por lo general hasta 30 días, por seguridad y según sus propias políticas.
+Mi Iglesia puede ofrecer un asistente para resolver dudas. Usarlo es voluntario. Cuando le escribes, tu pregunta y los mensajes recientes de esa conversación pasan por Vercel, donde está publicado este sitio, y se envían a Cloudflare, que ejecuta el modelo de inteligencia artificial y los procesa para generar la respuesta según sus propias políticas.
 
 - No enviamos tu nombre, tu correo, tus peticiones ni tus testimonios.
 - Este sitio no guarda la conversación: desaparece al cerrar o recargar la página. Solo contamos cuántas preguntas hiciste en el día, para aplicar el límite de uso.

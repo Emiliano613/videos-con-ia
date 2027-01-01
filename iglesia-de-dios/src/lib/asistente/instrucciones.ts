@@ -60,14 +60,14 @@ export interface Informacion {
   config: Configuracion; notas: string | null; eventos: Evento[]; predicaciones: Predicacion[]; documentos: Documento[]; anuncios: Anuncio[]; ahora: Date;
 }
 
-/** Información publicada, en texto. La fecha va sin hora para que el texto sea igual todo el día y el servicio pueda reutilizarlo. */
+/** Información publicada, en texto. Recortada para que quepa con holgura en el contexto del modelo. */
 export function describirCongregacion({ config: c, notas, eventos, predicaciones, documentos, anuncios, ahora }: Informacion) {
   const datos: [string, string | null][] = [
     ["Nombre", c.nombre_congregacion], ["Dirección", c.direccion], ["Horarios", c.horarios], ["Teléfono", c.telefono], ["Correo", c.correo], ["Pastor", c.pastor_nombre],
   ];
   // Opcionales: solo se mencionan si existen.
   const extras: [string, string | null][] = [
-    ["Presentación", corto(c.presentacion, 1500)], ["Mapa", c.mapa_url], ["WhatsApp", c.whatsapp], ["Facebook", c.facebook_url], ["YouTube", c.youtube_url],
+    ["Presentación", corto(c.presentacion, 1000)], ["Mapa", c.mapa_url], ["WhatsApp", c.whatsapp], ["Facebook", c.facebook_url], ["YouTube", c.youtube_url],
     ["Instagram", c.instagram_url], ["Transmisión en vivo", c.transmision_url],
   ];
   const limite = ahora.toISOString();
@@ -75,13 +75,13 @@ export function describirCongregacion({ config: c, notas, eventos, predicaciones
     `Hoy es ${fechaLarga(limite)} de ${fechaMedia(limite).slice(-4)}.`,
     lista("Datos de la congregación", [...datos, ...extras.filter(([, v]) => v)].map(([k, v]) => `${k}: ${v?.trim().replace(/\n+/g, "; ") || "por confirmar"}`), ""),
     notas?.trim() ? `## Notas de la congregación para el asistente\n${notas.trim()}` : "",
-    lista("Próximas actividades", eventos.filter((e) => (e.fin ?? e.inicio) >= limite).slice(0, 15).map((e) =>
-      `${fechaLarga(e.inicio)}, ${horario(e)}: ${e.titulo} (${TIPOS_EVENTO[e.tipo]})${e.lugar ? `, en ${e.lugar}` : ""}${e.descripcion ? `. ${corto(e.descripcion, 240)}` : ""}${ejemplo(e.es_ejemplo)}`), "No hay actividades publicadas."),
-    lista("Avisos vigentes", anuncios.slice(0, 8).map((a) => `${a.titulo}: ${corto(a.contenido, 400)}${ejemplo(a.es_ejemplo)}`), "No hay avisos."),
-    lista("Predicaciones recientes", predicaciones.slice(0, 12).map((p) =>
+    lista("Próximas actividades", eventos.filter((e) => (e.fin ?? e.inicio) >= limite).slice(0, 10).map((e) =>
+      `${fechaLarga(e.inicio)}, ${horario(e)}: ${e.titulo} (${TIPOS_EVENTO[e.tipo]})${e.lugar ? `, en ${e.lugar}` : ""}${e.descripcion ? `. ${corto(e.descripcion, 160)}` : ""}${ejemplo(e.es_ejemplo)}`), "No hay actividades publicadas."),
+    lista("Avisos vigentes", anuncios.slice(0, 6).map((a) => `${a.titulo}: ${corto(a.contenido, 300)}${ejemplo(a.es_ejemplo)}`), "No hay avisos."),
+    lista("Predicaciones recientes", predicaciones.slice(0, 8).map((p) =>
       `${fechaMedia(p.fecha)}: ${p.titulo}${p.predicador ? `, por ${p.predicador}` : ""}${p.pasaje ? `, ${p.pasaje}` : ""}${ejemplo(p.es_ejemplo)}`), "No hay predicaciones publicadas."),
-    lista("Materiales de la biblioteca", documentos.slice(0, 60).map((d) =>
-      `${d.titulo} (grupo ${GRUPOS[d.grupo]}, ${CATEGORIAS[d.categoria]})${d.descripcion ? `. ${corto(d.descripcion, 140)}` : ""}${ejemplo(d.es_ejemplo)}`), "La biblioteca todavía no tiene materiales."),
+    lista("Materiales de la biblioteca", documentos.slice(0, 40).map((d) =>
+      `${d.titulo} (grupo ${GRUPOS[d.grupo]}, ${CATEGORIAS[d.categoria]})${d.descripcion ? `. ${corto(d.descripcion, 90)}` : ""}${ejemplo(d.es_ejemplo)}`), "La biblioteca todavía no tiene materiales."),
   ].filter(Boolean).join("\n\n");
   return `<congregacion>\n${texto.replace(/<\/?congregacion>/gi, "")}\n</congregacion>`;
 }

@@ -76,15 +76,17 @@ Las fotografías están en `public/fotos`; son ilustrativas (origen en `CREDITOS
 
 ## Activar el asistente
 
-El chat responde con un modelo de inteligencia artificial de pago a través de [Vercel AI Gateway](https://vercel.com/docs/ai-gateway). Mientras no se active, su sección lo avisa y no hay ningún gasto.
+El chat usa Llama, un modelo abierto, ejecutado en [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/). El plan gratis da 10,000 unidades («neurons») al día, que alcanzan para unas 50 preguntas entre toda la congregación. Al agotarse, el asistente avisa y vuelve a responder al día siguiente; en el plan gratis no cobra.
 
-1. En Vercel, abre **AI Gateway** y agrega una forma de pago o saldo.
-2. En la misma sección, pon un **presupuesto mensual** al proyecto. Al agotarse, el asistente deja de responder; el resto del sitio sigue igual.
-3. En el proyecto, agrega la variable `ASISTENTE_MODELO` con el identificador del catálogo de AI Gateway (`proveedor/modelo`) y vuelve a publicar. No hace falta ninguna clave: el sitio publicado en Vercel se identifica solo. Para usarlo en otro servidor o en tu computadora, define además `AI_GATEWAY_API_KEY`.
+1. Crea una cuenta en [Cloudflare](https://dash.cloudflare.com/sign-up) y abre **Workers AI → Use REST API**.
+2. Elige **Create a Workers AI API Token**, crea la clave y cópiala. En la misma página está el **Account ID**.
+3. En Vercel, en **Settings → Environment Variables** del proyecto, agrega `CLOUDFLARE_ACCOUNT_ID` y `CLOUDFLARE_API_TOKEN`, y vuelve a publicar.
 
-El modelo debe ser de Claude y aceptar razonamiento adaptable (`thinking: adaptive`).
+Para usar otro modelo de Workers AI, define `ASISTENTE_MODELO` con su identificador.
 
 En **Administración → Ajustes → Asistente** puedes pausarlo, cambiar el límite diario por persona y escribir lo que debe saber de la congregación. Conoce además los datos de Ajustes, las próximas actividades, los avisos, las predicaciones y los títulos de la biblioteca. Sus reglas de conducta están en `src/lib/asistente/instrucciones.ts`.
+
+Si alguien escribe que está en peligro, la página muestra un aviso fijo con teléfonos de emergencia de México, sin depender del modelo (`hayPeligro`, en `src/lib/asistente/mensajes.ts`).
 
 No recibe el nombre de quien pregunta ni puede leer peticiones, testimonios o cuentas. Las conversaciones no se guardan.
 

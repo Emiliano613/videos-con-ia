@@ -1,13 +1,13 @@
 "use client";
 
-import { ArrowUp, Check, Copy, MessagesSquare, RotateCcw, Square, SquarePen } from "lucide-react";
+import { ArrowUp, Check, Copy, HeartHandshake, MessagesSquare, RotateCcw, Square, SquarePen } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { TextoAsistente } from "@/components/portal/texto-asistente";
 import { Boton } from "@/components/ui/boton";
 import { Mensaje } from "@/components/ui/formulario";
 import { Septimo } from "@/components/ui/piezas";
-import { MAX_PREGUNTA, recientes, type MensajeChat } from "@/lib/asistente/mensajes";
+import { hayPeligro, MAX_PREGUNTA, recientes, type MensajeChat } from "@/lib/asistente/mensajes";
 
 const IDEAS = [
   "¿Qué dice la Biblia sobre el sábado?",
@@ -30,6 +30,18 @@ function Copiar({ texto }: { texto: string }) {
       onClick={async () => { try { await navigator.clipboard.writeText(texto); setListo(true); setTimeout(() => setListo(false), 2000); } catch { /* el navegador no lo permitió */ } }}>
       {listo ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}<span aria-live="polite">{listo ? "Copiado" : "Copiar"}</span>
     </button>
+  );
+}
+
+/** Aviso fijo, escrito por personas: no depende de la inteligencia artificial. */
+function Ayuda() {
+  const enlace = "inline-flex min-h-11 items-center rounded-full bg-marino px-5 font-bold text-white transition-colors hover:bg-acero";
+  return (
+    <li className="max-w-[46rem] rounded-panel border-2 border-oro bg-white px-5 py-5 sm:px-7">
+      <p className="flex items-start gap-3 font-bold text-marino"><HeartHandshake className="mt-0.5 size-6 shrink-0 text-oro-hondo" strokeWidth={1.5} aria-hidden /> Si tú o alguien está en peligro, no lo enfrentes a solas.</p>
+      <p className="mt-2">Llama ahora y acércate a una persona de confianza. La Línea de la Vida atiende gratis las 24 horas en México.</p>
+      <p className="mt-4 flex flex-wrap gap-3"><a href="tel:911" className={enlace}>Emergencias: 911</a><a href="tel:8009112000" className={enlace}>Línea de la Vida: 800 911 2000</a></p>
+    </li>
   );
 }
 
@@ -94,6 +106,7 @@ export function Asistente({ usuario }: { usuario: string }) {
   }
 
   const idxUltima = mensajes.findLastIndex((m) => m.autor === "yo");
+  const peligro = mensajes.findLastIndex((m) => m.autor === "yo" && hayPeligro(m.texto));
   const vacia = mensajes.length === 0;
   const sobra = borrador.length > MAX_PREGUNTA;
 
@@ -116,9 +129,12 @@ export function Asistente({ usuario }: { usuario: string }) {
           <ol role="log" aria-label="Conversación con el asistente" aria-busy={ocupado} className="flex-1 space-y-6 pb-6">
             {mensajes.map((m, i) => (
               m.autor === "yo" ? (
-                <li key={i} ref={i === idxUltima ? ultima : undefined} className="ml-auto w-fit max-w-[88%] scroll-mt-24 whitespace-pre-line break-words rounded-panel rounded-br-[0.25rem] bg-marino px-5 py-3 text-white sm:max-w-[75%] lg:scroll-mt-8">
+                <Fragment key={i}>
+                <li ref={i === idxUltima ? ultima : undefined} className="ml-auto w-fit max-w-[88%] scroll-mt-24 whitespace-pre-line break-words rounded-panel rounded-br-[0.25rem] bg-marino px-5 py-3 text-white sm:max-w-[75%] lg:scroll-mt-8">
                   <span className="sr-only">Tú: </span>{m.texto}
                 </li>
+                {i === peligro && <Ayuda />}
+                </Fragment>
               ) : (
                 <li key={i} className="max-w-[46rem] rounded-panel rounded-bl-[0.25rem] bg-white px-5 pb-2 pt-4 shadow-panel sm:px-7 sm:pt-6">
                   <span className="sr-only">Asistente: </span><TextoAsistente texto={m.texto} /><div className="mt-2"><Copiar texto={m.texto} /></div>

@@ -7,7 +7,8 @@ registerHooks({ resolve: (s, c, n) => (s.startsWith("@/") ? n(new URL(`../src/${
 const f = await import("../src/lib/fechas.ts");
 const { leerVideo } = await import("../src/lib/video.ts");
 const { crearIcs } = await import("../src/lib/ics.ts");
-const { esquemaConversacion, recientes, MAX_MENSAJES } = await import("../src/lib/asistente/mensajes.ts");
+const { esquemaConversacion, recientes, hayPeligro, MAX_MENSAJES } = await import("../src/lib/asistente/mensajes.ts");
+const { leerFlujo } = await import("../src/lib/asistente/flujo.ts");
 const { describirCongregacion } = await import("../src/lib/asistente/instrucciones.ts");
 const { rutaInterna } = await import("../src/lib/formularios.ts");
 
@@ -65,4 +66,21 @@ test("el asistente recibe lo publicado, marca lo que falta y no deja cerrar la e
   assert.match(t, /Vigilia \(Culto\), en Templo.*EJEMPLO/);
   assert.ok(!t.includes("Pasado"));
   assert.equal(t.match(/<\/congregacion>/g).length, 1);
+});
+
+test("el aviso de ayuda aparece ante señales de peligro y no en preguntas normales", () => {
+  for (const t of ["Ya no quiero vivir", "he pensado en el suicidio", "Quiero quitarme la vida", "me quiero morir", "mi esposo me golpea", "Mi tío abusó de mí", "a mi hija la tocaron, abuso sexual", "me hago daño"]) assert.ok(hayPeligro(t), t);
+  for (const t of ["¿Qué dice la Biblia sobre el sábado?", "Explícame el Salmo 23", "¿Quién mató a Goliat?", "¿Qué es la vida eterna?", "¿Cómo vivir en santidad?", "¿Por qué tuvo que morir Jesús?", "¿Quién toca el piano?"]) assert.ok(!hayPeligro(t), t);
+});
+test("lee la respuesta aunque llegue cortada en cualquier byte", async () => {
+  const sse = 'data: {"choices":[{"delta":{"role":"assistant","content":""}}]}\n\ndata: {"choices":[{"delta":{"content":"Jehová es "}}]}\n\ndata: {"choices":[{"delta":{"content":23}}]}\n\ndata: {"choices":[{"delta":{},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n';
+  const bytes = new TextEncoder().encode(sse);
+  for (const n of [1, 7, 64, bytes.length]) {
+    let texto = "", fin;
+    const cuerpo = new ReadableStream({ start(c) { for (let i = 0; i < bytes.length; i += n) c.enqueue(bytes.slice(i, i + n)); c.close(); } });
+    for await (const p of leerFlujo(cuerpo)) { texto += p.texto ?? ""; fin = p.fin ?? fin; }
+    assert.equal(texto, "Jehová es 23"); assert.equal(fin, "stop");
+  }
+  const roto = new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode('data: {"error":{"message":"x"}}\n\n')); c.close(); } });
+  await assert.rejects(async () => { await leerFlujo(roto).next(); });
 });

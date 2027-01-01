@@ -1,7 +1,7 @@
-import Anthropic from "@anthropic-ai/sdk";
+import { leerFlujo } from "@/lib/asistente/flujo";
 import { describirCongregacion, INSTRUCCIONES } from "@/lib/asistente/instrucciones";
 import { esquemaConversacion } from "@/lib/asistente/mensajes";
-import { ASISTENTE_LISTO, preguntar } from "@/lib/asistente/servicio";
+import { ASISTENTE_LISTO, ErrorServicio, preguntar, type Turno } from "@/lib/asistente/servicio";
 import { ajustesAsistente, anunciosVigentes, documentosMiembro, eventosMiembro, predicacionesMiembro } from "@/lib/datos/miembro";
 import { obtenerConfiguracion } from "@/lib/datos/publico";
 import { obtenerPerfil } from "@/lib/sesion";
@@ -40,13 +40,19 @@ export async function POST(request: Request) {
   ]);
   const congregacion = describirCongregacion({ config, notas: ajustes.notas, eventos, predicaciones, documentos, anuncios, ahora: new Date() });
 
-  let eventosModelo: Awaited<ReturnType<typeof preguntar>>;
+  const mensajes: Turno[] = [
+    { role: "system", content: `${INSTRUCCIONES}\n\n${congregacion}` },
+    ...v.data.mensajes.map((m): Turno => ({ role: m.autor === "yo" ? "user" : "assistant", content: m.texto })),
+  ];
+  const corte = new AbortController();
+  let respuesta: ReadableStream<Uint8Array>;
   try {
-    eventosModelo = await preguntar(INSTRUCCIONES, congregacion, v.data.mensajes.map((m) => ({ role: m.autor === "yo" ? "user" : "assistant", content: m.texto })), request.signal);
+    respuesta = await preguntar(mensajes, AbortSignal.any([request.signal, corte.signal]));
   } catch (e) {
     // Solo el tipo de error: nunca la pregunta.
-    console.error("asistente:", e instanceof Anthropic.APIError ? `${e.status ?? "sin conexión"} ${e.type ?? ""}` : (e as Error).name);
-    if (e instanceof Anthropic.RateLimitError) return falla(503, "Hay muchas personas preguntando a la vez. Espera un minuto y vuelve a intentarlo.");
+    console.error("asistente:", e instanceof ErrorServicio ? e.message : (e as Error).name);
+    if (e instanceof ErrorServicio && e.cuotaAgotada) return falla(503, "Por hoy se terminaron las preguntas disponibles para toda la congregación. Mañana el asistente vuelve a responder.");
+    if (e instanceof ErrorServicio && e.estado === 429) return falla(503, "Hay muchas personas preguntando a la vez. Espera un minuto y vuelve a intentarlo.");
     return falla(503, NO_DISPONIBLE);
   }
 
@@ -54,22 +60,21 @@ export async function POST(request: Request) {
   const cuerpo = new ReadableStream<Uint8Array>({
     async start(salida) {
       const escribir = (t: string) => salida.enqueue(codificador.encode(t));
-      let escrito = false, motivo: string | null = null;
+      let escrito = false, fin = "";
       try {
-        for await (const ev of eventosModelo) {
-          if (ev.type === "content_block_delta" && ev.delta.type === "text_delta") { escribir(ev.delta.text); escrito = true; }
-          else if (ev.type === "message_delta") motivo = ev.delta.stop_reason;
+        for await (const parte of leerFlujo(respuesta)) {
+          if (parte.texto) { escribir(parte.texto); escrito = true; }
+          if (parte.fin) fin = parte.fin;
         }
-        if (motivo === "refusal") escribir(`${escrito ? "\n\n" : ""}No puedo ayudarte con eso por aquí. Si es algo importante para ti, habla con el pastor o con alguien de confianza.`);
-        else if (motivo === "max_tokens") escribir(`${escrito ? "\n\n" : ""}La respuesta quedó muy larga y se cortó aquí. Pídeme que continúe o hazme una pregunta más concreta.`);
-        else if (!escrito) throw new Error("respuesta vacía");
+        if (!escrito) throw new Error("respuesta vacía");
+        if (fin === "length") escribir("\n\nLa respuesta quedó muy larga y se cortó aquí. Pídeme que continúe o hazme una pregunta más concreta.");
         salida.close();
       } catch (e) {
-        if (!request.signal.aborted) console.error("asistente, respuesta interrumpida:", (e as Error).name);
-        salida.error(e);
+        if (!request.signal.aborted && !corte.signal.aborted) console.error("asistente, respuesta interrumpida:", (e as Error).name);
+        try { salida.error(e); } catch { /* quien preguntaba ya se fue */ }
       }
     },
-    cancel() { eventosModelo.controller.abort(); },
+    cancel() { corte.abort(); },
   });
   return new Response(cuerpo, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store, no-transform", "X-Preguntas-Restantes": String(quedan) } });
 }

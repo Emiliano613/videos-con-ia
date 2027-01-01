@@ -71,7 +71,7 @@ export function Ajustes({ c, asistente, asistenteListo }: { c: Configuracion; as
         <Bloque titulo="Asistente">
           <p className="ancho text-tenue">{asistenteListo ? "El chat con inteligencia artificial está conectado. Estos cambios se guardan aparte." : "El chat todavía no está conectado al servicio de inteligencia artificial. Puedes dejar todo preparado desde ahora."}</p>
           <div className="ancho"><Casilla nombre="activo" defaultChecked={asistente.activo} etiqueta="Permitir que los miembros lo usen" ayuda="Desactívalo para ponerlo en pausa." /></div>
-          <Campo etiqueta="Preguntas por persona al día" nombre="limite_diario" type="number" inputMode="numeric" min={1} max={200} defaultValue={asistente.limite_diario} required ayuda="Ayuda a controlar el gasto." />
+          <Campo etiqueta="Preguntas por persona al día" nombre="limite_diario" type="number" inputMode="numeric" min={1} max={200} defaultValue={asistente.limite_diario} required ayuda="La cuota gratis del día se reparte entre toda la congregación." />
           <Campo como="textarea" className="ancho" etiqueta="Lo que debe saber de la iglesia" nombre="notas" rows={8} maxLength={6000} defaultValue={asistente.notas ?? ""} opcional ayuda="Por ejemplo: creencias de la congregación, ministerios, responsables de cada grupo o respuestas a preguntas frecuentes. Se lo dirá a cualquier miembro: no escribas nada privado." />
           <div className="ancho flex flex-wrap items-center gap-3"><Enviar enviando="Guardando…">Guardar asistente</Enviar><AvisoGuardado /></div>
         </Bloque>
