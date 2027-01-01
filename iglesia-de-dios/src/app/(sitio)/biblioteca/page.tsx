@@ -5,12 +5,12 @@ import { EnlaceBoton } from "@/components/ui/boton";
 import { obtenerDocumentos } from "@/lib/datos/publico";
 import { FOTOS } from "@/lib/fotos";
 
-export const metadata: Metadata = { title: "Biblioteca", description: "Estudios bíblicos, reflexiones, material para grupos y recursos descargables." };
+export const metadata: Metadata = { title: "Biblioteca", description: "Estudios, reflexiones y recursos para cada grupo de la iglesia: párvulos, adolescentes, jóvenes, varones, femenil y adultos mayores." };
 
 export default async function PaginaBiblioteca() {
   return (
     <>
-      <Cabecera titulo="Biblioteca" foto={FOTOS.biblia}>Estudios bíblicos, reflexiones, material para grupos y recursos para descargar.</Cabecera>
+      <Cabecera titulo="Biblioteca" foto={FOTOS.biblia}>Estudios, reflexiones y recursos para cada grupo de la iglesia. Elige el tuyo.</Cabecera>
       <div className="contenedor py-14 sm:py-20">
         <Biblioteca documentos={await obtenerDocumentos()} base="/biblioteca" />
         <aside className="mt-16 flex flex-wrap items-center justify-between gap-6 rounded-panel bg-niebla p-8">

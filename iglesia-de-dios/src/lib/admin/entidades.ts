@@ -1,4 +1,4 @@
-import { CATEGORIAS, TIPOS_EVENTO } from "@/lib/tipos";
+import { CATEGORIAS, GRUPOS, TIPOS_EVENTO } from "@/lib/tipos";
 
 /** Definición de los formularios de administración. La validación vive en lib/acciones/admin.ts. */
 export type NombreEntidad = "anuncios" | "eventos" | "predicaciones" | "documentos";
@@ -85,11 +85,12 @@ export const ENTIDADES: Record<NombreEntidad, Entidad> = {
     titulo: "Biblioteca",
     singular: "documento",
     nuevo: "Nuevo documento",
-    descripcion: "Estudios, reflexiones, archivos y enlaces.",
+    descripcion: "Estudios, reflexiones, archivos y enlaces, divididos por grupo.",
     vacio: "La biblioteca está vacía. Sube un PDF o escribe una reflexión.",
     campos: [
       { nombre: "titulo", etiqueta: "Título", tipo: "texto", requerido: true },
-      { nombre: "categoria", etiqueta: "Categoría", tipo: "seleccion", opciones: CATEGORIAS, requerido: true },
+      { nombre: "grupo", etiqueta: "Grupo", tipo: "seleccion", opciones: GRUPOS, requerido: true, medio: true, ayuda: "Elige General si es para toda la iglesia." },
+      { nombre: "categoria", etiqueta: "Tipo de material", tipo: "seleccion", opciones: CATEGORIAS, requerido: true, medio: true },
       { nombre: "descripcion", etiqueta: "Descripción breve", tipo: "area", filas: 2 },
       { nombre: "archivo", etiqueta: "Archivo", tipo: "archivo", acepta: ".pdf,.doc,.docx,.ppt,.pptx,.epub,.txt,.jpg,.jpeg,.png,.webp,.mp3", ayuda: "PDF, Word, PowerPoint, EPUB, imagen o MP3 de hasta 50 MB." },
       { nombre: "contenido", etiqueta: "Texto para leer en línea", tipo: "area", filas: 10, ayuda: "Usa ## al inicio de una línea para un subtítulo y - para una lista." },

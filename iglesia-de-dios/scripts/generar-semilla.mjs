@@ -21,8 +21,8 @@ ${filas(c.PREDICACIONES_EJEMPLO, (p) => [q(p.titulo), q(p.pasaje), q(p.serie), `
 insert into public.anuncios (titulo, importante, contenido, autor_id, es_ejemplo) values
 ${filas(c.ANUNCIOS_EJEMPLO, (a) => [q(a.titulo), q(a.importante), q(a.contenido), "null", "true"])};
 
-insert into public.documentos (titulo, categoria, publico, descripcion, contenido, enlace, autor_id, es_ejemplo) values
-${filas(c.DOCUMENTOS_EJEMPLO, (d) => [q(d.titulo), q(d.categoria), q(d.publico), q(d.descripcion), q(d.contenido), q(d.enlace), "null", "true"])};
+insert into public.documentos (titulo, categoria, grupo, publico, descripcion, contenido, enlace, autor_id, es_ejemplo) values
+${filas(c.DOCUMENTOS_EJEMPLO, (d) => [q(d.titulo), q(d.categoria), q(d.grupo ?? "general"), q(d.publico), q(d.descripcion), q(d.contenido), q(d.enlace), "null", "true"])};
 
 insert into public.testimonios (titulo, autor_nombre, contenido, estado, usuario_id, es_ejemplo) values
 ${filas(c.TESTIMONIOS_EJEMPLO, (t) => [q(t.titulo), q(t.autor_nombre), q(t.contenido), "'aprobado'", "null", "true"])};

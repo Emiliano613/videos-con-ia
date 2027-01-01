@@ -10,7 +10,7 @@
  *
  * Las citas bíblicas son de la Reina-Valera 1909 (dominio público) con ortografía actualizada.
  */
-import type { CategoriaDocumento, TipoEvento } from "./tipos.ts";
+import type { CategoriaDocumento, GrupoIglesia, TipoEvento } from "./tipos.ts";
 
 export interface EventoEjemplo {
   titulo: string;
@@ -48,7 +48,7 @@ export const ANUNCIOS_EJEMPLO = [
 ];
 
 export const DOCUMENTOS_EJEMPLO: {
-  titulo: string; categoria: CategoriaDocumento; publico: boolean; descripcion: string; contenido?: string; enlace?: string;
+  titulo: string; categoria: CategoriaDocumento; grupo?: GrupoIglesia; publico: boolean; descripcion: string; contenido?: string; enlace?: string;
 }[] = [
   {
     titulo: "Creciendo en Cristo: Efesios 4:1-16",
@@ -99,6 +99,7 @@ Hoy, antes de pedir algo, agradece por nombre a tres personas de tu congregació
   {
     titulo: "Orar unos por otros: guía para grupos",
     categoria: "grupo",
+    grupo: "jovenes",
     publico: false,
     descripcion: "Una reunión de cuarenta minutos sobre Santiago 5:16, lista para dirigir.",
     contenido: `Esta guía es para quien dirige un grupo pequeño. Está pensada para cuarenta minutos.
@@ -121,7 +122,7 @@ Lean Santiago 5:13-18. Después lean de nuevo el versículo 16: "Confesaos vuest
 En parejas, cada uno comparte una sola petición y el otro ora por ella en voz alta. Recuerden: lo que se comparte aquí se queda aquí.`,
   },
   { titulo: "La Biblia en línea (YouVersion)", categoria: "recurso", publico: true, descripcion: "Lee y escucha la Biblia en español en varias versiones. Sitio externo, sugerido como ejemplo.", enlace: "https://www.bible.com/es" },
-  { titulo: "BibleProject en español", categoria: "recurso", publico: true, descripcion: "Videos animados que explican libros y temas de la Biblia. Sitio externo, sugerido como ejemplo.", enlace: "https://bibleproject.com/espanol/" },
+  { titulo: "BibleProject en español", categoria: "recurso", grupo: "adolescentes", publico: true, descripcion: "Videos animados que explican libros y temas de la Biblia. Sitio externo, sugerido como ejemplo.", enlace: "https://bibleproject.com/espanol/" },
   { titulo: "Buscador de pasajes (Bible Gateway)", categoria: "recurso", publico: true, descripcion: "Busca palabras y compara versiones de un mismo pasaje. Sitio externo, sugerido como ejemplo.", enlace: "https://www.biblegateway.com/?language=es" },
 ];
 

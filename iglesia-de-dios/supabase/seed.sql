@@ -21,8 +21,8 @@ insert into public.anuncios (titulo, importante, contenido, autor_id, es_ejemplo
   ('Bienvenidos a Mi Iglesia', true, 'Este es un aviso de ejemplo. Aquí la congregación recibirá los comunicados de sus líderes: cambios de horario, necesidades y buenas noticias.', null, true),
   ('Completa tu perfil', false, 'Aviso de ejemplo. Agrega tu teléfono en la sección Perfil para que los administradores puedan contactarte.', null, true);
 
-insert into public.documentos (titulo, categoria, publico, descripcion, contenido, enlace, autor_id, es_ejemplo) values
-  ('Creciendo en Cristo: Efesios 4:1-16', 'estudio', true, 'Guía de estudio en cuatro partes con preguntas para responder a solas o en familia.', 'Lee Efesios 4:1-16 completo antes de empezar. Si estudias en familia, túrnense para leer en voz alta.
+insert into public.documentos (titulo, categoria, grupo, publico, descripcion, contenido, enlace, autor_id, es_ejemplo) values
+  ('Creciendo en Cristo: Efesios 4:1-16', 'estudio', 'general', true, 'Guía de estudio en cuatro partes con preguntas para responder a solas o en familia.', 'Lee Efesios 4:1-16 completo antes de empezar. Si estudias en familia, túrnense para leer en voz alta.
 
 ## Un llamado que se camina (versículos 1 al 3)
 
@@ -49,14 +49,14 @@ Los dones no son para distinguir a quien los recibe, sino "para edificación del
 
 - ¿Qué pasa cuando hay verdad sin amor? ¿Y amor sin verdad?
 - Termina orando por una persona concreta con la que necesitas crecer en unidad.', null, null, true),
-  ('Los hermanos juntos en uno', 'reflexion', true, 'Una lectura breve del Salmo 133 para comenzar el día.', '"¡Mirad cuán bueno y cuán delicioso es habitar los hermanos igualmente en uno!" (Salmo 133:1)
+  ('Los hermanos juntos en uno', 'reflexion', 'general', true, 'Una lectura breve del Salmo 133 para comenzar el día.', '"¡Mirad cuán bueno y cuán delicioso es habitar los hermanos igualmente en uno!" (Salmo 133:1)
 
 David no dice que la unidad sea solamente correcta. Dice que es buena y también deliciosa. Hay deberes que cumplimos por obligación, y hay cosas buenas que además se disfrutan. La comunión entre hermanos es de las segundas.
 
 El salmo la compara con el aceite que desciende y con el rocío del Hermón que baja sobre los montes de Sion. En las dos imágenes la bendición viene de arriba. Nadie produce rocío: amanece y ya está ahí.
 
 Hoy, antes de pedir algo, agradece por nombre a tres personas de tu congregación.', null, null, true),
-  ('Orar unos por otros: guía para grupos', 'grupo', false, 'Una reunión de cuarenta minutos sobre Santiago 5:16, lista para dirigir.', 'Esta guía es para quien dirige un grupo pequeño. Está pensada para cuarenta minutos.
+  ('Orar unos por otros: guía para grupos', 'grupo', 'jovenes', false, 'Una reunión de cuarenta minutos sobre Santiago 5:16, lista para dirigir.', 'Esta guía es para quien dirige un grupo pequeño. Está pensada para cuarenta minutos.
 
 ## Para empezar (5 minutos)
 
@@ -74,9 +74,9 @@ Lean Santiago 5:13-18. Después lean de nuevo el versículo 16: "Confesaos vuest
 ## Oración (10 minutos)
 
 En parejas, cada uno comparte una sola petición y el otro ora por ella en voz alta. Recuerden: lo que se comparte aquí se queda aquí.', null, null, true),
-  ('La Biblia en línea (YouVersion)', 'recurso', true, 'Lee y escucha la Biblia en español en varias versiones. Sitio externo, sugerido como ejemplo.', null, 'https://www.bible.com/es', null, true),
-  ('BibleProject en español', 'recurso', true, 'Videos animados que explican libros y temas de la Biblia. Sitio externo, sugerido como ejemplo.', null, 'https://bibleproject.com/espanol/', null, true),
-  ('Buscador de pasajes (Bible Gateway)', 'recurso', true, 'Busca palabras y compara versiones de un mismo pasaje. Sitio externo, sugerido como ejemplo.', null, 'https://www.biblegateway.com/?language=es', null, true);
+  ('La Biblia en línea (YouVersion)', 'recurso', 'general', true, 'Lee y escucha la Biblia en español en varias versiones. Sitio externo, sugerido como ejemplo.', null, 'https://www.bible.com/es', null, true),
+  ('BibleProject en español', 'recurso', 'adolescentes', true, 'Videos animados que explican libros y temas de la Biblia. Sitio externo, sugerido como ejemplo.', null, 'https://bibleproject.com/espanol/', null, true),
+  ('Buscador de pasajes (Bible Gateway)', 'recurso', 'general', true, 'Busca palabras y compara versiones de un mismo pasaje. Sitio externo, sugerido como ejemplo.', null, 'https://www.biblegateway.com/?language=es', null, true);
 
 insert into public.testimonios (titulo, autor_nombre, contenido, estado, usuario_id, es_ejemplo) values
   ('Así se verá un testimonio', 'Testimonio de ejemplo', 'Este texto es un ejemplo, no el testimonio de una persona real. Cuando un hermano envíe el suyo y un editor lo apruebe, aparecerá aquí para animar a la congregación.', 'aprobado', null, true);

@@ -2,6 +2,7 @@ export type Rol = "miembro" | "lider" | "editor" | "admin";
 export type EstadoCuenta = "pendiente" | "activo" | "suspendido";
 export type TipoEvento = "culto" | "reunion" | "campana" | "ayuno" | "conferencia" | "especial";
 export type CategoriaDocumento = "estudio" | "documento" | "reflexion" | "grupo" | "predicacion" | "recurso";
+export type GrupoIglesia = "general" | "parvulos" | "adolescentes" | "jovenes" | "varones" | "femenil" | "adultos_mayores";
 export type Visibilidad = "privada" | "lideres";
 export type EstadoPeticion = "recibida" | "en_oracion" | "respondida" | "cerrada";
 export type EstadoTestimonio = "pendiente" | "aprobado" | "rechazado";
@@ -85,6 +86,7 @@ export interface Documento {
   titulo: string;
   descripcion: string | null;
   categoria: CategoriaDocumento;
+  grupo: GrupoIglesia;
   contenido: string | null;
   enlace: string | null;
   archivo_ruta: string | null;
@@ -154,6 +156,17 @@ export const CATEGORIAS: Record<CategoriaDocumento, string> = {
   grupo: "Material para grupos",
   predicacion: "Predicaciones",
   recurso: "Recursos",
+};
+
+/** En el orden en que se muestran. */
+export const GRUPOS: Record<GrupoIglesia, string> = {
+  parvulos: "Párvulos",
+  adolescentes: "Adolescentes",
+  jovenes: "Jóvenes",
+  varones: "Varones",
+  femenil: "Femenil",
+  adultos_mayores: "Adultos mayores",
+  general: "General",
 };
 
 export const ESTADOS_PETICION: Record<EstadoPeticion, string> = {

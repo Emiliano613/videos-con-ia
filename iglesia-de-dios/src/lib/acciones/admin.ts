@@ -7,7 +7,7 @@ import { desdeCampoLocal } from "@/lib/fechas";
 import { casilla, enlaceOpcional, erroresDe, opcional, texto } from "@/lib/formularios";
 import { obtenerPerfil } from "@/lib/sesion";
 import { crearCliente } from "@/lib/supabase/servidor";
-import { CATEGORIAS, TIPOS_EVENTO, type Resultado, type Rol } from "@/lib/tipos";
+import { CATEGORIAS, GRUPOS, TIPOS_EVENTO, type Resultado, type Rol } from "@/lib/tipos";
 import { leerVideo } from "@/lib/video";
 
 /*
@@ -42,7 +42,7 @@ const ESQUEMAS = {
     archivo_ruta: ruta, publico: casilla, publicado: casilla,
   }),
   documentos: z.object({
-    titulo, categoria: z.enum(claves(CATEGORIAS), "Elige una categoría."), descripcion: opcional(2000), contenido: opcional(60000),
+    titulo, grupo: z.enum(claves(GRUPOS), "Elige un grupo."), categoria: z.enum(claves(CATEGORIAS), "Elige un tipo de material."), descripcion: opcional(2000), contenido: opcional(60000),
     enlace: enlaceOpcional, archivo_ruta: ruta, archivo_nombre: opcional(240),
     archivo_tamano: vacioANulo(z.coerce.number().int().nonnegative()), publico: casilla, publicado: casilla,
   }).refine((d) => d.contenido || d.enlace || d.archivo_ruta, { path: ["archivo"], message: "Agrega un archivo, un texto o un enlace." }),

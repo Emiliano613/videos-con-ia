@@ -88,7 +88,7 @@ export async function obtenerDocumentos(): Promise<Documento[]> {
   cacheTag("documentos");
   if (!SUPABASE_LISTO) {
     return DOCUMENTOS_EJEMPLO.filter((d) => d.publico).map((d, i) => ({
-      id: `ejemplo-${i}`, titulo: d.titulo, descripcion: d.descripcion, categoria: d.categoria, contenido: d.contenido ?? null,
+      id: `ejemplo-${i}`, titulo: d.titulo, descripcion: d.descripcion, categoria: d.categoria, grupo: d.grupo ?? "general", contenido: d.contenido ?? null,
       enlace: d.enlace ?? null, archivo_ruta: null, archivo_nombre: null, archivo_tamano: null, publico: true, publicado: true,
       es_ejemplo: true, creado_en: new Date().toISOString(),
     }));
