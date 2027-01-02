@@ -1,0 +1,1789 @@
+diff -ruN -x __pycache__ orig/shorts-de-bloques/blockyphone/characters.py skill/shorts-de-bloques/blockyphone/characters.py
+--- orig/shorts-de-bloques/blockyphone/characters.py	1980-01-01 00:00:00.000000000 +0000
++++ skill/shorts-de-bloques/blockyphone/characters.py	2027-01-02 16:07:59.516361527 +0000
+@@ -80,13 +80,20 @@
+     return dict(u=u, leg=2 * u, hw=1.25 * u, hh=1.2 * u, hd=1.2 * u, hr=0.22 * u, gap=0.03 * u)
+ 
+ 
++def body_root(p, D):
++    root = T(p['x'], p['lift'], p['z']) @ Ry(p['yaw'])
++    if p.get('lay'):                                  # on the back: head away from the way they face
++        root = root @ T(0, 0.52 * D['u'], 2.4 * D['u']) @ Rx(-math.pi / 2 * p['lay'])
++    return root
++
++
+ def build(look, p, expr='neutral', blink=0.0, gid='hero', look_dir=(0, 0), talk=0.0, hold=None):
+     """Objects for one character in pose p (see poses.pose()). hold: function(world_matrix) -> objs."""
+     L = look if isinstance(look, dict) else look_of(look)
+     D = dims(L)
+     u = D['u']
+     objs = []
+-    root = T(p['x'], p['lift'], p['z']) @ Ry(p['yaw'])
++    root = body_root(p, D)
+     hip = root @ T(0, D['leg'] + min(p['bob'], 0.0) * L.get('scale', 1.0), 0)     # bob only sinks: feet stay down
+     upper = hip @ Rx(p['pitch']) @ Rz(p['sway']) @ Ry(p['twist'])
+     cloth = 'matte'
+@@ -159,9 +166,42 @@
+             front += [(np.array([[-0.45 * u, u], [0.45 * u, u], [0.0, 0.55 * u]]), darker(L['shirt'], 0.75), True,
+                        'matte'),
+                       (ellipse_pts(0, 0.62 * u, 0.04 * u), (230, 230, 226), True, 'plastic')]
++    if L.get('tie'):
++        front += [(np.array([[-0.09 * u, 0.98 * u], [0.09 * u, 0.98 * u], [0.06 * u, 0.82 * u], [-0.06 * u, 0.82 * u]]), darker(L['tie'], 0.8), True, 'matte'),
++                  (np.array([[-0.06 * u, 0.82 * u], [0.06 * u, 0.82 * u], [0.13 * u, -0.45 * u], [0.0, -0.62 * u], [-0.13 * u, -0.45 * u]]),
++                   rgb(L['tie']), True, 'matte')]
++    if L.get('herida'):                      # the deadly wound: a glowing crack across the chest
++        cr = [(-.62, .62), (-.3, .28), (-.38, .1), (-.02, -.08), (-.1, -.3), (.3, -.6)]
++        for th, col in ((.2, (120, 10, 16)), (.1, (255, 70, 40))):
++            front.append((faces.thick([(a * u, b * u) for a, b in cr], th * u), col, True, 'glow'))
+     if L.get('print'):
+         front.append(({'text': L['print'], 'size': 0.32 * u, 'x': 0.0, 'y': 0.15 * u}, rgb(L.get('accent', '#ffffff')),
+                       True, 'matte'))
++    for k in range(int(L.get('chain') or 0)):       # loops of a heavy chain around the body ('1'..'3')
++        cy, tilt = (1.0, 0.45, 1.5)[k % 3] * u, (0.10, -0.12, 0.14)[k % 3]
++        cm = upper @ T(0, cy, 0) @ Rz(tilt)
++        for i in range(9):
++            if p.get('joinArms', 0.0) > 0.3 and k != 1 and abs(i - 4) > 2:
++                continue                          # praying arms cross here
++            big = i % 2 == 0
++            lw, lh = ((0.34, 0.24) if big else (0.2, 0.12))
++            for zz in (0.62, -0.62):
++                add(rbox(lw * u, lh * u, 0.1 * u, '#a4abb6' if big else '#5d646f', r=0.03 * u, seg=1),
++                    cm @ T((i - 4) * 0.236 * u, 0, zz * u), mat='metal', bias=-0.03)
++        for sx in (() if p.get('joinArms', 0.0) > 0.3 else (-1.0, 1.0)):
++            for i in range(5):
++                big = i % 2 == 0
++                add(rbox(0.1 * u, (0.24 if big else 0.12) * u, 0.26 * u, '#a4abb6' if big else '#5d646f', r=0.03 * u, seg=1),
++                    cm @ T(sx * u, 0, (i - 2) * 0.24 * u), mat='metal')
++    if L.get('orb'):                         # a power: a round light on the chest
++        for k, col in ((0.46, (255, 250, 235)), (0.36, rgb(L['orb']))):
++            front.append((faces.ellipse(0, 0.1 * u, k * u, k * u, 28), col, True, 'glow'))
++    if L.get('heart'):                       # a glowing heart on the chest (what God sees)
++        tt = np.linspace(0, 2 * np.pi, 40, endpoint=False)
++        hx = 16 * np.sin(tt) ** 3 / 17.0
++        hy = (13 * np.cos(tt) - 5 * np.cos(2 * tt) - 2 * np.cos(3 * tt) - np.cos(4 * tt) + 2) / 17.0
++        for k, col in ((0.66, (255, 214, 160)), (0.54, (255, 60, 96))):
++            front.append((np.stack([hx * k * u, hy * k * u + 0.1 * u], 1), col, True, 'glow'))
+     add(torso, upper @ T(0, u, 0), decals={'front': front}, ybands=tb or None)
+     # ---------------------------------------------------------------- head, face, hair, headwear
+     hw, hh, hd = D['hw'], D['hh'], D['hd']
+@@ -173,15 +213,20 @@
+     if L.get('mustache'):
+         fd.append((np.array([[-0.03, -0.03], [0.03, -0.03], [0.026, -0.042], [0.0, -0.036], [-0.026, -0.042]]) * k,
+                    rgb(L['mustache']), True, 'matte'))
++    ghost = float(L.get('ghost') or 0) > 0.5           # invisible: only the shirt and the cap are seen
++    n_g = len(objs)
+     add(head, hm, decals={'front': fd}, mat='skin')
+     _hair(add, L, hm, u, hw, hh, hd)
++    if ghost:
++        del objs[n_g:]
+     _headwear(add, L, hm, u, hw, hh, hd, acc)
++    n_g = len(objs)
+     # ---------------------------------------------------------------- arms
+     sk, sh_c = lin(L['skin']), lin(L['shirt'])
+     sl = L.get('sleeve', 0.9) * u
+     hold_m = None
+     for s, a, o in ((1, p['armL'], p['outL']), (-1, p['armR'], p['outR'])):
+-        am = upper @ T(s * 1.5 * u, 1.5 * u, 0) @ Rz(s * o) @ Rx(-a)
++        am = upper @ T(s * 1.5 * u, 1.5 * u, 0) @ Rz(s * o) @ Ry(-s * p.get('joinArms', 0.0)) @ Rx(-a)
+         arm = rbox(1 * u, 2 * u, 1 * u, L['shirt'], r=0.08 * u, seg=1)
+         bands = [(u - sl - 0.12 * u, u - sl, sh_c * 0.72), (-u - 0.01, u - sl - 0.12 * u, sk)]
+         if top == 'apron':
+@@ -194,8 +239,12 @@
+     for s, psi in ((1, p['legL']), (-1, p['legR'])):
+         lm = hip @ T(s * 0.5 * u, 0, 0) @ Rx(-psi)
+         leg = rbox(1 * u, 2 * u, 1 * u, L['pants'], r=0.07 * u, seg=1)
+-        add(leg, lm @ T(0, -u, 0), contact=0.35,
++        scr = [(faces.ellipse(0, 0.35 * u, 0.24 * u, 0.13 * u), (236, 176, 140), True, 'matte'),
++               (faces.ellipse(0.02 * u, 0.36 * u, 0.12 * u, 0.05 * u), (214, 92, 84), True, 'matte')] if s == 1 and L.get('scrape') else []
++        add(leg, lm @ T(0, -u, 0), contact=0.35, decals={'front': scr},
+             ybands=[(-u - 0.01, -u + 0.09 * u, sole), (-u + 0.09 * u, -u + 0.42 * u, shoe)])
++    if ghost:
++        del objs[n_g:]
+     # ---------------------------------------------------------------- back accessories
+     for slot, dy in (L.get('_bricks') or []):
+         sx, sy, sz, rot = brick_slot(slot, u)
+@@ -232,11 +281,11 @@
+         return
+     if st == 'swept':
+         add(rbox(hw + 0.1 * u, 0.34 * u, hd + 0.08 * u, hc, r=0.14 * u, seg=2), hm @ T(0, hh / 2 + 0.1 * u, -0.05 * u), bias=-0.02)
+-        add(rbox(hw + 0.02 * u, 0.3 * u, 0.5 * u, hc, r=0.13 * u, seg=2),
+-            hm @ T(0.04 * u, hh / 2 + 0.2 * u, hd / 2 - 0.18 * u) @ Rx(-0.42) @ Rz(-0.08), bias=-0.04)
++        add(rbox(hw + 0.09 * u, 0.32 * u, 0.5 * u, hc, r=0.13 * u, seg=2),
++            hm @ T(0.03 * u, hh / 2 + 0.17 * u, hd / 2 - 0.16 * u) @ Rx(-0.42) @ Rz(-0.05), bias=-0.12)
+         add(rbox(hw + 0.08 * u, 0.62 * u, 0.26 * u, hc, r=0.1 * u, seg=1), hm @ T(0, hh / 2 - 0.22 * u, -hd / 2 - 0.06 * u))
+         for s in (-1, 1):
+-            add(rbox(0.12 * u, 0.42 * u, 0.82 * u, hc, r=0.05 * u, seg=1), hm @ T(s * (hw / 2 + 0.03 * u), hh / 2 - 0.1 * u, -0.14 * u),
++            add(rbox(0.2 * u, 0.5 * u, hd * 0.8, hc, r=0.05 * u, seg=1), hm @ T(s * (hw / 2 + 0.05 * u), hh / 2 - 0.12 * u, -hd * 0.14),
+                 bias=-0.01)
+     elif st == 'short':
+         add(rbox(hw + 0.07 * u, 0.24 * u, hd + 0.07 * u, hc, r=0.1 * u, seg=2), hm @ T(0, hh / 2 + 0.06 * u, -0.02 * u), bias=-0.02)
+@@ -267,6 +316,16 @@
+ 
+ 
+ def _headwear(add, L, hm, u, hw, hh, hd, acc):
++    if L.get('horns'):
++        for s in (-1, 1):
++            for i, (x, y, r) in enumerate(((.50, .10, .20), (.62, .34, .17), (.70, .58, .13), (.70, .80, .09), (.63, .98, .05))):
++                add(rbox(2 * r * u, .32 * u, 2 * r * u, ('#ff3a30', '#f02a28', '#d01c20', '#a81018', '#700a10')[i], r=.04 * u, seg=1),
++                    hm @ T(s * x * u, hh / 2 + y * u, .34 * u) @ Rz(-s * (.45 - .18 * i)), mat='plastic', bias=-.03)
++    if L.get('halo'):
++        for i in range(20):
++            a = i * math.pi / 10
++            add(rbox(.25 * u, .09 * u, .12 * u, '#ffe27a', r=0.0, seg=1), hm @ T(.72 * u * math.sin(a), hh / 2 + .68 * u, .72 * u * math.cos(a)) @ Ry(a), mat='glow',
++                shadow=False)
+     if 'cap' in acc:
+         c = L.get('cap', '#b8322c')
+         add(rbox(hw + 0.1 * u, 0.36 * u, hd + 0.1 * u, c, r=0.15 * u, seg=2), hm @ T(0, hh / 2 + 0.14 * u, 0), bias=-0.03)
+@@ -279,6 +338,12 @@
+     if 'glasses' in acc:
+         c = L.get('glasses', '#1e1e22')
+         for s in (-1, 1):
++            if L.get('lens') == 'open':          # only the frame: the eyes stay visible
++                gx, gy, gz = s * 0.25 * u, 0.09 * u, hd / 2 + 0.06 * u
++                for w_, h_, dx, dy in ((0.42, 0.06, 0, 0.15), (0.42, 0.06, 0, -0.15), (0.06, 0.36, 0.18, 0), (0.06, 0.36, -0.18, 0)):
++                    add(rbox(w_ * u, h_ * u, 0.05 * u, c, r=0.0, seg=1), hm @ T(gx + dx * u, gy + dy * u, gz), mat='plastic',
++                        bias=-0.05)
++                continue
+             add(rbox(0.38 * u, 0.26 * u, 0.05 * u, c, r=0.04 * u, seg=1), hm @ T(s * 0.21 * u, 0.06 * u, hd / 2 + 0.05 * u),
+                 mat='plastic', bias=-0.05)
+         add(rbox(0.1 * u, 0.04 * u, 0.04 * u, c, r=0.0, seg=1), hm @ T(0, 0.1 * u, hd / 2 + 0.05 * u), mat='plastic', bias=-0.05)
+@@ -310,7 +375,7 @@
+ def head_pos(look, p):
+     L = look if isinstance(look, dict) else look_of(look)
+     D = dims(L)
+-    root = T(p['x'], p['lift'], p['z']) @ Ry(p['yaw'])
++    root = body_root(p, D)
+     up = root @ T(0, D['leg'] + p['bob'], 0) @ Rx(p['pitch'])
+     return (up @ np.array([0, 2 * D['u'] + D['gap'] + D['hh'] / 2, 0, 1]))[:3]
+ 
+diff -ruN -x __pycache__ orig/shorts-de-bloques/blockyphone/deferred.py skill/shorts-de-bloques/blockyphone/deferred.py
+--- orig/shorts-de-bloques/blockyphone/deferred.py	1980-01-01 00:00:00.000000000 +0000
++++ skill/shorts-de-bloques/blockyphone/deferred.py	2026-12-30 21:44:46.230781748 +0000
+@@ -341,6 +341,13 @@
+             blk[:, 10], blk[:, 11], blk[:, 12], blk[:, 13], blk[:, 14] = mat, oi, o.layer, dec, smo
+             cols.append(blk)
+             row += k
++        inst = []
++        if pro.ON and getattr(self, 'field', None):          # procedural instances: extra rows after the objects
++            row1 = row
++            for dep, scr, blk in pro.instances(self.field, cam, getattr(self, 'time', 0.0), getattr(self, 'avoid', ())):
++                inst += list(zip((-dep).tolist(), range(row, row + len(blk)), scr.tolist()))
++                cols.append(blk)
++                row += len(blk)
+         TB = np.zeros((row, 15), np.float32)
+         TB[0, 10] = MAT_ID['sky']
+         TB[:, 11] = -1
+@@ -395,12 +402,21 @@
+                 groups.setdefault(P['o'].group if P['o'].group is not None else id(P['o']), []).append(P)
+         order = sorted(groups.values(), key=lambda ps: -min(float(np.median(p['depth'])) for p in ps))
+         nf = 0
++        inst.sort(key=lambda a: (a[0], a[1]))
++        ii = 0
+         for ps in order:
++            if inst:
++                gd = -min(float(np.median(p['depth'])) for p in ps)
++                while ii < len(inst) and inst[ii][0] < gd:
++                    fill([tuple(p) for p in inst[ii][2]], inst[ii][1])
++                    ii += 1
+             faces = [(d, j, k) for j, P in enumerate(ps) for k, d in enumerate(P['depth'].tolist())]
+             faces.sort(key=lambda x: -x[0])
+             for d, j, k in faces:
+                 draw(ps[j], k)
+             nf += len(faces)
++        for a in inst[ii:]:
++            fill([tuple(p) for p in a[2]], a[1])
+         c.readPixels(self.info, self.buf, W * 4, 0, 0)
+         b = self.buf
+         ids = (b[..., 0].astype(np.int32) << 16) | (b[..., 1].astype(np.int32) << 8) | b[..., 2]
+@@ -506,6 +522,9 @@
+         alb = G[..., 7:10].copy()
+         self._smooth(N, P, G, preps, solid, alb)
+         self._textures(alb, N, P, mat, z, solid)
++        if pro.ON:
++            N0y = N[..., 1].copy()
++            rough, refl = pro.surface(alb, N, P, mat, z, solid)
+         # light
+         Lv, Fv, Rv = mood.L.astype(f32), mood.F.astype(f32), mood.R.astype(f32)
+         NL = N @ Lv
+@@ -521,6 +540,8 @@
+         rr = np.maximum(N @ Rv, 0)
+         rr = rr * rr * rr * 1.6
+         ao = ao * self._contact_lines(G, z, solid)
++        if pro.ON:                                           # grass blades stay readable next to shoes and rocks
++            ao = np.where(solid & (G[..., 11] < 0), np.maximum(ao, f32(0.72)), ao)
+         # surfaces get darker toward the ground (sky occluded by the ground itself): grounds legs, walls, props
+         vert = solid & (np.abs(N[..., 1]) < 0.6) & (G[..., 12] >= 2)
+         if vert.any():
+@@ -531,16 +552,19 @@
+             light[..., k] = (hg[k] + (hs[k] - hg[k]) * upv) * ao + d_sun * sunc[k] + d_fill * fillc[k] + rr * (rimc[k] * 0.7)
+         self._points(light, N, P, solid, mood, cam)
+         col = alb * light
++        if pro.ON:
++            pro.lighting(col, alb, light, N, P, mat, solid, rough, sh, ao, mood, cam)
+         # sky sheen: a soft reflection of the sky at grazing angles (plastic and paint more, cloth a little)
+         ndv = np.abs(N @ (-cam.f).astype(f32))
+-        fr = (1 - ndv) ** 4 * (0.06 + 0.5 * KS[mat]) * solid * ao
++        fr = 0 if pro.ON else (1 - ndv) ** 4 * (0.06 + 0.5 * KS[mat]) * solid * ao
+         skyl = to_lin(mood.sky[1]).astype(f32) * 0.5 + mood.hemi_sky.astype(f32) * 0.5
+-        col += fr[..., None] * skyl * f32(0.6)
++        if not pro.ON:
++            col += fr[..., None] * skyl * f32(0.6)
+         # plastic highlights (only where they can show)
+         Hh = _unit(mood.L + (-cam.f)).astype(f32)
+         nh = N @ Hh
+         hi = solid & (nh > 0.75) & (sh > 0.05)
+-        if hi.any():
++        if hi.any() and not pro.ON:
+             m_h = mat[hi]
+             ks, shin = KS[m_h], SHIN[m_h]
+             spec = ks * np.exp(shin * np.log(np.clip(nh[hi], 1e-4, 1))) * (shin + 8) / 64 * sh[hi] * 0.6
+@@ -551,6 +575,8 @@
+             fres = 0.25 + 0.75 * (1 - np.abs(N[gl] @ (-cam.f).astype(f32))) ** 3
+             skyc = to_lin(mood.sky[1]).astype(f32)
+             col[gl] = col[gl] * 0.45 + skyc * fres[:, None] * 0.7
++        if pro.ON:
++            pro.reflect(self, col, self.objs_all, cam, mood, G, N0y, N, P, z, mat, rough, refl, solid, ao)
+         # fog (only past the fog start)
+         fz = solid & (z > mood.fog_start)
+         if fz.any():
+@@ -574,18 +600,23 @@
+                 col += (bl - col) * coc[..., None]
+         # bloom from the brightest parts, at quarter resolution
+         q = self.q
++        if pro.ON:
++            pro.volume(self, col, z, cam, mood)
++            pro.bloom(col, mat, geo)
+         br = down(col, q) - 0.97
+         np.maximum(br, 0, out=br)
+-        if br.max() > 0:
++        if br.max() > 0 and not pro.ON:
+             col += up(blur(br, 3, 2), q, (H, W)) * f32(0.6)
+         # grade: saturation, vignette, then one lookup for shoulder + sRGB + contrast
+         # grade: warm highlights, cool shadows (gentle split toning), then vignette
+         lum = col @ np.array([0.2126, 0.7152, 0.0722], f32)
+         tl = np.clip(lum * 1.8, 0, 1)[..., None]
+-        col *= (f32(1) + tl * np.array([0.035, 0.0, -0.045], f32) + (1 - tl) * np.array([-0.03, 0.0, 0.04], f32))
++        if not pro.ON:
++            col *= (f32(1) + tl * np.array([0.035, 0.0, -0.045], f32) + (1 - tl) * np.array([-0.03, 0.0, 0.04], f32))
++        lut = pro.grade(col, mood) if pro.ON else self.lut
+         col *= self.vig2
+         idx = (np.clip(col, 0, 3.999) * f32(2048)).astype(np.int16)
+-        out = self.lut[idx]
++        out = lut[idx]
+         # mild sharpening (crisper than the 720 -> 1080 upscale alone; counters soft grass)
+         o16 = out.astype(np.int16)
+         m = o16.copy()
+@@ -797,8 +828,9 @@
+             a = alb[m]
+             if tid == 1:      # grass: big patches, mid clumps, fine blades near the lens, hue shift
+                 zz = z[m]
+-                n1 = noise(px * 7, pz * 7)
+-                n2 = noise(px * 48 + 31, pz * 48 + 17)
++                nz_ = noise_bl if pro.ON else noise
++                n1 = nz_(px * 7, pz * 7)
++                n2 = nz_(px * 48 + 31, pz * 48 + 17)
+                 n3 = noise(px * 420 + 5, pz * 420 + 9)
+                 f2 = np.clip(1.3 - zz / 7, 0, 1)
+                 sp = hash2(np.floor(px * 90), np.floor(pz * 90)) - 0.5        # crisp blade specks near the lens
+@@ -869,7 +901,7 @@
+         center = np.array([center[0], 0.0, center[2]])
+         # the shadow map covers more ground in wide shots and less in close-ups (finer shadow edges up close)
+         half = float(np.clip(np.linalg.norm(cam.pos - center) * 3.0, 6.0, 14.0))
+-        smap = self.shadow_pass(preps, self.objs_all, mood, center, half)
++        smap = self._smap = self.shadow_pass(preps, self.objs_all, mood, center, half)
+         # look up at half resolution (it is blurred afterwards anyway)
+         P, G, solid, NL = P[::2, ::2], G[::2, ::2], solid[::2, ::2], NL[::2, ::2]
+         sh = np.ones(solid.shape, np.float32)
+@@ -959,3 +991,6 @@
+         m = up(m, q, (H, W))
+         ground = G[..., 12] < 2
+         return np.where(ground, 1 - 0.5 * m, 1.0).astype(np.float32)
++
++
++from . import pro  # noqa: E402  (pro builds on the names above)
+diff -ruN -x __pycache__ orig/shorts-de-bloques/blockyphone/director.py skill/shorts-de-bloques/blockyphone/director.py
+--- orig/shorts-de-bloques/blockyphone/director.py	2026-12-04 18:26:06.000000000 +0000
++++ skill/shorts-de-bloques/blockyphone/director.py	2026-12-30 21:49:08.881931388 +0000
+@@ -26,7 +26,7 @@
+ from . import poses as Q
+ from . import sets as S
+ from .moods import MOODS
+-from .props import held
++from .props import PROPS, held
+ 
+ FPS = 30
+ FRAMES = {   # visible height (m) at the subject, where the subject's head sits (fraction from the top)
+@@ -34,7 +34,7 @@
+     'wide': (3.8, None), 'full': (2.35, None), 'medium': (1.9, 0.3), 'close': (1.45, 0.36), 'face': (1.0, 0.42),
+     'two': (2.3, None), 'ots': (1.8, 0.35), 'insert': (0.8, None),
+ }
+-HEIGHTS = {'eye': 4.0, 'low': -13.0, 'high': 26.0, 'top': 55.0}
++HEIGHTS = {'eye': 4.0, 'low': -13.0, 'high': 26.0, 'top': 55.0, 'cenit': 80.0}
+ BEAT = (1.25, 1.6)          # target beat length range (s)
+ PUSH = 0.09                 # push-in per second (fraction of the lens distance)
+ TIGHTER = {'wide': 'full', 'full': 'medium', 'medium': 'close', 'close': 'face', 'face': 'close', 'two': 'medium',
+@@ -98,15 +98,15 @@
+             continue
+         over = c.get('over') or {}
+         if not isinstance(over, dict) or not _num(over.get('bricks', 0), 0, MAX_BRICKS) \
+-                or not _num(over.get('scale', 1), 0.4, 2):
++                or not _num(over.get('scale', 1), 0.1, 2):
+             errs.append('cast %r: "over" needs bricks 0-%d and scale 0.4-2' % (name, MAX_BRICKS))
+-        if not _num(c.get('scale', 1), 0.4, 2):
++        if not _num(c.get('scale', 1), 0.1, 2):
+             errs.append('cast %r: scale must be 0.4-2' % name)
+     for i, sh in enumerate(sb.get('shots', [])):
+         if not isinstance(sh, dict) or not isinstance(sh.get('do', []), list) or not isinstance(sh.get('cast', []), list):
+             errs.append('shot %d must be an object with "do" and "cast" as lists' % i)
+             continue
+-        if not (_num(sh.get('fov', 50), 10, 120) and _num(sh.get('dist', 1.0), 0.3, 4) and _num(sh.get('angle', 0), -720, 720)):
++        if not (_num(sh.get('fov', 50), 10, 120) and _num(sh.get('dist', 1.0), 0.3, 20) and _num(sh.get('angle', 0), -720, 720)):
+             errs.append('shot %d: fov 10-120, dist 0.3-4, angle -720..720' % i)
+         for j, d in enumerate(sh.get('do', [])):
+             wear = d.get('wear', {}) if isinstance(d, dict) else None
+@@ -211,6 +211,7 @@
+     if errs:
+         raise StoryError('storyboard problems:\n  - ' + '\n  - '.join(errs))
+     onset = [w['s'] for w in words]
++    onset[0] = 0.0                        # the first shot starts at 0: everyone is in place on the very first frame
+     dur = words[-1]['e'] + float(sb.get('end_pad', 0.6))
+     if not _num(dur, 0.5, MAX_SECONDS):
+         raise StoryError('video length %.1f s: it must be 0.5-600 s (check end_pad and words.json)' % dur)
+@@ -226,7 +227,14 @@
+                               fov=sh.get('fov', 50), dist=sh.get('dist', 1.0), at=sh.get('at'),
+                               set=sh.get('set'), set_args=sh.get('set_args'), mood=sh.get('mood'), beats=beats,
+                               fg=sh.get('fg', True), cast=sh.get('cast'), world_angle=sh.get('world_angle', False),
+-                              lock=sh.get('lock', False)))
++                              lock=sh.get('lock', False), fixed=sh.get('fixed', False)))
++        fx = []
++        for e in sh.get('fx', []):                      # moving props: from a to b, starting on word w
++            if e.get('p') not in PROPS:
++                raise StoryError('shot %d: unknown fx prop %r' % (i, e.get('p')))
++            t = onset[e.get('w', sh['w'])] + e.get('d', 0.0)
++            fx.append(dict(e, t=round(t, 3), t1=round(onset[e['end']] if 'end' in e else 1e6, 3)))
++        out_shots[-1]['fx'] = fx
+     # scenes: carry set and mood forward
+     cur_set, cur_mood, cur_args = sb.get('set', 'street'), sb.get('mood', S.DEFAULT_MOOD.get(sb.get('set', 'street'), 'day')), sb.get('set_args', {})
+     cur_cast = list(sb['cast'])
+@@ -251,7 +259,8 @@
+     events.sort(key=lambda e: e['t'])
+     caps = captions(words, dur) if sb.get('captions', True) else []
+     plan = dict(fps=FPS, duration=round(dur, 3), words=words, shots=out_shots, cast=sb['cast'], events=events,
+-                captions=caps, props=sb.get('props', []), lowercase=sb.get('lowercase', True))
++                captions=caps, props=sb.get('props', []), lowercase=sb.get('lowercase', True),
++                badge=sb.get('badge'), outro=sb.get('outro'), outro_s=sb.get('outro_s', 1.2))
+     json.dump(plan, open(os.path.join(project, 'plan.json'), 'w', encoding='utf-8'), indent=1)
+     return plan
+ 
+@@ -495,6 +504,8 @@
+                 break
+             if t >= t1:
+                 x, z = x1, z1
++                if t1 == t0:
++                    moving = None                  # a teleport ends any walk still going
+                 continue
+             u = (t - t0) / max(1e-6, t1 - t0)
+             e = _travel(u)
+@@ -519,7 +530,7 @@
+             return None if cam_pos is None else tuple(cam_pos)
+         if isinstance(ref, str) and ref in self.cast:
+             x, z, _ = self.pos(ref, t)
+-            return (x, C.height(self.look_at_time(ref, t)) * 0.88, z)      # with wear.scale: a shrunk head is lower
++            return (x, self.tall(ref, t) * 0.88, z)      # with wear.scale: a shrunk head is lower
+         if isinstance(ref, (list, tuple)):
+             if len(ref) == 3:
+                 return tuple(ref)
+@@ -551,6 +562,8 @@
+         for (t0, t1, x0, z0, x1, z1, run) in tl['segs']:
+             if t0 <= t and t1 > t0 and math.hypot(x1 - x0, z1 - z0) > 1e-3:
+                 last_head = (math.atan2(x1 - x0, z1 - z0), t1)
++            elif t0 <= t and t1 == t0:
++                last_head = None
+         if mv and mv['head'] is not None:
+             p['yaw'] = mv['head']
+         elif last_head is not None and t - last_head[1] < 0.5:
+@@ -591,7 +604,7 @@
+         lp = self.target_point(lref, t, cam_pos, sh['set'])
+         look_dir = (0, 0)
+         if lp is not None:
+-            p = Q.look_at(p, lp, amount=Q.smooth((t - lt) / 0.25), eye_h=C.height(self.look_at_time(name, t)) * 0.88)
++            p = Q.look_at(p, lp, amount=Q.smooth((t - lt) / 0.25), eye_h=self.tall(name, t) * 0.88)
+             rel = math.atan2(lp[0] - x, lp[2] - z) - p['yaw'] - p['headYaw']
+             rel = (rel + math.pi) % (2 * math.pi) - math.pi
+             look_dir = (max(-1, min(1, rel * 2)), 0)
+@@ -614,6 +627,21 @@
+         return p, expr, blink, look_dir, talk, hf
+ 
+     # -------------------------------------------------------------- camera
++    def tall(self, name, t):
++        """Height of the head's top above the floor: lower while kneeling (act 'pray')."""
++        L = self.look_at_time(name, t)
++        kneel = False
++        for g, t0, dur, args in self._timeline[name]['gest']:
++            if t0 <= t and g in ('stop', 'pray'):
++                kneel = g == 'pray' and not args.get('stand')
++        up = 0.0
++        for g, t0, dur, args in self._timeline[name]['gest']:
++            if t0 <= t and g in ('stop', 'fly', 'fall', 'lie'):
++                r = args.get('rise', 0.5)
++                up = (0.0 if g == 'stop' else Q.fall_lift(t - t0, args) if g == 'fall' else -0.85 if g == 'lie'
++                      else args.get('h', 1.0) * (Q.smooth((t - t0) / r) if r > 0 else 1.0))
++        return C.height(L) + up - (0.41 * L.get('scale', 1.0) if kneel else 0.0)
++
+     def subject(self, sh, t):
+         on = sh.get('on')
+         if isinstance(on, list):
+@@ -621,11 +649,11 @@
+             x = sum(q[0] for q in pts) / len(pts)
+             z = sum(q[1] for q in pts) / len(pts)
+             span = max(math.hypot(a[0] - b[0], a[1] - b[1]) for a in pts for b in pts)
+-            return x, z, max(C.height(self.look_at_time(n, t)) for n in on), span, on[0]
++            return x, z, max(self.tall(n, t) for n in on), span, on[0]
+         if on is None:
+             on = next(iter(self.cast))
+         x, z, _ = self.pos(on, t)
+-        return x, z, C.height(self.look_at_time(on, t)), 0.0, on      # framed at the size they have (wear.scale)
++        return x, z, self.tall(on, t), 0.0, on      # framed at the size they have (wear.scale)
+ 
+     def beat_angle(self, sh, b, t_end):
+         """The beat's angle, turned in 20-degree steps if another cast member stands between the lens and the subject."""
+@@ -645,6 +673,9 @@
+         if len(subj) == 1 and not sh.get('world_angle') and not walking:
+             base += math.degrees(self.actor(subj[0], t_end, None)[0]['yaw'])     # relative to where they face
+         best = base
++        if sh.get('fixed'):                      # the storyboard wants exactly this angle
++            cache[key] = best
++            return best
+         best_score = -1.0
+         if others or len(subj) > 1:
+             tx, tz, hgt, _, _ = self.subject(sh, t_end)
+diff -ruN -x __pycache__ orig/shorts-de-bloques/blockyphone/faces.py skill/shorts-de-bloques/blockyphone/faces.py
+--- orig/shorts-de-bloques/blockyphone/faces.py	1980-01-01 00:00:00.000000000 +0000
++++ skill/shorts-de-bloques/blockyphone/faces.py	2026-12-29 07:45:28.726812652 +0000
+@@ -20,6 +20,8 @@
+     'worried': (0.45, 0.01, 'wobble', 1.05, 'open'),
+     'love': (0.1, 0.008, 'grin', 1.0, 'heart'),
+     'sleepy': (0.15, -0.004, 'line_s', 0.35, 'open'),
++    'pray': (0.3, 0.002, 'talk', 1.0, 'closed'),
++    'peace': (0.1, 0.004, 'smile', 1.0, 'closed'),
+     'talk': (0.05, 0.004, 'talk', 1.0, 'open'),
+ }
+ NAMES = sorted(EXPR)
+@@ -65,7 +67,7 @@
+             out.append((poly, (14, 14, 18), True, 'eye'))
+             out.append((ellipse(ex - 0.008 + lx, ey + ry * 0.4, 0.006, 0.006 * min(1, ry / 0.02), 8), white, True, 'unlit'))
+             continue
+-        if estyle == 'happy' or blink > 0.8:
++        if estyle in ('happy', 'closed') or blink > 0.8:
+             out.append((thick(arc(ex, ey - 0.002, 0.03, -0.008 if estyle == 'happy' else 0.0, 8), 0.0062), eye_col, True,
+                         'eye'))
+         elif estyle == 'heart':
+diff -ruN -x __pycache__ orig/shorts-de-bloques/blockyphone/moods.py skill/shorts-de-bloques/blockyphone/moods.py
+--- orig/shorts-de-bloques/blockyphone/moods.py	1980-01-01 00:00:00.000000000 +0000
++++ skill/shorts-de-bloques/blockyphone/moods.py	2026-12-30 21:31:51.803335740 +0000
+@@ -59,11 +59,18 @@
+ MOODS = {
+     'day': dict(),
+     'golden': dict(sky=('#4a62a8', '#d9987a', '#ffcf8c'), sky_el=(60, 22, 0), sun=1.65, sun_col='#ffc480', sun_el=15,
+-                   sun_az=50, hemi=0.4, hemi_sky='#c8bcd8', hemi_ground='#6a5034', fill=0.14, fill_col='#9fb4e8',
+-                   rim=1.7, rim_col='#ffcc8a', fog=(40.0, 160.0), sat=1.02, glow='#ffd49a', practical=0.5,
++                   sun_az=50, hemi=0.52, hemi_sky='#d2c8d8', hemi_ground='#6a5034', fill=0.42, fill_col='#ffdcc0',
++                   rim=1.3, rim_col='#ffcc8a', fog=(40.0, 160.0), sat=1.02, glow='#ffd49a', practical=0.5,
+                    clouds=0.7, cloud_col='#ffd9b0'),
+-    'night': dict(sky=('#070b1c', '#132448', '#28406e'), sky_el=(60, 15, 0), sun=0.32, sun_col='#9fb8ff', sun_el=40,
+-                  sun_az=30, hemi=0.16, hemi_sky='#5a72b0', hemi_ground='#262230', fill=0.08, fill_col='#6d82c8',
++    'rojo': dict(sky=('#2a060c', '#8a1d16', '#ff7a3a'), sky_el=(60, 20, 0), sun=1.45, sun_col='#ff9a6a', sun_el=22,
++                 sun_az=48, hemi=0.42, hemi_sky='#c0605a', hemi_ground='#4a2a24', fill=0.34, fill_col='#ffb090',
++                 rim=1.5, rim_col='#ff7a4a', fog=(30.0, 130.0), sat=1.0, glow='#ff8a4a', practical=0.6,
++                 clouds=0.8, cloud_col='#5a1a1a'),
++    'oscuro': dict(sky=('#020308', '#04060e', '#080c18'), sky_el=(60, 15, 0), sun=0.16, sun_col='#a9b8e8', sun_el=40,
++                   sun_az=30, hemi=0.08, hemi_sky='#6d82ba', hemi_ground='#15131c', fill=0.05, fill_col='#8a96c8',
++                   rim=0.8, rim_col='#8fb0ff', fog=(4.0, 14.0), sat=0.8, stars=0.0, practical=0.0, clouds=0.0),
++    'night': dict(sky=('#070b1c', '#132448', '#28406e'), sky_el=(60, 15, 0), sun=0.85, sun_col='#c9d2f2', sun_el=40,
++                  sun_az=30, hemi=0.27, hemi_sky='#6d82ba', hemi_ground='#262230', fill=0.2, fill_col='#a9b2d8',
+                   rim=0.9, rim_col='#a9c4ff', fog=(18.0, 70.0), sat=0.95, stars=1.0, glow='#9fb4e8', practical=1.0,
+                   windows_lit=True, clouds=0.35, cloud_col='#2a3654'),
+     'space': dict(sky=('#000003', '#05060f', '#141a33'), sky_el=(60, 10, 0), sun=1.7, sun_col='#fff6ea', sun_el=28,
+diff -ruN -x __pycache__ orig/shorts-de-bloques/blockyphone/poses.py skill/shorts-de-bloques/blockyphone/poses.py
+--- orig/shorts-de-bloques/blockyphone/poses.py	1980-01-01 00:00:00.000000000 +0000
++++ skill/shorts-de-bloques/blockyphone/poses.py	2026-12-30 21:31:51.802791511 +0000
+@@ -355,7 +355,91 @@
+     return p
+ 
+ 
+-GESTURES = {'wave': (g_wave, 1.6), 'point': (g_point, 1.4), 'point_fwd': (g_point_fwd, 1.2), 'cheer': (g_cheer, 1.6),
++def g_pray(p, u, w, a):
++    """Hands together, head bowed; on the knees unless a['stand'] is set."""
++    if not a.get('stand'):
++        p['legL'] -= w * 1.5
++        p['legR'] -= w * 1.5
++        p['bob'] -= w * 0.41
++    p['armL'] += w * 1.4
++    p['armR'] += w * 1.4
++    p['outL'] -= w * 0.07
++    p['outR'] -= w * 0.07
++    p['joinArms'] = w * 0.92
++    p['headPitch'] += w * a.get('bow', 0.2)
++    return p
++
++
++def g_fly(p, u, w, a):
++    """Floats at height a['h'], rising during a['rise'] seconds; a['lean'] tips the body forward."""
++    r = a.get('rise', 0.5)
++    k = smooth(u / r) if r > 0 else 1.0
++    p['lift'] += k * (a.get('h', 1.0) + 0.05 * math.sin(2 * math.pi * 0.7 * u))
++    p['pitch'] += k * a.get('lean', 0.15)
++    p['headPitch'] -= k * a.get('lean', 0.15) * 0.8
++    p['legL'] -= k * (0.35 + 0.08 * math.sin(2 * math.pi * 0.7 * u))
++    p['legR'] -= k * (0.12 + 0.08 * math.sin(2 * math.pi * 0.7 * u + 1))
++    up = a.get('arms', 0.0)                      # 0 = open like wings, 1 = both up
++    p['outL'] += k * (1.25 * (1 - up) + 0.1)
++    p['outR'] += k * (1.25 * (1 - up) + 0.1)
++    p['armL'] += k * 2.7 * up
++    p['armR'] += k * 2.7 * up
++    return p
++
++
++def fall_lift(u, a):
++    d = a.get('t', 0.45)
++    return a.get('h', 1.0) * max(0.0, 1.0 - (max(0.0, u) / d) ** 2)
++
++
++def g_fall(p, u, w, a):
++    """Drops from height a['h'] to the ground in a['t'] s and lands with bent knees."""
++    d = a.get('t', 0.45)
++    p['lift'] += fall_lift(u, a)
++    air = 1.0 - smooth((u - d) / 0.35)
++    fl = math.sin(2 * math.pi * 5 * u)
++    p['outL'] += air * (1.7 + 0.35 * fl)
++    p['outR'] += air * (1.7 - 0.35 * fl)
++    p['legL'] += air * 0.3 * fl
++    p['legR'] -= air * 0.3 * fl
++    if u > d:
++        p['bob'] -= 0.12 * math.exp(-5 * (u - d))
++    return p
++
++
++def g_lie(p, u, w, a):
++    """On the back, on the ground."""
++    p['lay'] = 1.0
++    p['outL'] += 0.55
++    p['outR'] += 0.45
++    p['legL'] += 0.06
++    return p
++
++
++def g_lift(p, u, w, a):
++    """Holds something heavy above the head with both arms."""
++    k = w * back_out(u / 0.4)
++    s = math.sin(2 * math.pi * 1.1 * u)
++    p['armL'] += k * (2.95 + 0.04 * s)
++    p['armR'] += k * (2.95 + 0.04 * s)
++    p['bob'] += w * (-0.02 - 0.012 * abs(s))
++    p['headPitch'] += w * a.get('head', 0.0)
++    return p
++
++
++def g_shove(p, u, w, a):
++    """Both hands pushed forward."""
++    k = w * keys(u, [(0.0, 0.0), (0.12, -0.3, 'out'), (0.3, 1.0, 'back')])
++    p['armL'] += 1.55 * k
++    p['armR'] += 1.55 * k
++    p['pitch'] += 0.2 * k
++    p['legR'] -= 0.35 * k
++    p['legL'] += 0.2 * k
++    return p
++
++
++GESTURES = {'fly': (g_fly, None), 'fall': (g_fall, None), 'lie': (g_lie, None), 'lift': (g_lift, None), 'shove': (g_shove, 0.9),
++            'pray': (g_pray, None), 'wave': (g_wave, 1.6), 'point': (g_point, 1.4), 'point_fwd': (g_point_fwd, 1.2), 'cheer': (g_cheer, 1.6),
+             'shrug': (g_shrug, 1.2), 'recoil': (g_recoil, 1.4), 'sit': (g_sit, None), 'talk': (g_talk, None),
+             'nod': (g_nod, 1.2), 'shake': (g_shake, 1.4), 'think': (g_think, 1.6), 'facepalm': (g_facepalm, 1.4),
+             'jump': (g_jump, 0.9), 'clap': (g_clap, 1.4), 'pop': (g_pop, 0.8), 'cry': (g_cry, 1.8),
+diff -ruN -x __pycache__ orig/shorts-de-bloques/blockyphone/pro.py skill/shorts-de-bloques/blockyphone/pro.py
+--- orig/shorts-de-bloques/blockyphone/pro.py	1970-01-01 00:00:00.000000000 +0000
++++ skill/shorts-de-bloques/blockyphone/pro.py	2026-12-30 21:44:06.497528957 +0000
+@@ -0,0 +1,498 @@
++"""Look 'pro' of the deferred renderer (BLOCKY_PRO=0 turns it off):
++procedural instancing, PBR materials (GGX, roughness, metal, normal maps), planar reflections, multi-scale emissive
++bloom, volumetric light (ray march through the shadow map, lamps, window shafts) and one colour grade per mood."""
++import copy
++import math
++import os
++
++import numpy as np
++
++from . import deferred as D
++from .mesh import _unit, hexc, to_lin
++
++ON = os.environ.get('BLOCKY_PRO', '1') != '0'
++f32 = np.float32
++
++# ------------------------------------------------------------------------------------------------ 1. PBR materials
++# name: (roughness, metalness, F0, normal-map strength, planar reflection)
++PBR = {'plastic': (.36, 0, .05, 0, 0), 'paint': (.34, 0, .05, 0, 0), 'matte': (.86, 0, .03, 0, 0), 'grass': (.85, 0, .02, .45, 0),
++       'asphalt': (.78, 0, .04, .30, .10), 'concrete': (.86, 0, .035, .22, 0), 'brick': (.88, 0, .035, .5, 0),
++       'siding': (.58, 0, .045, .5, 0), 'roof': (.84, 0, .035, .5, 0), 'wood': (.55, 0, .045, .16, 0), 'leaf': (.58, 0, .04, .6, 0),
++       'glass': (.06, 0, .08, 0, 0), 'eye': (.12, 0, .05, 0, 0), 'metal': (.34, 1, .6, 0, 0), 'rock': (.88, 0, .035, .6, 0),
++       'skin': (.52, 0, .035, 0, 0), 'dust': (.95, 0, .03, .5, 0), 'tile': (.20, 0, .05, .10, .42), 'planks': (.36, 0, .05, .14, .22),
++       'wall': (.9, 0, .03, .07, 0), 'carpet': (1, 0, .02, .5, 0)}
++_T = np.array([PBR.get(k, (1, 0, 0, 0, 0)) for k in D.MATS], f32)
++ROUGH, METAL, F0, BUMP, REFL = _T.T
++_GX = ((np.roll(D.NOISE, -1, 1) - np.roll(D.NOISE, 1, 1)) * 6).astype(f32)      # normal map of the tileable noise
++_GY = ((np.roll(D.NOISE, -1, 0) - np.roll(D.NOISE, 1, 0)) * 6).astype(f32)
++FREQ = {1: (48, 48), 2: (95, 95), 3: (55, 55), 4: (45, 45), 5: (4, 70), 6: (30, 30), 7: (9, 60), 8: (22, 22), 10: (32, 32),
++        11: (30, 30), 12: (14, 14), 13: (10, 60), 14: (26, 26), 15: (90, 90)}
++
++
++def surface(alb, N, P, mat, z, solid):
++    """Normal map + roughness map + puddles. Returns roughness, reflection strength (both per pixel)."""
++    rough, refl = ROUGH[mat].copy(), REFL[mat].copy()
++    tex = D.TEX[mat] * solid
++    for tid in np.unique(tex):
++        if tid not in FREQ:
++            continue
++        i = np.flatnonzero(tex == tid)
++        p, n, zz = P.reshape(-1, 3)[i], N.reshape(-1, 3)[i], z.reshape(-1)[i]
++        flat = np.abs(n[:, 1]) > .7
++        alongx = np.abs(n[:, 2]) >= np.abs(n[:, 0])
++        u = np.where(flat | alongx, p[:, 0], p[:, 2])
++        v = np.where(flat, p[:, 2], p[:, 1])
++        fu, fv = FREQ[tid]
++        iy, ix = np.floor(v * fv).astype(np.int64) & 255, np.floor(u * fu).astype(np.int64) & 255
++        k = BUMP[mat.reshape(-1)[i]] * np.clip(1.25 - zz / 16, 0, 1)
++        gu, gv, h = _GX[iy, ix] * k, _GY[iy, ix] * k, D.NOISE[iy, ix]
++        r = rough.reshape(-1)[i] * (1 + .18 * h)
++        near = np.clip(1.4 - zz / 22, 0, 1)
++
++        def edge(x, step, w, s):                              # bevel on both sides of a joint
++            m = np.mod(x, step)
++            return s * near * ((m < w) * 1. - (m > step - w) * 1.)
++        if tid == 4:
++            uu = u + np.mod(np.floor(v / .22), 2) * .21
++            gu, gv = gu - edge(uu, .42, .035, .5), gv - edge(v, .22, .03, .5)
++        elif tid == 5:
++            gv = gv - near * .55 * (np.mod(v, .3) < .035)
++        elif tid == 6:
++            gv = gv - near * .5 * (np.mod(v, .2) < .03)
++        elif tid == 3:
++            gu, gv = gu - edge(u, 1.6, .05, .4), gv - edge(v, 2.2, .05, .4)
++        elif tid == 12:
++            gu, gv = gu - edge(u, .6, .03, .3), gv - edge(v, .6, .03, .3)
++            hh = D.hash2(np.floor(u / .6), np.floor(v / .6)) - .5     # every tile is laid a little differently
++            gu, r = gu + hh * .012, r * (1 + .5 * hh)
++        elif tid == 13:
++            gv = gv - edge(v, .18, .012, .35)
++        elif tid == 2:                                       # puddles: flat, dark, mirror-like
++            w = D.noise_bl(u * 17 + 60, v * 17 + 25) + .25 * D.noise_bl(u * 60, v * 60)
++            pud = np.clip((w - .22) / .10, 0, 1) * flat
++            damp = np.clip((w + .02) / .3, 0, 1) * flat
++            gu, gv = gu * (1 - pud * .97), gv * (1 - pud * .97)
++            r = r * (1 - .35 * damp) * (1 - pud) + .05 * pud
++            alb.reshape(-1, 3)[i] *= (1 - .22 * damp - .30 * pud)[:, None]
++            refl.reshape(-1)[i] = REFL[D.MAT_ID['asphalt']] * damp + .52 * pud
++        n = n.copy()
++        n[:, 0] -= np.where(flat | alongx, gu, 0)
++        n[:, 2] -= np.where(flat, gv, np.where(alongx, 0, gu))
++        n[:, 1] -= np.where(flat, 0, gv)
++        N.reshape(-1, 3)[i] = n / np.sqrt((n * n).sum(1, keepdims=True))
++        rough.reshape(-1)[i] = r
++    return np.clip(rough, .05, 1), refl
++
++
++def _env(mood, y, rough):
++    """Colour of the surroundings in direction elevation y (sky gradient outdoors, soft ambient indoors)."""
++    hs, hg = (mood.hemi_sky * mood.hemi).astype(f32), (mood.hemi_ground * mood.hemi).astype(f32)
++    if getattr(mood, 'interior', False):
++        return hg + (hs * 1.5 - hg) * np.clip(y * .5 + .5, 0, 1)[:, None]
++    top, mid, hor = [to_lin(c).astype(f32) for c in mood.sky]
++    s1, s2 = np.clip(y / .32, 0, 1)[:, None], np.clip((y - .32) / .55, 0, 1)[:, None]
++    sky = hor + (mid - hor) * s1 + (top - mid) * s2
++    k = np.clip((y + .08 + .3 * rough) / (.16 + .6 * rough), 0, 1)[:, None]
++    return hg * .8 + (sky - hg * .8) * k
++
++
++def lighting(col, alb, light, N, P, mat, solid, rough, sh, ao, mood, cam):
++    """Cook-Torrance (GGX) sun highlight + environment reflection with Fresnel; metals tint their reflections."""
++    i = np.flatnonzero(solid & (z_ok(P)))
++    n, a = N.reshape(-1, 3)[i], alb.reshape(-1, 3)[i]
++    V = cam.pos.astype(f32) - P.reshape(-1, 3)[i]
++    V /= np.sqrt((V * V).sum(1, keepdims=True))
++    m = mat.reshape(-1)[i]
++    r, me, s, o = rough.reshape(-1)[i], METAL[m], sh.reshape(-1)[i], ao.reshape(-1)[i]
++    f0 = F0[m][:, None] * (1 - me[:, None]) + a * me[:, None]
++    ndv = np.clip((n * V).sum(1), 1e-3, 1)
++    c = col.reshape(-1, 3)[i] * (1 - .65 * me)[:, None]
++    # environment
++    ry = 2 * ndv * n[:, 1] - V[:, 1]
++    fr = (1 - ndv) ** 5
++    F = f0 + (np.maximum(1 - r[:, None], f0) - f0) * fr[:, None]
++    c += _env(mood, ry, r) * F * (o * (1 - .55 * r))[:, None]
++    # sun
++    L = mood.L.astype(f32)
++    nl = n @ L
++    k = np.flatnonzero((nl > 0) & (s > .03) & (r < .95))
++    H = V[k] + L
++    H /= np.sqrt((H * H).sum(1, keepdims=True))
++    nh, lh = np.clip((n[k] * H).sum(1), 0, 1), np.clip(H @ L, .1, 1)
++    a2 = r[k] ** 4
++    d = nh * nh * (a2 - 1) + 1
++    sp = np.minimum(a2 / (d * d) / (4 * lh * lh * (r[k] + .5)), 24) * nl[k] * s[k]
++    Fs = f0[k] + (1 - f0[k]) * ((1 - lh) ** 5)[:, None]
++    c[k] += sp[:, None] * Fs * (mood.sun_col * mood.sun).astype(f32)
++    col.reshape(-1, 3)[i] = c
++
++
++def z_ok(P):
++    return np.isfinite(P[..., 0])
++
++
++# ------------------------------------------------------------------------------------------ 2. procedural instancing
++def _h(ix, iz, k):
++    """Stable pseudo-random number 0..1 for a grid cell: the same plant is always in the same place."""
++    h = (ix * 374761393 + iz * 668265263 + k * 2147483647) & 0xffffffff
++    h = ((h ^ (h >> 13)) * 1274126177) & 0xffffffff
++    return ((h ^ (h >> 16)) & 0xffff).astype(np.float64) / 65535.
++
++
++def _disc(r, n, y):
++    return np.array([[r * math.cos(t), y, r * math.sin(t)] for t in np.linspace(0, 2 * math.pi, n, endpoint=False)])
++
++
++_B = lambda x, z, dx, dz, h, w=.0048: np.array([[x - w, 0, z], [x + w, 0, z], [x + dx, h, z + dz]])
++# kind: cell size, probability, reach (m), polygons (shape, colour, tip sways, normal up mix)
++KINDS = {
++    'pasto': dict(cell=.072, prob=.95, reach=7.0, zone=((-60, 60, -1.95, 30),), sway=1.0, scale=(.65, 1.25), polys=[
++        (_B(0, 0, .010, .004, .068), '#4f8f2c'), (_B(.018, .010, .034, .02, .055), '#437f25'), (_B(-.02, -.006, -.036, -.01, .062), '#5c9c34')]),
++    'margarita': dict(cell=.62, prob=.30, reach=9, zone=((-60, 60, -1.8, 30),), sway=.5, scale=(.75, 1.2), polys=[
++        (_B(0, 0, 0, 0, .10, .004), '#4c8a2a'), (_disc(.030, 7, .10), '#fbfaf2'), (_disc(.012, 6, .104), '#f4bd2a')]),
++    'hojas': dict(cell=.55, prob=.34, reach=12, zone=((-60, 60, -4.0, -2.1), (-60, 60, -5.6, -4.5)), sway=0, scale=(.7, 1.3), polys=[
++        (np.array([[-.045, .006, 0], [0, .014, .024], [.05, .008, 0], [0, .010, -.024]]), '#c98a34')]),
++    'piedritas': dict(cell=.30, prob=.30, reach=9, zone=((-60, 60, -2.0, -1.86), (-60, 60, -4.75, -4.38)), sway=0, scale=(.6, 1.5), polys=[
++        (_disc(.022, 6, .010), '#a49c8e')])}
++
++
++def instances(names, cam, t, avoid):
++    """Every visible copy: one shared shape per kind, thousands of transforms. Vectorised; returns polygons + table rows."""
++    out = []
++    fx, fz = cam.f[0], cam.f[2]
++    for ki, name in enumerate(names):
++        K = KINDS[name]
++        c, R = K['cell'], K['reach']
++        cx, cz = cam.pos[0], cam.pos[2]
++        for x0, x1, z0, z1 in K['zone']:
++            a = np.arange(math.floor(max(cx - R, x0) / c), math.ceil(min(cx + R, x1) / c))
++            b = np.arange(math.floor(max(cz - R, z0) / c), math.ceil(min(cz + R, z1) / c))
++            if not len(a) or not len(b):
++                continue
++            ix, iz = [q.ravel() for q in np.meshgrid(a, b)]
++            h = _h(ix, iz, 10 * ki + 1)
++            x, z = (ix + _h(ix, iz, 10 * ki + 2)) * c, (iz + _h(ix, iz, 10 * ki + 3)) * c
++            d = np.sqrt((x - cx) ** 2 + (z - cz) ** 2 + (cam.pos[1] * .6) ** 2)
++            dens = K['prob'] * np.clip(1.5 - 1.25 * d / R, 0, 1)              # fewer far away...
++            s = np.clip((dens - h) / .12, 0, 1)                               # ...and they shrink, they never pop
++            s *= np.clip((np.sqrt((x - cx) ** 2 + (z - cz) ** 2 + cam.pos[1] ** 2) - .7) / .4, 0, 1)
++            for ax, az, ar in avoid:
++                s *= np.clip((np.hypot(x - ax, z - az) - ar) / .08, 0, 1)
++            cv = cam.cam(np.stack([x, np.zeros_like(x) + .04, z], 1))
++            sc = cam.proj(cv)
++            ok = (s > .15) & (cv[:, 2] > .35) & (sc[:, 0] > -40) & (sc[:, 0] < cam.w + 40) & (sc[:, 1] > -20) & (sc[:, 1] < cam.h + 60) \
++                & (x > x0) & (x < x1) & (z > z0) & (z < z1)
++            if not ok.any():
++                continue
++            ix, iz, x, z, s, dep = ix[ok], iz[ok], x[ok], z[ok], s[ok], cv[ok, 2]
++            s = s * (K['scale'][0] + (K['scale'][1] - K['scale'][0]) * _h(ix, iz, 10 * ki + 4))
++            yaw = _h(ix, iz, 10 * ki + 5) * 2 * math.pi
++            tone = .86 + .3 * _h(ix, iz, 10 * ki + 6)
++            if name == 'pasto':
++                tone = tone * (1 + .22 * D.noise(x * 7, z * 7)) * (1 + .07 * np.clip(np.sin(z * math.pi / 1.4) * 3, -1, 1))
++            co, si = np.cos(yaw), np.sin(yaw)
++            wind = K['sway'] * (np.sin(t * 1.9 + x * 1.1 + z * .7) + .4 * np.sin(t * 4.3 + x * 3.1)) * .16
++            for poly, colr in K['polys']:
++                q = np.empty((len(x), len(poly), 3))
++                q[..., 0] = x[:, None] + s[:, None] * (co[:, None] * poly[:, 0] + si[:, None] * poly[:, 2]) + (wind * s)[:, None] * poly[:, 1]
++                q[..., 1] = s[:, None] * poly[:, 1] + .001
++                q[..., 2] = z[:, None] + s[:, None] * (-si[:, None] * poly[:, 0] + co[:, None] * poly[:, 2])
++                vc = cam.cam(q)
++                nc = np.cross(vc[:, 1] - vc[:, 0], vc[:, 2] - vc[:, 0])
++                nc /= np.linalg.norm(nc, axis=1, keepdims=True) + 1e-12
++                dC = (nc * vc[:, 0]).sum(1)
++                lean = (cam.pos[None] - q[:, 0]) * (1, 0, 1)
++                nw = np.array([0, 1., 0]) + .35 * lean / (np.linalg.norm(lean, axis=1, keepdims=True) + 1e-6)
++                nw /= np.linalg.norm(nw, axis=1, keepdims=True)
++                blk = np.zeros((len(x), 15), f32)
++                blk[:, 0:3], blk[:, 3:6], blk[:, 6] = nw, nc, dC
++                blk[:, 7:10] = np.clip(to_lin(hexc(colr))[None] * tone[:, None], 0, 1)
++                blk[:, 10], blk[:, 11], blk[:, 12] = D.MAT_ID['matte'], -1, 2
++                out.append((dep - .002 * poly[:, 1].max() * 10, cam.proj(vc), blk))
++    return out
++
++
++# --------------------------------------------------------------------------------------------- 3. planar reflections
++_MIR = np.diag([1., -1., 1., 1.])
++
++
++class Mirror(D.Deferred):
++    """The scene seen in the floor (plane y = 0): same camera, objects mirrored, simple lighting, linear colour."""
++
++    def shade(self, ids, TB, preps, cam, mood, focus):
++        H, W = self.h, self.w
++        G = TB[ids]
++        geo = ids > 0
++        mat = G[..., 10].astype(np.int32)
++        unlit = D.UNLIT[mat] == 1
++        solid = geo & ~unlit
++        rx, ry = (self.xs - W / 2) / f32(cam.focal), (H / 2 - self.ys) / f32(cam.focal)
++        den = G[..., 3] * rx + G[..., 4] * ry + G[..., 5]
++        den[np.abs(den) < 1e-4] = -1e-4
++        z = np.clip(G[..., 6] / den, D.NEAR, 4000)
++        z[~solid] = 4000
++        d = rx[..., None] * cam.r.astype(f32) + ry[..., None] * cam.u.astype(f32) + cam.f.astype(f32)
++        P = d * z[..., None] + cam.pos.astype(f32)
++        N, alb = G[..., 0:3].copy(), G[..., 7:10].copy()
++        self._smooth(N, P, G, preps, solid, alb)
++        P[..., 1] *= -1
++        N[..., 1] *= -1                                      # back to the real side of the floor
++        self._textures(alb, N, P, mat, z, solid)
++        hs, hg = (mood.hemi_sky * mood.hemi).astype(f32), (mood.hemi_ground * mood.hemi).astype(f32)
++        light = hg + (hs - hg) * (N[..., 1] * f32(.5) + f32(.5))[..., None]
++        light += (np.maximum(N @ mood.L.astype(f32), 0) * f32(.85))[..., None] * (mood.sun_col * mood.sun).astype(f32)
++        light += np.maximum(N @ mood.F.astype(f32), 0)[..., None] * (mood.fill_col * mood.fill).astype(f32)
++        self._points(light, N, P, solid, mood, cam)
++        col = alb * light
++        gl = mat == D.MAT_ID['glass']
++        col[gl] = col[gl] * .5 + to_lin(mood.sky[1]).astype(f32) * .3
++        if unlit.any():
++            col[unlit] = alb[unlit] * boost(mat[unlit])[:, None]
++        fz = solid & (z > mood.fog_start)
++        if fz.any():
++            k = (1 - np.exp(-(z[fz] - mood.fog_start) / mood.fog_len))[:, None]
++            col[fz] = col[fz] * (1 - k) + to_lin(mood.sky[2]).astype(f32) * k
++        s = ~geo
++        el = -d[s][:, 1] / np.sqrt((d[s] ** 2).sum(1))
++        col[s] = _env(mood, el, np.zeros_like(el))
++        return col
++
++
++def reflect(R, col, objs, cam, mood, G, N0y, N, P, z, mat, rough, refl, solid, ao):
++    """Mix the mirrored scene into glossy ground pixels (Fresnel, roughness blur, ripples from the normal map)."""
++    m = solid & (refl > .015) & (G[..., 12] < 2) & (N0y > .9) & (P[..., 1] < .05) & (z < 45)
++    i = np.flatnonzero(m)
++    if len(i) < R.w * R.h * .002:
++        return
++    w, h = R.w // 2, R.h // 2
++    if not hasattr(R, 'mirror'):
++        R.mirror = Mirror(w, h, shadow_res=16)
++    mob = []
++    for o in objs:
++        if o.layer < 0 or (o.layer < 2 and (o.mesh.v[:, 1].max() + o.M[1, 3]) < .3) or not o.mesh.v.size:
++            continue
++        o = copy.copy(o)
++        o.M = _MIR @ o.M
++        mob.append(o)
++    c2 = copy.copy(cam)
++    c2.w, c2.h, c2.focal = w, h, cam.focal * (h / cam.h)
++    keep = mood.L, mood.F, mood.R
++    im = R.mirror.render(mob, c2, mood)
++    mood.L, mood.F, mood.R = keep
++    b1 = D.blur(im, max(1, w // 270), 1)
++    b2 = D.blur(D.down(im, 4), max(1, w // 135), 2)
++    y, x = np.divmod(i, R.w)
++    n, r, zz = N.reshape(-1, 3)[i], rough.reshape(-1)[i], z.reshape(-1)[i]
++    amp = cam.focal * .5 * .05
++    dx, dy = (n @ cam.r.astype(f32)) * amp, n[:, 2] * amp
++    xi = np.clip(x * .5 + dx, 0, w - 1).astype(np.int64)
++    yi = np.clip(y * .5 + dy, 0, h - 1).astype(np.int64)
++    sharp = b1[yi, xi]
++    soft = b2[np.minimum(yi // 4, b2.shape[0] - 1), np.minimum(xi // 4, b2.shape[1] - 1)]
++    k = np.clip((r - .10) / .35, 0, 1)[:, None]
++    V = cam.pos.astype(f32) - P.reshape(-1, 3)[i]
++    cv = V[:, 1] / np.sqrt((V * V).sum(1))
++    kr = refl.reshape(-1)[i] * (.38 + .62 * (1 - np.clip(cv, 0, 1)) ** 3) * np.clip((45 - zz) / 15, 0, 1)
++    kr = (kr * (.5 + .5 * ao.reshape(-1)[i]))[:, None]
++    c = col.reshape(-1, 3)
++    c[i] = c[i] * (1 - kr * .8) + (sharp * (1 - k) + soft * k) * kr
++
++
++# ------------------------------------------------------------------------------------------------ 4. emissive bloom
++_BOOST = np.ones(len(D.MATS), f32)
++_EMIT = np.zeros(len(D.MATS), f32)
++for _k, _b, _e in (('lamp', 2.2, 1.), ('neon', 2.6, 1.), ('screen', 1.25, .35), ('glow', 1.45, .9)):
++    _BOOST[D.MAT_ID[_k]], _EMIT[D.MAT_ID[_k]] = _b, _e
++
++
++def boost(m):
++    return _BOOST[m]
++
++
++def bloom(col, mat, geo, strength=1.0):
++    """Emissive surfaces (and the very brightest highlights) bleed light at three sizes, like a camera lens."""
++    H, W = col.shape[:2]
++    e = (_EMIT[mat] * geo)[..., None]
++    hot = np.maximum(col - 1.15, 0) * (1 - e) * .6
++    src = D.down(np.minimum(col * e * .55 + hot, 3.), 4)
++    if src.max() < .02:
++        return
++    s = W / 1080
++    r = lambda v: max(1, int(round(v * s)))
++    b1 = D.blur(src, r(4), 2)
++    d2 = D.down(src, 4)
++    b2 = D.up(D.blur(d2, r(4), 2), 4, (d2.shape[0] * 4, d2.shape[1] * 4))
++    b3 = D.up(D.blur(d2, r(11), 2), 4, (d2.shape[0] * 4, d2.shape[1] * 4))
++    h, w = b2.shape[:2]
++    t = b1 * .34
++    t[:h, :w] += b2 * .32 + b3 * .30
++    if t.shape[0] > h:
++        t[h:] += t[h - 1:h] - b1[h - 1:h] * .34
++    if t.shape[1] > w:
++        t[:, w:] += t[:, w - 1:w] - b1[:, w - 1:w] * .34
++    col += D.up(t, 4, (H, W)) * (1 - e * .85) * f32(strength)
++
++
++# ---------------------------------------------------------------------------------------------- 5. volumetric light
++# mood: (sunlit air, light beams). Beams come from the rim light, high behind the subject.
++VOL = {'day': (.0016, .24), 'golden': (.0030, .42), 'rojo': (.0024, .34), 'night': (.0012, .07), 'oscuro': (0, 0), 'space': (0, 0)}
++
++
++def _bilateral(a, z, n=2):
++    """Blur the low-resolution light without crossing depth edges (no halos around characters)."""
++    for _ in range(n):
++        acc, ww = a.copy(), np.ones(z.shape, f32)
++        for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (-1, -1), (1, -1), (-1, 1), (0, 2), (0, -2), (2, 0), (-2, 0)):
++            zs = np.roll(z, (dy, dx), (0, 1))
++            w = np.maximum(0, 1 - np.abs(zs - z) / (.12 * z))
++            acc += np.roll(a, (dy, dx), (0, 1)) * w[..., None]
++            ww += w
++        a = acc / ww[..., None]
++    return a
++
++
++def _joint_up(a, zl, z, q):
++    """Bilinear upsampling, except at depth edges: there each pixel takes the neighbour with the closest depth."""
++    H, W = z.shape
++    h, w = zl.shape
++    out = D.up(a, q, (H, W))
++    lo, hi = zl.copy(), zl.copy()
++    for dy, dx in ((0, 1), (1, 0), (1, 1), (0, -1), (-1, 0), (-1, -1), (1, -1), (-1, 1)):
++        s = np.roll(zl, (dy, dx), (0, 1))
++        lo, hi = np.minimum(lo, s), np.maximum(hi, s)
++    edge = np.repeat(np.repeat(hi > lo * 1.15, q, 0), q, 1)
++    e = np.zeros((H, W), bool)
++    e[:edge.shape[0], :edge.shape[1]] = edge[:H, :W]
++    y, x = np.nonzero(e)
++    if len(y):
++        fy, fx = (y + .5) / q - .5, (x + .5) / q - .5
++        y0, x0 = np.floor(fy).astype(np.int64), np.floor(fx).astype(np.int64)
++        zz, acc, ww = np.minimum(z[y, x], 60), 0, 0
++        for j in (0, 1):
++            for i in (0, 1):
++                yy, xx = np.clip(y0 + j, 0, h - 1), np.clip(x0 + i, 0, w - 1)
++                k = np.abs(fy - y0 - 1 + j) * np.abs(fx - x0 - 1 + i) + .02
++                k = (k * np.exp(-np.abs(zl[yy, xx] - zz) / (.03 * zz)) + 1e-9).astype(f32)
++                acc, ww = acc + a[yy, xx] * k[:, None], ww + k
++        out[y, x] = acc / ww[:, None]
++    return out
++
++
++def volume(R, col, z, cam, mood):
++    """Light in the air: ray march through the sun's shadow map, beams from behind, lamps, window shafts."""
++    q = 8
++    H, W = R.h, R.w
++    h, w = H // q, W // q
++    o = q // 2
++    zl = np.minimum(z[o::q, o::q][:h, :w], 60)
++    zz = zl.reshape(-1)
++    X, Y = R.xs[o::q, o::q][:h, :w], R.ys[o::q, o::q][:h, :w]
++    rx, ry = ((X - W / 2) / cam.focal).reshape(-1), ((H / 2 - Y) / cam.focal).reshape(-1)
++    d = rx[:, None] * cam.r.astype(f32) + ry[:, None] * cam.u.astype(f32) + cam.f.astype(f32)
++    ln = np.sqrt((d * d).sum(1))
++    pos = cam.pos.astype(f32)
++    acc = np.zeros((h * w, 3), f32)
++    yy, xx = np.divmod(np.arange(h * w), w)
++    jit = np.mod(52.9829189 * np.mod(.06711056 * xx + .00583715 * yy, 1), 1).astype(f32)
++    ka, kb = VOL.get(mood.name, (.002, .1))
++    inside = getattr(mood, 'interior', False)
++    if not inside and ka + kb > 0:
++        n, sm = 16, R._smap
++        dt = np.minimum(zz, 24.) / n
++        B, cen, half, S = sm['B'].T.astype(f32), sm['center'].astype(f32), sm['half'], R.sres
++        rows, sid_ = sm['rows'], sm['sid']
++        s_l = np.zeros(h * w, f32)
++        for k in range(n):
++            p = pos + d * ((k + jit) * dt)[:, None]
++            air = np.exp(-np.maximum(p[:, 1], 0) * .22) * dt
++            lc = (p - cen) @ B
++            mx = ((lc[:, 0] / half * .5 + .5) * S).astype(np.int32)
++            my = ((.5 - lc[:, 1] / half * .5) * S).astype(np.int32)
++            inb = (mx >= 0) & (mx < S) & (my >= 0) & (my < S)
++            sid = np.zeros(len(mx), np.int32)
++            sid[inb] = sid_[my[inb], mx[inb]]
++            g = rows[sid]
++            nz = np.where(np.abs(g[:, 2]) < 1e-4, -1e-4, g[:, 2])
++            occ = (g[:, 3] - g[:, 0] * lc[:, 0] - g[:, 1] * lc[:, 1]) / nz
++            s_l += air * ~((sid > 0) & (lc[:, 2] > occ + .05))
++        acc += s_l[:, None] * (mood.sun_col * mood.sun).astype(f32) * f32(ka)
++        # beams: they fan out from the light's vanishing point; trees, roofs and people in between cut them
++        pr = cam.cam(cam.pos + mood.R * 1000)
++        if pr[2] > 50:
++            sx, sy = cam.proj(pr)
++            dx, dy = X - f32(sx), Y - f32(sy)
++            dist = np.hypot(dx, dy) / H
++            an = np.arctan2(dx, dy)
++            t = getattr(R, 'time', 0.)
++            g = .62 * D.noise_bl(an * 95 + 40 + t * .5, an * 0 + 33.) + .38 * D.noise_bl(an * 240 + 90 - t * .8, an * 0 + 121.)
++            g = np.clip((g + .02) / .32, 0, 1)
++            g = g * g * (3 - 2 * g)
++            open_ = np.clip((zl - 9) / 14, 0, 1)
++            see = np.zeros((h, w), f32)
++            for k in range(14):
++                f = 1 - (k + jit.reshape(h, w)) / 14 * .75
++                yi = np.clip((sy + dy * f) / q, 0, h - 1).astype(np.int64)
++                xi = np.clip((sx + dx * f) / q, 0, w - 1).astype(np.int64)
++                see += open_[yi, xi] / 14
++            zf = R._zf or 5.
++            deep = .10 + .90 * np.clip((zl - zf * 1.05) / 9, 0, 1)
++            be = g * (.25 + .75 * see) * deep * np.exp(-dist * 1.15) * kb
++            acc += be.reshape(-1)[:, None] * to_lin(hexc(mood.glow)).astype(f32)
++    dn = d / ln[:, None]
++    tm = zz * ln
++    for lp, c, st, rad in sorted(mood.points, key=lambda a: np.linalg.norm(np.asarray(a[0]) - cam.pos))[:5]:
++        v = np.asarray(lp, f32) - pos                       # exact integral of 1/d2 along the ray
++        b = dn @ v
++        hh = np.sqrt(np.maximum((v * v).sum() - b * b, .03))
++        I = (np.arctan((tm - b) / hh) + np.arctan(b / hh)) / hh
++        I = np.maximum(I - 2.6 / rad, 0) * np.clip(1 - hh / rad, 0, 1)
++        acc += np.minimum(I, 9)[:, None] * (np.asarray(c, f32) * f32(st * mood.practical * (.007 if inside else .010)))
++    for x0, x1, y0, y1, z0, dirv, c, st in getattr(mood, 'windows', None) or ():
++        n = 22
++        dt = np.minimum(zz, 14.) / n
++        s = np.zeros(h * w, f32)
++        for k in range(n):
++            p = pos + d * ((k + jit) * dt)[:, None]
++            u = (p[:, 2] - z0) / dirv[2]
++            ox, oy = p[:, 0] - dirv[0] * u, p[:, 1] - dirv[1] * u
++            sf = .05 + .05 * np.maximum(u, 0)
++            e = np.clip((ox - x0) / sf, 0, 1) * np.clip((x1 - ox) / sf, 0, 1) * np.clip((oy - y0) / sf, 0, 1) * np.clip((y1 - oy) / sf, 0, 1)
++            e *= np.clip(np.abs(ox - (x0 + x1) / 2) / .06, 0, 1)
++            s += e * (u > 0) * np.exp(-np.maximum(u, 0) * .35) * dt
++        acc += s[:, None] * np.asarray(c, f32) * f32(st)
++    if acc.max() <= 1e-4:
++        return
++    a = _joint_up(_bilateral(acc.reshape(h, w, 3), zl), zl, z, q)
++    col += a * np.clip(1 - col * f32(.45), .15, 1)
++
++
++# ----------------------------------------------------------------------------------------------- 6. colour correction
++# white balance, shadows tint, highlights tint, saturation, contrast, gain
++GRADE = {'day': ((1.015, 1.0, .985), (-.035, .0, .05), (.045, .012, -.05), 1.10, .34, 1.05),
++         'golden': ((1.03, 1.0, .95), (-.05, .0, .07), (.06, .015, -.07), 1.08, .34, 1.05),
++         'rojo': ((1.0, 1.0, 1.02), (-.06, .0, .10), (.05, .02, -.05), .94, .30, 1.10),
++         'night': ((.98, 1.0, 1.04), (-.06, .0, .08), (.07, .02, -.07), 1.08, .30, 1.12),
++         'oscuro': ((.96, 1.0, 1.06), (-.05, .0, .06), (.0, .0, .0), .85, .25, 1.05),
++         'space': ((1.0, 1.0, 1.02), (-.05, .0, .07), (.04, .01, -.04), 1.05, .32, 1.05)}
++_LUT = {}
++
++
++def grade(col, mood):
++    """White balance, split toning, vibrance; then per-mood exposure, soft film shoulder and S-curve in one lookup."""
++    wb, lo, hi, sat, con, gain = GRADE.get(mood.name, GRADE['day'])
++    col *= np.asarray(wb, f32)
++    lum = (col @ np.array([.2126, .7152, .0722], f32))[..., None]
++    t = np.clip(lum * 1.8, 0, 1)
++    col *= 1 + t * np.asarray(hi, f32) + (1 - t) * np.asarray(lo, f32)
++    mx, mn = col.max(2, keepdims=True), col.min(2, keepdims=True)
++    s = (mx - mn) / (mx + f32(1e-3))
++    k = 1 + (sat - 1) * (1.4 - s)                              # vibrance: dull colours gain more than vivid ones
++    col += (col - lum) * (k - 1)
++    if mood.name not in _LUT:
++        x = np.arange(8192, dtype=np.float64) / 2048 * gain
++        x = np.where(x < .62, x, .62 + .38 * (1 - np.exp(-(x - .62) / .40)))
++        y = np.where(x <= .0031308, x * 12.92, 1.055 * np.power(x, 1 / 2.4) - .055)
++        y = np.clip(y, 0, 1)
++        y = y * (1 - con) + y * y * (3 - 2 * y) * con
++        _LUT[mood.name] = (np.clip(y, 0, 1) * 255 + .5).astype(np.uint8)
++    return _LUT[mood.name]
+diff -ruN -x __pycache__ orig/shorts-de-bloques/blockyphone/props.py skill/shorts-de-bloques/blockyphone/props.py
+--- orig/shorts-de-bloques/blockyphone/props.py	2026-12-04 14:20:36.000000000 +0000
++++ skill/shorts-de-bloques/blockyphone/props.py	2027-01-02 16:07:59.515893819 +0000
+@@ -258,7 +258,7 @@
+     M = at(x, z, yaw)
+     return [Obj(rbox(1.2, 0.35, 2.1, '#8a5a34', r=0.03, seg=1, y0=True), M, mat='wood', contact=0.15),
+             Obj(rbox(1.15, 0.22, 2.0, '#f2efe8', r=0.08, seg=2), M @ T(0, 0.46, 0), mat='matte'),
+-            Obj(rbox(1.18, 0.12, 1.4, col, r=0.05, seg=2), M @ T(0, 0.6, 0.3), mat='matte'),
++            Obj(rbox(1.18, 0.12, 1.4, col, r=0.05, seg=2), M @ T(0, 0.6, 0.3), mat='matte', bias=-0.15),
+             Obj(rbox(0.75, 0.16, 0.38, '#ffffff', r=0.07, seg=2), M @ T(0, 0.65, -0.75), mat='matte'),
+             Obj(rbox(1.2, 0.8, 0.08, '#8a5a34', r=0.03, seg=1, y0=True), M @ T(0, 0, -1.05), mat='wood')]
+ 
+@@ -398,12 +398,210 @@
+     return o
+ 
+ 
++def meteor(x=0, z=0, yaw=0.0, r=1.0):
++    """Burning rock with a tail that points up and back."""
++    o = [Obj(sphere(r, '#4a2a26', nu=11, nv=7, jitter=0.22, seed=5), T(0, 0, 0), mat='rock', shadow=False)]
++    rnd = np.random.RandomState(3)
++    for i in range(9):                              # glowing cracks
++        a, b = rnd.uniform(0, 6.28), rnd.uniform(-0.9, 0.9)
++        n = np.array([math.cos(a) * math.cos(b), math.sin(b), math.sin(a) * math.cos(b)])
++        o.append(Obj(sphere(r * rnd.uniform(0.16, 0.3), '#ff8a2a', nu=7, nv=5, seed=i), T(*(n * r * 0.86)), mat='glow', shadow=False))
++    for i in range(11):                             # tail
++        k = (i + 1) / 11.0
++        c = ('#ffd45a', '#ff9a2a', '#ff5a1e')[min(2, int(k * 3))]
++        q = np.array([rnd.uniform(-.25, .25) + 0.9 * k, 0.35 + 2.1 * k, -1.5 * k + rnd.uniform(-.2, .2)]) * r
++        o.append(Obj(sphere(r * 0.62 * (1.12 - k), c, nu=9, nv=6, jitter=0.12, seed=30 + i), T(*q), mat='glow', shadow=False))
++    return o
++
++
++def burst(x=0, z=0, yaw=0.0, n=26, seed=1):
++    """Pieces thrown out in every direction (grow it with s0, s1)."""
++    rnd = np.random.RandomState(seed)
++    o = []
++    for i in range(n):
++        a, b = rnd.uniform(0, 6.28), math.asin(rnd.uniform(-0.7, 1))
++        d = rnd.uniform(0.35, 1.0)
++        q = (d * math.cos(a) * math.cos(b), d * math.sin(b), d * math.sin(a) * math.cos(b))
++        c = ('#fff0b0', '#ffb03a', '#ff6a2a', '#5a3a34')[i % 4]
++        o.append(Obj(sphere(rnd.uniform(0.05, 0.13), c, nu=7, nv=5, jitter=0.2, seed=i), T(*q), mat='rock' if i % 4 == 3 else 'glow',
++                     shadow=False))
++    return o
++
++
++def bolt(x=0, z=0, yaw=0.0, h=7.0):
++    """Lightning from h metres down to the origin."""
++    pts = [(0.0, 0.0), (0.28, 0.9), (-0.12, 1.5), (0.35, 2.6), (-0.2, 3.3), (0.3, 4.6), (0.0, h)]
++    o = []
++    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
++        L = math.hypot(x1 - x0, y1 - y0)
++        an = math.atan2(-(x1 - x0), y1 - y0)
++        for w_, c, dz in ((0.2, '#8fd0ff', 0.0), (0.1, '#ffffff', 0.06)):
++            o.append(Obj(box(w_, L + 0.1, 0.06, c), T((x0 + x1) / 2, (y0 + y1) / 2, dz) @ Rz(an), mat='glow', shadow=False))
++    return o
++
++
++def orb(x=0, z=0, yaw=0.0, col='#ffd23a', r=0.16):
++    return [Obj(smooth(sphere(r, col, nu=16, nv=10), 'sph'), T(0, 0, 0), mat='glow', shadow=False),
++            Obj(smooth(sphere(r * 0.6, '#ffffff', nu=12, nv=8), 'sph'), T(0, r * 0.25, r * 0.5), mat='glow', shadow=False, bias=-0.05)]
++
++
++def smoke(x=0, z=0, yaw=0.0, n=9, col='#8d8f98', seed=2):
++    rnd = np.random.RandomState(seed)
++    return [Obj(sphere(rnd.uniform(0.14, 0.3), col, nu=8, nv=6, jitter=0.1, seed=i),
++                T(rnd.uniform(-.6, .6), rnd.uniform(0, 0.7), rnd.uniform(-.35, .35)), mat='matte', shadow=False) for i in range(n)]
++
++
++def confetti(x=0, z=0, yaw=0.0, n=70, seed=4):
++    rnd = np.random.RandomState(seed)
++    cs = ('#ff4f7a', '#ffd23a', '#3ac0ff', '#5ad06a', '#b06aff')
++    return [Obj(box(0.07, 0.1, 0.012, cs[i % 5]), T(rnd.uniform(-1.7, 1.7), rnd.uniform(0, 4.5), rnd.uniform(-1.2, 1.0)) @
++                Ry(rnd.uniform(0, 6)) @ Rx(rnd.uniform(0, 6)), mat='paint', shadow=False) for i in range(n)]
++
++
++def pizza(x=0, z=0, yaw=0.0, r=0.3):
++    """A whole pizza that faces the camera."""
++    o = [Obj(smooth(cylinder(r, 0.05, '#c98a4a', n=26, y0=False), 'cyl'), Rx(math.pi / 2), mat='matte', shadow=False),
++         Obj(smooth(cylinder(r * 0.86, 0.06, '#ffce54', n=26, y0=False), 'cyl'), T(0, 0, 0.012) @ Rx(math.pi / 2), mat='matte', shadow=False)]
++    for i in range(6):
++        a, d = i * 1.05, r * (0.5 if i % 2 else 0.56)
++        o.append(Obj(smooth(cylinder(r * 0.15, 0.03, '#c8392f', n=12, y0=False), 'cyl'),
++                     T(d * math.cos(a), d * math.sin(a), 0.05) @ Rx(math.pi / 2), mat='matte', shadow=False, bias=-0.02))
++    return o
++
++
++def fuego(x=0, z=0, yaw=0.0, t=0.0, h=8.0, r=0.42, n=46):
++    """Fire coming down from the sky as a column; t (s) moves it, so call it every frame ("live")."""
++    rnd = np.random.RandomState(9)
++    o = []
++    for i in range(n):
++        a, d, k = rnd.uniform(0, 6.28), rnd.uniform(0, 1) ** .5, (i / n + t * 0.75) % 1.0
++        y = h * (1 - k)
++        q = r * (0.75 + 0.25 * k) * d
++        w = 0.10 * math.sin(5 * t + 2.2 * y)
++        c = ('#fff3c0', '#ffc23a', '#ff8a1e', '#ff4f14')[min(3, int(d * 4))]
++        o.append(Obj(sphere(r * (0.82 - 0.35 * d), c, nu=8, nv=6, jitter=0.14, seed=i), T(q * math.cos(a) + w, y, q * math.sin(a)) @ np.diag([.8, 1.75, .8, 1.0]) @ Ry(3 * t + i),
++                     mat='glow', shadow=False))
++    for i in range(18):                                 # flames that lick the ground
++        a, k = i * 2.4, (i * .37 + t * 1.5) % 1.0
++        d = r * (0.9 + 1.5 * k)
++        c = ('#ffd45a', '#ff9a2a', '#ff5a1e')[i % 3]
++        sz = 0.24 * math.sin(math.pi * min(1, k + .12))
++        o.append(Obj(sphere(max(.02, sz), c, nu=7, nv=5, jitter=0.15, seed=60 + i), T(d * math.cos(a), .08 + .55 * k, d * math.sin(a)) @ np.diag([.8, 1.7, .8, 1.0]), mat='glow',
++                     shadow=False))
++    return o
++
++
++def numero(x=0, z=0, yaw=0.0, words='SEÑAL 1', col='#ffd23a', size=0.3):
++    """Dark plate with a glowing title."""
++    w = 0.34 + size * (0.68 * len(words) + 0.3 * sum(words.count(q) for q in 'MOCQG'))
++    return [Obj(rbox(w + .07, size * 1.75 + .07, 0.05, col, r=0.05, seg=2), T(0, 0, -0.02), mat='glow', shadow=False),
++            Obj(rbox(w, size * 1.75, 0.07, '#17131f', r=0.04, seg=2), T(0, 0, 0), mat='paint', shadow=False,
++                decals={'front': [text(words, size, col, 'neon')]})]
++
++
++def pergamino(x=0, z=0, yaw=0.0, half=0, s=1.0):
++    """The covenant: a big parchment with PACTO and a seal. half: 1 left piece, 2 right piece (torn)."""
++    w, h = 0.95 * s, 0.68 * s
++    rag = [(.0, h / 2), (.05, .2 * h), (-.05, .05 * h), (.04, -.15 * h), (-.03, -.32 * h), (.02, -h / 2)]
++    ink = '#4a2f1c'
++    L = [dec(-.36 * s, y * s, .36 * s, (y + .022) * s, ink, 'matte') for y in (-.02, -.09, -.16)]
++    if not half:
++        return [Obj(rbox(w, h, 0.03, '#ead9b0', r=0.01, seg=1), T(0, 0, 0), mat='matte', shadow=False,
++                    decals={'front': [text('PACTO', .16 * s, ink, 'matte', 0, .15 * s)] + L}),
++                Obj(smooth(cylinder(.075 * s, .03, '#b3262a', n=18, y0=False), 'cyl'), T(.3 * s, -.23 * s, .03) @ Rx(math.pi / 2), mat='plastic', shadow=False)]
++    sg = -1 if half == 1 else 1
++    poly = [(sg * w / 2, h / 2)] + [(a * s, b) for a, b in rag] + [(sg * w / 2, -h / 2)]
++    o = []
++    base = rbox(w, h, 0.03, '#ead9b0', r=0.0, seg=1)
++    pts = np.array(poly if sg < 0 else poly[::-1], float)
++    from .mesh import prism as _pr
++    inv = (np.array([[0, 0], [0, 0], [0, 0]], float), hexc(ink), True, 'matte')
++    o.append(Obj(box(w / 2 - .03, h, .03, '#ead9b0'), T(sg * (w / 4 + .015), 0, 0), mat='matte', shadow=False,
++                 decals={'front': [text('PAC' if half == 1 else 'TO', .16 * s, ink, 'matte', -.02 * s if half == 1 else -.07 * s, .15 * s)] +
++                         [dec(-.16 * s, y * s, .16 * s, (y + .022) * s, ink, 'matte') for y in (-.02, -.09, -.16)]}))
++    for i in range(6):                                   # torn edge: little teeth
++        o.append(Obj(box(.07, h / 6, .028, '#f4e7c6'), T(sg * (.0 + .02 * (i % 2)), -h / 2 + (i + .5) * h / 6, 0) @ Rz(.35 * (1 if i % 2 else -1)),
++                     mat='matte', shadow=False))
++    return o
++
++
++def trono(x=0, z=0, yaw=0.0):
++    """Golden throne on two steps, seat 0.62 m."""
++    M = at(x, z, yaw)
++    g, rd = '#d9a42e', '#7a1424'
++    o = [Obj(rbox(1.5, .62, .95, g, r=.04, seg=1, y0=True), M @ T(0, 0, 0), mat='metal', contact=.3),
++         Obj(rbox(1.05, .06, .8, rd, r=.02, seg=1), M @ T(0, .62, .06), mat='matte', shadow=False),
++         Obj(rbox(1.5, 2.3, .2, g, r=.05, seg=2, y0=True), M @ T(0, .3, -.42), mat='metal'),
++         Obj(rbox(1.1, 1.6, .06, rd, r=.03, seg=1, y0=True), M @ T(0, .72, -.3), mat='matte', shadow=False)]
++    for sx in (-1, 1):
++        o += [Obj(rbox(.2, .5, .9, g, r=.05, seg=1, y0=True), M @ T(sx * .66, .5, .02), mat='metal'),
++              Obj(smooth(sphere(.15, g, nu=16, nv=10), 'sph'), M @ T(sx * .66, 2.68, -.42), mat='metal', shadow=False)]
++    return o + [Obj(smooth(sphere(.2, '#ff5a2a', nu=16, nv=10), 'sph'), M @ T(0, 2.66, -.4), mat='glow', shadow=False)]
++
++
++def camara_tv(x=0, z=0, yaw=0.0):
++    """TV camera on a tripod; the lens looks to -z."""
++    M = at(x, z, yaw)
++    o = [Obj(rbox(.34, .3, .6, '#5a6072', r=.03, seg=1), M @ T(0, 1.35, 0), mat='plastic', contact=.2),
++         Obj(smooth(cylinder(.11, .22, '#2a2d36', n=16, y0=False), 'cyl'), M @ T(0, 1.35, -.4) @ Rx(math.pi / 2), mat='plastic', shadow=False),
++         Obj(rbox(.24, .17, .04, '#101218', r=.01, seg=1), M @ T(0, 1.62, .28), mat='plastic', shadow=False,
++             decals={'front': [dec(-.1, -.065, .1, .065, '#5fa8ff', 'screen')]}),
++         Obj(sphere(.03, '#ff2a2a', nu=8, nv=6), M @ T(.12, 1.44, .31), mat='glow', shadow=False)]
++    for a in (.5, 2.6, 4.7):
++        o.append(Obj(cylinder(.025, 1.3, '#8a90a0', n=8), M @ T(.34 * math.cos(a), 0, .34 * math.sin(a)) @ Rz(.26 * math.cos(a)) @ Rx(-.26 * math.sin(a)),
++                     mat='metal', shadow=False))
++    return o
++
++
++def podio(x=0, z=0, yaw=0.0, words='PAZ'):
++    M = at(x, z, yaw)
++    return [Obj(rbox(.9, .8, .4, '#1f2f5a', r=.03, seg=1, y0=True), M, mat='paint', contact=.25,
++                decals={'front': [text(words, .2, '#ffd23a', 'paint', 0, .1)]}),
++            Obj(rbox(1.0, .06, .5, '#e8e2d6', r=.02, seg=1), M @ T(0, .83, 0), mat='paint')] + \
++           [Obj(cylinder(.014, .2, '#22252c', n=6), M @ T(sx, .85, .1) @ Rx(.25), mat='metal', shadow=False) for sx in (-.12, .12)] + \
++           [Obj(sphere(.04, '#22252c', nu=8, nv=6), M @ T(sx, 1.06, .15), mat='plastic', shadow=False) for sx in (-.12, .12)]
++
++
++def multitud(x=0, z=0, yaw=0.0, cols=7, rows=6, seed=5, back=False, dx=.95, dz=1.0):
++    """A crowd of block people (instances of one body); they look to +z, or show their backs."""
++    rnd = np.random.RandomState(seed)
++    M = at(x, z, yaw)
++    out = []
++    sh_ = ('#3f6fb5', '#b5483f', '#4a9a6a', '#d8a03a', '#7a5ab0', '#e8e4dc', '#3a4250', '#c86a9a')
++    sk = ('#f0c4a0', '#c98d66', '#9c6544', '#e2ae88')
++    hr = ('#2a1c14', '#4a3a30', '#15100e', '#8a5a2a')
++    for r in range(rows):
++        ps = []
++        for c in range(cols):
++            px = (c - (cols - 1) / 2) * dx + (dx / 2 if r % 2 else 0) + rnd.uniform(-.1, .1)
++            q = M @ T(px, 0, -r * dz + rnd.uniform(-.1, .1)) @ Ry(rnd.uniform(-.12, .12) + (math.pi if back else 0))
++            k = rnd.uniform(.9, 1.06)
++            sc, kc, hc = sh_[rnd.randint(8)], sk[rnd.randint(4)], hr[rnd.randint(4)]
++            add = lambda w, h, d, col, y, dxx=0, dzz=0, m='matte': ps.append(Obj(box(w * k, h * k, d * k, col, y0=True), q @ T(dxx * k, y * k, dzz * k), mat=m))
++            for s_ in (-1, 1):
++                add(.25, .52, .26, '#2e3340', 0, s_ * .135)
++                add(.25, .55, .26, sc, .54, s_ * .41)
++                add(.24, .12, .25, kc, .42, s_ * .41)
++            add(.55, .55, .28, sc, .54)
++            add(.42, .42, .40, kc, 1.12, 0, 0, 'skin')
++            add(.46, .12, .44, hc, 1.48)
++            add(.46, .26, .10, hc, 1.26, 0, -.19)
++            for s_ in (-1, 1):
++                add(.045, .075, .02, '#15161a', 1.32, s_ * .09, .2)
++            add(.15, .03, .02, '#5a2a24', 1.22, 0, .2)
++        out.append(merge(ps, mat='matte', shadow=True, contact=0.0))
++    return out
++
++
+ # name -> (function, needs) for storyboard placement: {"prop": name, "at": [x, z], "yaw": .., other kwargs}
+ PROPS = {
+     'tree': tree, 'bush': bush, 'flowers': flowers, 'hydrant': hydrant, 'mailbox': mailbox, 'street_lamp': street_lamp,
+     'rock': rock, 'bench': bench, 'car': car, 'trash_bin': trash_bin, 'sign': sign, 'shelf': shelf_unit,
+     'counter': counter, 'register': register, 'fridge': fridge, 'crate': crate, 'bed': bed, 'desk': desk,
+     'chair': chair, 'bookshelf': bookshelf, 'plant': plant, 'wardrobe': wardrobe, 'rocket': rocket, 'dome': base_dome,
++    'meteor': meteor, 'burst': burst, 'bolt': bolt, 'orb': orb, 'smoke': smoke, 'confetti': confetti, 'pizza': pizza,
++    'fuego': fuego, 'numero': numero, 'pergamino': pergamino, 'trono': trono, 'camara_tv': camara_tv, 'podio': podio,
++    'multitud': multitud,
+     'crystal': crystal, 'alien_plant': alien_plant, 'rover': rover,
+ }
+ 
+@@ -424,6 +622,8 @@
+     if name == 'phone':
+         return mk([(rbox(0.08, 0.16, 0.012, '#1c1e24', r=0.01, seg=1), T(0, 0.05, 0.02), 'plastic',
+                     {'decals': {'front': [dec(-0.034, -0.07, 0.034, 0.07, '#6ab0ff', 'screen')]}})])
++    if name == 'pizza':
++        return mk([(o.mesh, T(0.05, 0.12, 0.14) @ o.M @ np.diag([.62, .62, .62, 1.0]), 'matte', {}) for o in pizza()])
+     if name == 'cup':
+         return mk([(smooth(cylinder(0.045, 0.11, '#f2efe8', n=12), 'cyl'), T(0, 0.0, 0.02), 'plastic', {})])
+     if name == 'box':
+@@ -440,12 +640,14 @@
+     if name == 'money':
+         return mk([(box(0.3, 0.15, 0.006, '#5fae5a'), T(0, 0.12, 0.06) @ Rx(-0.25), 'matte',
+                     {'decals': {'front': [dec(-0.12, -0.05, 0.12, 0.05, '#3f8a44', 'matte'), text('$100', 0.06, '#e8f4e0', 'matte')]}})])
++    if name == 'pacto':
++        return mk([(o.mesh, T(0.0, 0.16, 0.16) @ o.M, 'matte', {'decals': o.decals} if getattr(o, 'decals', None) else {}) for o in pergamino(s=.5)])
+     if name == 'letter':
+         return mk([(box(0.2, 0.14, 0.005, '#f6f3ea'), T(0, 0.06, 0.04), 'matte', {})])
+     if name.startswith('sign:'):
+         words = name.split(':', 1)[1]
+         w = max(0.5, 0.12 + 0.09 * len(words))
+-        return mk([(rbox(w, 0.34, 0.03, '#f2efe6', r=0.02, seg=1), T(0, 0.3, 0.06), 'paint',
+-                    {'decals': {'front': [text(words, 0.14, '#1e2230')]}}),
+-                   (box(0.03, 0.4, 0.03, '#8a6a4a', y0=True), T(0, -0.05, 0.06), 'wood', {})])
++        return mk([(rbox(w, 0.34, 0.03, '#f2efe6', r=0.02, seg=1), T(0.18, 0.14, 0.06), 'paint',
++                    {'decals': {'front': [text(words, 0.095, '#1e2230')]}}),
++                   (box(0.03, 0.4, 0.03, '#8a6a4a', y0=True), T(0.18, -0.15, 0.06), 'wood', {})])
+     return None
+diff -ruN -x __pycache__ orig/shorts-de-bloques/blockyphone/qa.py skill/shorts-de-bloques/blockyphone/qa.py
+--- orig/shorts-de-bloques/blockyphone/qa.py	2026-12-04 18:26:06.000000000 +0000
++++ skill/shorts-de-bloques/blockyphone/qa.py	2026-12-29 03:36:58.771414787 +0000
+@@ -84,6 +84,8 @@
+                 t = b['t'] + (e - b['t']) * (k + 0.5) / 4
+                 heads = project_head(st, t)
+                 on = s['on'] if isinstance(s['on'], list) else [s['on'] or next(iter(st.cast))]
++                if b['frame'] == 'insert' and s.get('at'):
++                    on = []                            # an object fills the frame, nobody's head is expected
+                 if b['frame'] == 'ots':
+                     on = on[1:]                        # over the shoulder: the near person is meant to be cut
+                 for name in on:
+diff -ruN -x __pycache__ orig/shorts-de-bloques/blockyphone/render.py skill/shorts-de-bloques/blockyphone/render.py
+--- orig/shorts-de-bloques/blockyphone/render.py	1980-01-01 00:00:00.000000000 +0000
++++ skill/shorts-de-bloques/blockyphone/render.py	2027-01-02 16:04:07.527293579 +0000
+@@ -3,6 +3,7 @@
+ Frames are rendered natively at 1080x1920 (--fast: 720x1280, --draft: 360x640, both scaled by ffmpeg).
+ `render` renders missing 1-second segments until the time budget is used; run it again until it prints DONE.
+ Each segment writes chunks/seg_NNNNN.json (render_info: frames, seconds, s/frame, workers, size, versions)."""
++import copy
+ import hashlib
+ import json
+ import math
+@@ -20,6 +21,7 @@
+ from . import usable_cpus
+ from . import director as dr
+ from . import moods as M
++from . import poses as Q
+ from . import sets as S
+ from .deferred import Deferred, Cam
+ from .deferred import rbox
+@@ -66,18 +68,48 @@
+             self._extra = objs
+         return self._extra
+ 
++    def _fx(self, e, t):
++        """A moving prop of the shot (storyboard 'fx') at time t."""
++        if (t < e['t'] and not e.get('pre')) or t >= e['t1']:
++            return []
++        if e.get('blink') and int((t - e['t']) * 18) % 3 == 1:
++            return []
++        k = Q.EASE[e.get('ease', 'lin')]((t - e['t']) / max(1e-3, e.get('dur', 1.0)))
++        a, b = np.array(e['a'], float), np.array(e.get('b', e['a']), float)
++        x = a + (b - a) * k
++        x[1] += e.get('arc', 0.0) * 4 * k * (1 - k)
++        s = e.get('s0', 1.0) + (e.get('s1', e.get('s0', 1.0)) - e.get('s0', 1.0)) * k
++        key = (e['p'], json.dumps(e.get('args', {}), sort_keys=True))
++        cache = self.__dict__.setdefault('_fxc', {})
++        if e.get('live'):
++            cache[key] = PROPS[e['p']](0.0, 0.0, t=max(0.0, t - e['t']), **e.get('args', {}))
++        elif key not in cache:
++            cache[key] = PROPS[e['p']](0.0, 0.0, **e.get('args', {}))
++        G = T(*x) @ Ry(e.get('yaw', 0.0) + e.get('spin', 0.0) * (t - e['t'])) @ Rx(e.get('rx', 0.0) + e.get('tumble', 0.0) * (t - e['t'])) \
++            @ np.diag([s, s, s, 1.0])
++        out = []
++        for o in cache[key]:
++            o = copy.copy(o)
++            o.M = G @ o.M
++            if x[1] > 0.3:
++                o.contact = 0.0
++            out.append(o)
++        return out
++
+     def scene(self, t):
+         sh = self.story.shot_at(t)
+         mood = M.get(sh['mood'])
+         st = S.build(sh['set'], mood, sh.get('set_args') or {})
+         mood.points = [(p, c, s, r) for p, c, s, r in st['lights']]
+         if st.get('interior'):            # indoors the key comes from high above (ceiling light): shadows stay under things
++            mood.interior = True
+             mood.sun_el, mood.sun, mood.hemi = 66.0, mood.sun * 0.85, mood.hemi + 0.08
++        mood.windows = st.get('windows')
+         return sh, mood, st
+ 
+     def frame(self, f):
+         fps = self.plan['fps']
+-        t = f / fps
++        t = max(f, 1) / fps                 # frame 0 = frame 1: gestures are already in place on the cover frame
+         if self.blur == 1:
+             img = self._render(t, t, True)
+         else:
+@@ -104,14 +136,18 @@
+                 p0, t0_, *_ = self.story.camera(beat['t'], self.w, self.h)
+                 self._fg = {key: S.foreground(st['fg'], p0, t0_, seed=int(beat['t'] * 10))}
+             objs += self._fg[key]
++        self.R.field, self.R.time, self.R.avoid = st.get('field'), t, []
+         for name in (sh.get('cast') or self.story.cast):
+             p, expr, blink, look, talk, hold = self.story.actor(name, t, pos)
++            self.R.avoid.append((p['x'], p['z'], 0.20))
+             objs += C.build(self.story.look_at_time(name, t), p, expr, blink, gid=name, look_dir=look, talk=talk,
+                             hold=hold)
+             for item, ip, rot, yaw in self.story.debris(name, t, (p['x'], 0, p['z'])):
+                 u_ = C.dims(self.story.looks[name])['u']
+                 objs.append(Obj(rbox(round(0.72 * u_, 4), round(0.32 * u_, 4), round(0.5 * u_, 4), '#b5482f', r=0.04 * u_,
+                                      seg=1), T(*ip) @ Ry(yaw) @ Rx(rot), mat='matte', contact=0.3))
++        for e in sh.get('fx', []):
++            objs += self._fx(e, t)
+         overlay = (lambda c: self.cap.draw(c, t_cap)) if caption else None
+         return self.R.render(objs, cam, mood, (), overlay=overlay, focus=focus).copy()
+ 
+@@ -214,7 +250,7 @@
+     cmd = [ffmpeg_exe(), '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (rt.w, rt.h),
+            '-r', str(rt.plan['fps']), '-i', '-'] + \
+           (['-vf', 'scale=%d:%d:flags=lanczos' % (ow, oh)] if (ow, oh) != (rt.w, rt.h) else []) + ['-c:v', 'libx264',
+-           '-preset', 'veryfast', '-crf', '17', '-pix_fmt', 'yuv420p', '-threads', '1', '-x264-params',
++           '-preset', 'veryfast', '-crf', '13', '-pix_fmt', 'yuv420p', '-threads', '1', '-x264-params',
+            'keyint=%d' % SEG, tmp]
+     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+     t0 = time.time()
+@@ -329,7 +365,7 @@
+     video = os.path.join(project, '_video.mp4')
+     # re-encode the joined segments on a fixed 30 fps clock (copying segment timestamps drifts to 29.8 fps)
+     subprocess.run([ffmpeg_exe(), '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-vf',
+-                    'fps=%d' % plan['fps'], '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p',
++                    'fps=%d' % plan['fps'], '-c:v', 'libx264', '-preset', 'slow', '-crf', '15', '-pix_fmt', 'yuv420p',
+                     '-t', '%.3f' % plan['duration'], video], check=True)
+     mix = audio.build_mix(project, plan['duration'])
+     out = os.path.join(project, out_name or ('draft.mp4' if quality == 'draft' else 'final.mp4'))
+diff -ruN -x __pycache__ orig/shorts-de-bloques/blockyphone/sets.py skill/shorts-de-bloques/blockyphone/sets.py
+--- orig/shorts-de-bloques/blockyphone/sets.py	2026-12-04 14:20:26.000000000 +0000
++++ skill/shorts-de-bloques/blockyphone/sets.py	2027-01-02 16:06:56.460485748 +0000
+@@ -7,8 +7,8 @@
+ import numpy as np
+ 
+ from . import props as P
+-from .deferred import rbox
+-from .mesh import Obj, T, box, hexc, merge, plane, sphere, to_lin
++from .deferred import rbox, smooth
++from .mesh import Obj, T, box, cylinder, hexc, merge, plane, sphere, to_lin
+ 
+ WARM = to_lin(hexc('#ffc27a'))
+ COOL = to_lin(hexc('#9fd0ff'))
+@@ -33,11 +33,11 @@
+     for xx in np.arange(-80, 80, 4.0):
+         flat.append(_strip(-7.68, -7.52, '#f1c232', 'paint', xx, xx + 1.8, 0.006))
+     objs.append(merge(flat, layer=1))
+-    curbs = []
+-    for zc in (-4.2, -11.0):
++    for zc in (-4.2, -11.0):                          # one object per side: people on the road sort between them
++        curbs = []
+         for xx in np.arange(-48, 48, 4.0):
+             curbs.append(Obj(box(4.0, 0.14, 0.26, '#d2cec4', y0=True), T(xx + 2, 0, zc), mat='concrete'))
+-    objs.append(merge(curbs, mat='concrete'))
++        objs.append(merge(curbs, mat='concrete'))
+     kinds = ['blue', 'brick', 'cream', 'green', 'red', 'brick', 'blue']
+     roofs = ['#4a4f5c', '#5a3a2c', '#6b3a2c', '#4a4f5c', '#5a3a2c', '#3f4452', '#6b3a2c']
+     for i, hx in enumerate(range(-33, 34, 11)):
+@@ -64,7 +64,8 @@
+     lights = [((-6.5, 4.05, -3.0), WARM, 2.2, 9.0), ((7.5, 4.05, -3.0), WARM, 2.2, 9.0)]
+     if night:
+         lights += [((-33 + 22 * k, 2.5, -18.5), WARM, 1.2, 6.0) for k in range(4)]
+-    return dict(objs=objs, spots=SPOTS['street'], lights=lights, interior=False, fg='garden')
++    return dict(objs=objs, spots=SPOTS['street'], lights=lights, interior=False, fg='garden',
++                field=('pasto', 'margarita', 'hojas', 'piedritas'))
+ 
+ 
+ # ---------------------------------------------------------------------------------------------------- shop
+@@ -109,6 +110,12 @@
+     back = [(p[0] + np.array([0.6, 0.2]) if not isinstance(p[0], dict) else p[0], p[1], p[2], p[3]) for p in back]
+     poster = [(pp[0] + np.array([-2.3, 0.3]) if not isinstance(pp[0], dict) else dict(pp[0], x=-2.3, y=0.65), pp[1], pp[2],
+                pp[3]) for pp in P.poster(args.get('poster', 'ESPACIO'), '#2a3a6a')]
++    if args.get('photo'):
++        poster = photo_decals(-1.35, 0.12) if args['photo'] == 1 else photo_1926(-1.35, 0.12)
++    if args.get('secret'):
++        back = back[-1:]
++        poster = [P.dec(-0.62, -1.5, 0.62, 0.72, '#20242c', 'metal'), P.dec(-0.52, -1.5, 0.52, 0.62, '#7fffe0', 'glow'),
++                  P.dec(-0.34, -1.5, 0.34, 0.45, '#d8fff6', 'glow')]
+     objs += [Obj(box(2 * W, Hh, 0.3, wall, y0=True), T(0, 0, -D - 0.15), mat='wall', shadow=False,
+                  decals={'front': back + poster}),
+              Obj(box(0.3, Hh, 2 * D + 4, wall, y0=True), T(-W - 0.15, 0, 0), mat='wall', shadow=False),
+@@ -118,10 +125,79 @@
+     objs += P.bed(-2.6, -1.9, 0.0, args.get('blanket', '#3a6ab0'))
+     objs += P.desk(2.4, -D + 0.45, 0.0) + P.chair(2.4, -2.0, math.pi) + P.desk_lamp(3.0, 0.775, -D + 0.4)
+     objs += P.bookshelf(W - 0.25, -0.6, -math.pi / 2, seed=4) + P.plant(-W + 0.45, 0.8, seed=5, s=1.2)
+-    objs += P.rug(0.0, -0.2, 2.6, 1.8, '#8a3a4a') + P.wardrobe(-W + 0.35, -0.6, math.pi / 2)
++    objs += P.rug(0.0, -0.2, 2.6, 1.8, '#8a3a4a') + (P.wardrobe(-1.55, -D + 0.35, 0.0) if args.get('secret') else P.wardrobe(-W + 0.35, -0.6, math.pi / 2))
+     lights = [((3.0, 1.15, -D + 0.5), WARM, 1.4, 3.5), ((2.4, 1.05, -D + 0.6), COOL, 0.8, 2.6),
+-              ((0.0, Hh - 0.2, 0.0), to_lin(hexc('#ffe8c8')), 0.6 if night else 0.3, 7.0)]
+-    return dict(objs=objs, spots=SPOTS['room'], lights=lights, interior=True, fg='room')
++              ((0.0, Hh - 0.2, 0.0), to_lin(hexc('#ffe8c8')), 2.8 if night else 0.3, 7.0)]
++    if args.get('secret'):
++        lights += [((0.0, 1.2, -D + 0.6), to_lin(hexc('#7fffe0')), 2.6, 5.0)]
++    return dict(objs=objs, spots=SPOTS['room'], lights=lights, interior=True, fg='room',
++                windows=None if args.get('secret') else [(-0.3, 1.5, 1.6, 2.6, -D, (-0.45, -0.62, 1.0),
++                                                          to_lin(hexc('#9fc0ff' if night else '#ffe2b0')), 0.08 if night else 0.12)])
++
++
++def photo_decals(x, y):
++    """Old framed portrait of a block boy with glasses (our own character)."""
++    r = [(-.52, -.66, .52, .66, '#6a4326', 'wood'), (-.44, -.58, .44, .58, '#e9d9b4', 'matte'),
++         (-.30, -.58, .30, -.20, '#b8483a', 'matte'), (-.25, -.22, .25, .28, '#e2ae88', 'matte'),
++         (-.28, .18, .28, .40, '#3a281e', 'matte'), (-.28, .04, -.21, .24, '#3a281e', 'matte'),
++         (-.225, -.06, -.02, .13, '#15171c', 'matte'), (.02, -.06, .225, .13, '#15171c', 'matte'),
++         (-.03, .02, .03, .055, '#15171c', 'matte'), (-.19, -.03, -.055, .10, '#f4fbff', 'matte'),
++         (.055, -.03, .19, .10, '#f4fbff', 'matte'), (-.145, 0, -.095, .07, '#15171c', 'matte'),
++         (.095, 0, .145, .07, '#15171c', 'matte'), (-.09, -.15, .09, -.12, '#7a3a2c', 'matte')]
++    return [P.dec(x + a, y + b, x + c, y + d, col, m) for a, b, c, d, col, m in r]
++
++
++def photo_1926(x, y):
++    """Old photo of two brothers: one with white hair, a small one with a green cap."""
++    r = [(-.72, -.66, .72, .66, '#5a3a22', 'wood'), (-.64, -.58, .64, .58, '#e6d3a6', 'matte'), (-.64, -.58, .64, -.36, '#c2a878', 'matte'),
++         (-.46, -.5, .06, -.1, '#c99a3a', 'matte'), (-.40, -.1, 0, .3, '#dba884', 'matte'), (-.43, .2, .03, .42, '#f6f4fa', 'matte'),
++         (-.43, .06, -.37, .24, '#f6f4fa', 'matte'), (-.30, .06, -.25, .15, '#15171c', 'matte'), (-.15, .06, -.10, .15, '#15171c', 'matte'),
++         (-.27, -.03, -.13, .0, '#7a3a2c', 'matte'),
++         (.16, -.5, .5, -.22, '#8a6a4a', 'matte'), (.18, -.22, .48, .08, '#e0b08c', 'matte'), (.15, .03, .51, .19, '#3f8f5a', 'matte'),
++         (.25, -.10, .29, -.03, '#15171c', 'matte'), (.37, -.10, .41, -.03, '#15171c', 'matte'), (.28, -.17, .38, -.145, '#7a3a2c', 'matte')]
++    d = [P.dec(x + a, y + b, x + c, y + e, col, m) for a, b, c, e, col, m in r]
++    return d + [P.text('1926', 0.13, '#5a3a22', 'matte', x=x + 0.33, y=y + 0.44)]
++
++
++# ---------------------------------------------------------------------------------------------------- lab
++LAB_X = [-6.6 + 1.5 * i for i in range(7)]
++
++
++def capsule(x, z, label, busy, opened):
++    col = '#ffb85a' if busy else '#38d8c8'
++    dark = '#a8622a' if busy else '#15766f'
++    o = [Obj(smooth(cylinder(0.66, 0.16, '#59626e', n=24), 'cyl'), T(x, 0, z), mat='metal', contact=0.3),
++         Obj(smooth(cylinder(0.66, 0.30, '#59626e', n=24), 'cyl'), T(x, 2.12, z), mat='metal'),
++         Obj(box(1.0, 1.98, 0.06, dark, y0=True), T(x, 0.15, z - 0.48), mat='paint', shadow=False,
++             decals={'front': [P.dec(-.44, -.92, .44, .92, dark, 'glow'), P.dec(-.36, -.86, -.30, .86, col, 'glow'),
++                               P.dec(.30, -.86, .36, .86, col, 'glow')]}),
++         Obj(rbox(0.86, 0.24, 0.05, '#f2efe6', r=0.02, seg=1), T(x, 2.27, z + 0.66), mat='paint',
++             decals={'front': [P.text(label, 0.14, '#1e2230')]}, shadow=False)]
++    for sx in (-0.56, 0.56):
++        o.append(Obj(smooth(cylinder(0.045, 1.98, '#aeb8c4', n=10), 'cyl'), T(x + sx, 0.15, z + 0.2), mat='metal'))
++    if not opened:
++        for y in (0.45, 0.78):
++            o.append(Obj(box(1.1, 0.05, 0.05, '#aeb8c4'), T(x, y, z + 0.5), mat='metal'))
++    return o
++
++
++def lab(mood, args):
++    """Secret laboratory: seven capsules in a row; the last one (right) can be busy."""
++    W, D, Hh = 8.2, 3.6, 3.3
++    wall = '#40566a'
++    objs = [_ground('#66747f', 'tile', size=40, z0=20, z1=-40)]
++    stripes = [P.dec(-W, -0.62, W, -0.55, '#38d8c8', 'glow'), P.dec(-W, 1.05, W, 1.12, '#38d8c8', 'glow')]
++    objs += [Obj(box(2 * W, Hh, 0.3, wall, y0=True), T(0, 0, -D - 0.15), mat='wall', shadow=False, layer=1, decals={'front': stripes}),
++             Obj(box(0.3, Hh, 2 * D + 5, wall, y0=True), T(-W - 0.15, 0, 0), mat='wall', shadow=False, layer=1),
++             Obj(box(0.3, Hh, 2 * D + 5, wall, y0=True), T(W + 0.15, 0, 0), mat='wall', shadow=False, layer=1),
++             Obj(box(2 * W + 0.6, 0.3, 2 * D + 5, '#2c3a48', y0=True), T(0, Hh, 0), mat='unlit', shadow=False, layer=1)]
++    for i, x in enumerate(LAB_X):
++        last = i == 6
++        objs += capsule(x, -2.7, 'NICO' if last else 'NICO %d' % (i + 1), last, (not last) or bool(args.get('open')))
++    objs += P.desk(5.6, -2.7, 0.0, screen='#7fffb0') + P.chair(5.6, -1.7, math.pi)
++    lights = [((x, 1.5, -1.6), to_lin(hexc('#7fffe8')), 1.5, 4.2) for x in (-5.8, -2.8, 0.0)]
++    lights += [((2.4, 1.6, -1.5), WARM, 2.0, 3.6), ((0.0, 3.0, 1.6), to_lin(hexc('#dff2ff')), 3.2, 9.0)]
++    return dict(objs=objs, spots=SPOTS['lab'], lights=lights, interior=True, fg='lab')
+ 
+ 
+ # ---------------------------------------------------------------------------------------------------- space
+@@ -148,7 +224,133 @@
+     return dict(objs=objs, spots=SPOTS['space'], lights=lights, interior=False, fg='space')
+ 
+ 
++# ---------------------------------------------------------------------------------------------------- church
++def church(mood, args):
++    """Small wooden church: plain cross with warm light, two stained windows, pews, a pulpit and a verse board."""
++    W, D, Hh = 5.2, 4.2, 4.6
++    night = mood.name == 'night'
++    wall = args.get('wall', '#e6d5b8')
++    objs = [_ground('#9a6f48', 'planks', size=40, z0=20, z1=-40)]
++    dec = []
++    for cx in (-3.1, 3.1):
++        dec += [P.dec(cx - .62, -.75, cx + .62, 1.55, '#6a4326', 'wood')]
++        cols = ['#3f78c8', '#e0b040', '#c84a4a', '#4aa870', '#e0b040', '#8a5ac0', '#4aa870', '#3f78c8']
++        for k, c in enumerate(cols):
++            x0, y0 = cx - .54 + .56 * (k % 2), -.67 + .54 * (k // 2)
++            dec.append(P.dec(x0, y0, x0 + .52, y0 + .50, c, 'paint' if night else 'glow'))
++    objs += [Obj(box(2 * W, Hh, 0.3, wall, y0=True), T(0, 0, -D - 0.15), mat='wall', shadow=False, layer=1, decals={'front': dec}),
++             Obj(box(0.3, Hh, 2 * D + 5, wall, y0=True), T(-W - 0.15, 0, 0), mat='wall', shadow=False, layer=1),
++             Obj(box(0.3, Hh, 2 * D + 5, wall, y0=True), T(W + 0.15, 0, 0), mat='wall', shadow=False, layer=1),
++             Obj(box(2 * W + 0.6, 0.3, 2 * D + 5, '#7a5636', y0=True), T(0, Hh, 0), mat='unlit', shadow=False, layer=1)]
++    zc = -D + 0.12
++    objs += [Obj(box(0.42, 2.72, 0.03, '#fff0c0'), T(0, 2.75, zc), mat='glow', shadow=False),
++             Obj(box(1.62, 0.42, 0.03, '#fff0c0'), T(0, 3.2, zc), mat='glow', shadow=False),
++             Obj(rbox(0.24, 2.54, 0.12, '#6a4326', r=0.02, seg=1), T(0, 2.75, zc + 0.12), mat='wood', shadow=False),
++             Obj(rbox(1.44, 0.24, 0.12, '#6a4326', r=0.02, seg=1), T(0, 3.2, zc + 0.13), mat='wood', shadow=False)]
++    objs += [Obj(rbox(4.6, 0.2, 1.5, '#7a5230', r=0.02, seg=1, y0=True), T(0, 0, -D + 0.75), mat='wood', contact=0.2)]
++    objs += P.rug(0.0, 0.6, 1.5, 6.0, '#9a3040')
++    if args.get('verse'):
++        w = 0.4 + 0.125 * len(args['verse'])
++        objs += [Obj(rbox(w, 0.42, 0.05, '#2a2430', r=0.03, seg=1), T(0, 2.28, -2.6), mat='paint', shadow=False,
++                     decals={'front': [P.text(args['verse'], 0.19, '#ffe9b0', 'neon')]})]
++    for z in (0.2, 1.6):
++        for x in (-2.7, 2.7):
++            objs += P.bench(x, z, math.pi)
++    lights = [((0.0, 3.0, -D + 1.0), WARM, 2.4, 6.0), ((-3.1, 2.4, -3.2), WARM, 0.9, 3.5), ((3.1, 2.4, -3.2), WARM, 0.9, 3.5),
++              ((0.0, 3.4, 1.6), to_lin(hexc('#ffe8c8')), 2.6 if night else 1.0, 8.0)]
++    return dict(objs=objs, spots=SPOTS['church'], lights=lights, interior=True, fg='church',
++                windows=[(cx - .54, cx + .54, 1.6, 3.8, -D, (-.18 * cx / 3.1, -.6, 1.0), to_lin(hexc(c)), .08)
++                         for cx, c in ((-3.1, '#8fb4ff'), (3.1, '#ffd68a'))])
++
++
++def foro(mood, args):
++    """TV stage: dark glossy floor, a giant LED wall, light bars and flags. screen: words; sombra: the shadow of the beast."""
++    W, D, Hh = 6.4, 4.4, 5.6
++    red = mood.name == 'rojo'
++    c1, c2 = ('#ff3a24', '#5a0a0e') if red else ('#3fa0ff', '#0e2a6a')
++    objs = [_ground('#2a2d3a', 'tile', size=40, z0=20, z1=-40)]
++    bg = args.get('bg', '#8a0a10' if red else '#10337e')
++    dec = [P.dec(-3.6, -2.1, 3.6, 2.25, '#0a0c12'), P.dec(-3.5, -2.0, 3.5, 2.15, bg, 'screen')]
++    for k in range(7):                                    # soft light from the middle of the screen
++        q = 1 - k / 7.5
++        col = np.array(hexc(bg)) * (1 + .16 * k) + np.array([16 * k, 9 * k, 3 * k] if red else [3 * k, 7 * k, 12 * k])
++        a = np.linspace(0, 2 * math.pi, 30, endpoint=False)
++        dec.append((np.stack([3.4 * q * np.cos(a), .05 + 2.05 * q * np.sin(a)], 1), tuple(np.clip(col, 0, 255)), True, 'screen'))
++    if args.get('sombra'):                                # horned silhouette with burning eyes
++        y = args.get('sy', 0.0)
++        bl = (6, 2, 4)
++        pol = lambda p: (np.array(p, float) + np.array([0, y]), bl, True, 'paint')
++        dec += [pol([(-2.5, -2.0 - y), (2.5, -2.0 - y), (2.1, -.75), (.9, -.3), (-.9, -.3), (-2.1, -.75)]),
++                pol([(-.85, -.4), (.85, -.4), (.95, 1.0), (.75, 1.2), (-.75, 1.2), (-.95, 1.0)])]
++        for s_ in (-1, 1):
++            h = [(.45, 1.1), (.9, .95), (1.35, 1.35), (1.5, 2.0), (1.12, 1.55), (.75, 1.3)]
++            dec.append(pol([(s_ * a, b) for a, b in (h if s_ > 0 else h[::-1])]))
++            e = [(.18, .42), (.62, .62), (.6, .42), (.3, .3)]
++            dec.append((np.array([(s_ * a, b + y) for a, b in (e if s_ > 0 else e[::-1])]), (255, 210, 60), True, 'neon'))
++    elif args.get('screen'):
++        dec.append(P.text(args['screen'], args.get('size', .95), '#ffffff', 'screen', 0, args.get('ty', .55)))
++    objs += [Obj(box(2 * W, Hh, .3, '#171a26', y0=True), T(0, 0, -D - .15), mat='paint', shadow=False, layer=1, decals={'front': dec}),
++             Obj(box(.3, Hh, 2 * D + 6, '#171a26', y0=True), T(-W - .15, 0, 0), mat='paint', shadow=False, layer=1),
++             Obj(box(.3, Hh, 2 * D + 6, '#171a26', y0=True), T(W + .15, 0, 0), mat='paint', shadow=False, layer=1),
++             Obj(box(2 * W + .6, .3, 2 * D + 6, '#0c0e16', y0=True), T(0, Hh, 0), mat='unlit', shadow=False, layer=1)]
++    for sx in (-1, 1):
++        for k in range(3):
++            objs.append(Obj(box(.07, 3.9 - .5 * k, .05, c1, y0=True), T(sx * (4.0 + .5 * k), .4, -D + .1), mat='glow', shadow=False))
++        objs += [Obj(P.cylinder(.03, 2.9, '#c9a040', n=8), T(sx * 2.35, 0, -3.1), mat='metal', contact=.15)]
++        fl = [P.dec(-.46, -.32, .46, .32, '#a01c2a' if red else '#e8ecf6', 'matte')]
++        fl.append((P_circle(.17), (255, 210, 60) if red else (47, 111, 192), True, 'matte'))
++        objs.append(Obj(box(.94, .66, .03, '#c9a040'), T(sx * 2.35 + .5 * sx, 2.5, -3.08), mat='matte', shadow=False, decals={'front': fl}))
++    objs.append(Obj(rbox(7.6, .16, 1.5, '#262a3a', r=.02, seg=1, y0=True), T(0, 0, -D + .75), mat='plastic', contact=.2))
++    objs.append(Obj(box(7.6, .05, .03, c1, y0=True), T(0, .06, -D + 1.52), mat='glow', shadow=False))
++    L1, L2 = to_lin(hexc(c1)), to_lin(hexc('#fff0dc'))
++    lights = [((0, 4.6, 2.4), L2, 5.2 if not red else 6.0, 8.5), ((-4.2, 2.4, -3.4), L1, 2.0, 5.5), ((4.2, 2.4, -3.4), L1, 2.0, 5.5),
++              ((0, 2.4, -3.0), L1, 1.8 if not red else 3.4, 5.5)]
++    return dict(objs=objs, spots=SPOTS['church'], lights=lights, interior=True, fg='church')
++
++
++def P_circle(r, n=24):
++    a = np.linspace(0, 2 * math.pi, n, endpoint=False)
++    return np.stack([r * np.cos(a), r * np.sin(a)], 1)
++
++
++def templo(mood, args):
++    """Stone temple: two rows of columns, golden throne at (0, -2.5), braziers, tall windows."""
++    W, D, Hh = 5.6, 5.0, 6.4
++    wall = '#b99c74'
++    dec = []
++    for cx in (-3.5, 3.5):
++        dec += [P.dec(cx - .55, -1.4, cx + .55, 2.1, '#6e5638', 'matte'), P.dec(cx - .42, -1.3, cx + .42, 2.0, '#ffc873', 'glow')]
++    dec += [P.dec(-1.75, -3.2, 1.75, 2.6, '#6a1020', 'matte'), P.dec(-1.6, -3.2, 1.6, 2.5, '#8f1a2c', 'matte')]
++    dec += [P.dec(x - .03, -3.2, x + .03, 2.5, '#6a1020', 'matte') for x in (-1.1, -.55, 0, .55, 1.1)]
++    dec += [P.dec(-1.85, 2.5, 1.85, 2.72, '#d9a42e', 'metal')]
++    objs = [_ground('#c8b48c', 'tile', size=40, z0=20, z1=-40),
++            Obj(box(2 * W, Hh, .3, wall, y0=True), T(0, 0, -D - .15), mat='wall', shadow=False, layer=1, decals={'front': dec}),
++            Obj(box(.3, Hh, 2 * D + 6, wall, y0=True), T(-W - .15, 0, 0), mat='wall', shadow=False, layer=1),
++            Obj(box(.3, Hh, 2 * D + 6, wall, y0=True), T(W + .15, 0, 0), mat='wall', shadow=False, layer=1),
++            Obj(box(2 * W + .6, .3, 2 * D + 6, '#5a4630', y0=True), T(0, Hh, 0), mat='unlit', shadow=False, layer=1)]
++    objs += P.rug(0, 0.4, 1.7, 7.0, '#9a1c2c')
++    for sx in (-1, 1):
++        for z in (-3.9, -1.5, .9):
++            x = sx * 2.55
++            objs += [Obj(rbox(.9, .3, .9, '#d8c6a0', r=.03, seg=1, y0=True), T(x, 0, z), mat='concrete', contact=.3),
++                     Obj(smooth(cylinder(.33, 4.6, '#e2d2ae', n=18), 'cyl'), T(x, .3, z), mat='concrete'),
++                     Obj(rbox(.95, .35, .95, '#d9a42e', r=.04, seg=1, y0=True), T(x, 4.9, z), mat='metal', shadow=False)]
++        objs += [Obj(smooth(cylinder(.05, .95, '#7a5a2a', n=10), 'cyl'), T(sx * 1.45, 0, -2.2), mat='metal', contact=.15),
++                 Obj(smooth(cylinder(.24, .16, '#d9a42e', n=16), 'cyl'), T(sx * 1.45, .95, -2.2), mat='metal', shadow=False)]
++        for k, (r, y, c) in enumerate(((.18, 1.18, '#ff8a1e'), (.13, 1.36, '#ffc23a'), (.08, 1.52, '#fff0b0'))):
++            objs.append(Obj(sphere(r, c, nu=9, nv=6, jitter=.14, seed=k), T(sx * 1.45, y, -2.2), mat='glow', shadow=False))
++    objs += P.trono(0, -2.6)
++    fire = to_lin(hexc('#ff9a3a'))
++    lights = [((-1.45, 1.6, -1.9), fire, 2.4, 5.0), ((1.45, 1.6, -1.9), fire, 2.4, 5.0), ((0, 4.6, 1.8), to_lin(hexc('#ffe0b0')), 3.6, 9.0),
++              ((0, 3.2, -1.6), WARM, 1.6, 4.5)]
++    return dict(objs=objs, spots=SPOTS['church'], lights=lights, interior=True, fg='church',
++                windows=[(cx - .42, cx + .42, 1.9, 5.2, -D, (-.22 * cx / 3.5, -.6, 1.0), to_lin(hexc('#ffc873')), .10) for cx in (-3.5, 3.5)])
++
++
+ SPOTS = {
++    'foro': {'center': (0, 0)}, 'templo': {'center': (0, 0)},
++    'church': {'center': (0, 0), 'altar': (0, -2.2), 'left': (-1.4, 0.3), 'right': (1.4, 0.3)},
++    'lab': {'center': (0, 0), 'capsule': (2.4, -2.6), 'left': (-1.8, 0.4), 'right': (1.8, 0.4)},
+     'street': {'center': (0, 0), 'left': (-1.8, 0.4), 'right': (1.8, 0.4), 'bench': (4.2, -1.0), 'sidewalk': (0, -3.1), 'road': (0, -7.0), 'hydrant': (2.0, -2.2), 'mailbox': (-2.9, -2.0), 'far': (0, -12.2)},
+     'shop': {'center': (0, 0), 'counter': (3.6, -0.6), 'behind_counter': (3.6, -2.3), 'aisle': (-1.6, -0.6), 'left': (-2.4, 0.3), 'right': (2.0, 0.6), 'fridge': (5.7, -2.6), 'door': (-5.5, 1.5)},
+     'room': {'center': (0, 0), 'bed': (-2.2, -0.6), 'desk': (2.4, -1.6), 'window': (0.6, -2.4), 'door': (3.5, 1.2), 'left': (-1.4, 0.3), 'right': (1.4, 0.3)},
+@@ -156,10 +358,10 @@
+ }
+ 
+ 
+-BOUNDS = {'shop': (-6.6, 6.6, -5.0, 9.0, 3.3), 'room': (-3.9, 3.9, -2.9, 6.5, 2.75)}   # x0 x1 z0 z1 ymax
++BOUNDS = {'foro': (-6.0, 6.0, -4.0, 7.0, 5.3), 'templo': (-5.2, 5.2, -4.6, 7.5, 6.0), 'church': (-4.9, 4.9, -3.8, 6.8, 4.3), 'lab': (-7.8, 7.8, -3.3, 6.5, 3.05), 'shop': (-6.6, 6.6, -5.0, 9.0, 3.3), 'room': (-3.9, 3.9, -2.9, 6.5, 2.75)}   # x0 x1 z0 z1 ymax
+ 
+-SETS = {'street': street, 'shop': shop, 'room': room, 'space': space}
+-DEFAULT_MOOD = {'street': 'day', 'shop': 'day', 'room': 'day', 'space': 'space'}
++SETS = {'foro': foro, 'templo': templo, 'street': street, 'shop': shop, 'room': room, 'space': space, 'lab': lab, 'church': church}
++DEFAULT_MOOD = {'foro': 'night', 'templo': 'golden', 'church': 'day', 'lab': 'night', 'street': 'day', 'shop': 'day', 'room': 'day', 'space': 'space'}
+ _CACHE = {}
+ 
+ 
+diff -ruN -x __pycache__ orig/shorts-de-bloques/blockyphone/text.py skill/shorts-de-bloques/blockyphone/text.py
+--- orig/shorts-de-bloques/blockyphone/text.py	1980-01-01 00:00:00.000000000 +0000
++++ skill/shorts-de-bloques/blockyphone/text.py	2026-12-28 19:06:11.565473740 +0000
+@@ -42,7 +42,30 @@
+         s = ' '.join(cap['words'])
+         return s.lower() if self.plan.get('lowercase', True) else s
+ 
++    def badge(self, c, t):
++        """Chapter pill (top, always) and the 'continues' line (last second)."""
++        def pill(txt, size, y, bg, s=1.0):
++            f = skia.Font(skia.Typeface.MakeFromFile(FONT), size)
++            w = f.measureText(txt)
++            h = size * 1.75
++            c.save()
++            c.translate(540, y)
++            c.scale(s, s)
++            c.drawRoundRect(skia.Rect.MakeXYWH(-w / 2 - size * .75, -h / 2, w + size * 1.5, h), h / 2, h / 2,
++                            skia.Paint(AntiAlias=True, Color=bg))
++            c.drawString(txt, -w / 2, size * .36, f, self.fill)
++            c.restore()
++        c.save()
++        c.scale(self.k, self.k)
++        if self.plan.get('badge'):
++            pill(self.plan['badge'], 40, 190, skia.ColorSetARGB(215, 18, 16, 24))
++        t0 = self.plan['duration'] - self.plan.get('outro_s', 1.2)
++        if self.plan.get('outro') and t >= t0:
++            pill(self.plan['outro'], 56, 330, skia.ColorSetARGB(255, 214, 58, 60), min(1.0, .5 + (t - t0) / .24))
++        c.restore()
++
+     def draw(self, c, t):
++        self.badge(c, t)
+         cap = chunk_at(self.plan.get('captions', []), t)
+         if not cap:
+             return

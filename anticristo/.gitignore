@@ -1,0 +1,6 @@
+chunks*/
+stills/
+*.log
+.models/
+.cache/
+__pycache__/
